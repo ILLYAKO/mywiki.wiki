@@ -1,11 +1,10 @@
 # Personal Access Token
-for the local computer
 
 Source: [Git Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
 
-Problem: I have created a new project and tried to push it to GitHub. Git requested a username and password. My regular password was rejected because GitHub changed the password strategy and asked for personal access token instead.
+**Problem**: I have created a new project and tried to push it to GitHub. Git requested a username and password. My regular password was rejected because GitHub changed the password strategy and asked for personal access token instead.
 
-Solution: Creating the personal access token
+**Solution**: Creating the personal access token for the local computer
 
 1. Login GitHub account
 2. Click on your profile icon in the upper-right corner and choose Setting
