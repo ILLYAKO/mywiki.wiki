@@ -19,8 +19,6 @@ Solution: Creating the personal access token
 8. Click Generate token, copy token, and save for next use.
 9. The created token will be used instead of the password for the execution of the git command in the command line.
 
-$ git clone https://github.com/USERNAME/REPO.git
-
-Username: YOUR_USERNAME
-
-Password: YOUR_TOKEN
+`$ git clone https://github.com/USERNAME/REPO.git`
+`Username: YOUR_USERNAME`
+`Password: YOUR_TOKEN`
