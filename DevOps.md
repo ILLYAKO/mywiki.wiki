@@ -80,4 +80,6 @@ Show a list of the docker container running<br/>
 Stop the running container and remove the network<br/>
 `$ docker-compose down`<br/>
 
+3. Testing App wtitth RSpec, Capybara and Selenium
+
 
