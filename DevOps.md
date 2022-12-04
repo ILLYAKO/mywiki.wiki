@@ -57,7 +57,7 @@ $ `docker run --publish 80:80 website`  # publish on ports HOST:Container
 ## Docker Compose manifest
 >Docker compose is a simple and lightweight platform for running multiple container applications in a single stack.
 
-docker-compose.yml<br/>
+**docker-compose.yml**<br/>
 `version: 3.7`  # docker compose version<br/>
 `service:`<br/>
 &nbsp;&nbsp;`website:` # service name usually equals the container name<br/>
