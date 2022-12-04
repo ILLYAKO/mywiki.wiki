@@ -39,5 +39,8 @@ All of the configuration dependencies and environment dependencies and everythin
 [Docker Hub](https://hub.docker.com/) is a repository of docker images.<br/>
 'alpine' is the smallest version of the image
 
-Dockerfiles lines:
-FROM nginx:alpine  #parent image:tag
+Dockerfiles lines:<br/>
+**FROM** nginx:alpine  #_parent image:tag_<br/>
+**MAINTAINER** Illya Korotun <illya.korotun@gmail.com>  #_author_<br/>
+<br/>
+**COPY** website /website  #_copy context into the image host directory to the container directory_<br/>
