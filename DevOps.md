@@ -42,5 +42,5 @@ All of the configuration dependencies and environment dependencies and everythin
 Dockerfiles lines:<br/>
 **FROM** nginx:alpine  #_parent image:tag_<br/>
 **MAINTAINER** Illya Korotun <illya.korotun@gmail.com>  #_author_<br/>
-<br/>
 **COPY** website /website  #_copy context into the image host directory to the container directory_<br/>
+**COPY** nginx.conf /rtc/nginx/nginx.cong  #_copy config file to container_<br/>
