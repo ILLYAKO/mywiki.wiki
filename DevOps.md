@@ -29,3 +29,15 @@ $ docker run hello-world
 
 ### Dockerfile
 >The Dockerfile is a manifest that describes the image that the container will use when we run it.
+>Docker will do a few things. 
+1. The Docker reads and parses the Dockerfile. 
+2. The Docker fetches the parent image that this image is going to use. If there is no parent image that you're going to use, you would start from scratch. 
+3. The Docker runs any commands, within the Dockerfile that is on top of that image and lastly if defined you can set a process that runs whenever a container from that image is spun up.
+
+All of the configuration dependencies and environment dependencies and everything that the application needs will be expressed within the Dockerfile.
+
+[Docker Hub](https://hub.docker.com/) is a repository of docker images.<br/>
+'alpine' is the smallest version of image
+
+Dockerfiles lines:
+FROM 
