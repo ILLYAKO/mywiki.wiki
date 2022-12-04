@@ -73,7 +73,7 @@ $ `docker run --publish 80:80 website`  # publish on ports HOST:Container
 `$ docker-compose up`
 
 Show a list of the docker-compose container running in <br/>
-`$ docker-compose ps`
-Show a list of the docker container running in 
+`$ docker-compose ps`<br/>
+Show a list of the docker container running<br/>
 `$ docker ps`
 
