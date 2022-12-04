@@ -37,7 +37,7 @@ $ docker run hello-world
 All of the configuration dependencies and environment dependencies and everything that the application needs will be expressed within the Dockerfile.
 
 [Docker Hub](https://hub.docker.com/) is a repository of docker images.<br/>
-'alpine' is the smallest version of image
+'alpine' is the smallest version of the image
 
 Dockerfiles lines:
-FROM 
+FROM nginx:alpine  #parent image:tag
