@@ -66,6 +66,9 @@ $ `docker run --publish 80:80 website`  # publish on ports HOST:Container
 &nbsp;&nbsp;&nbsp;&nbsp;`ports:` # container ports HOST:Container<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`- 80:80` # Dockerfile address "."-current directory<br/>
 
-Run docker-comose and build container<br/>
+**Run** docker-comose and build container<br/>
+`$ docker-compose run website`
+
+**Up** docker-comose and build container and make port maping<br/>
 `$ docker-compose run website`
 
