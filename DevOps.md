@@ -53,3 +53,12 @@ $ `docker build --tag website .`  # create image with tag/name "website" from ".
 
 Run Container<br/>
 $ `docker run --publish 80:80 website`  # publish on ports HOST:Container
+
+## Docker Compose manifest
+>Docker compose is a simple and lightweight platform for running multiple container applications in a single stack.
+
+docker-compose.yml<br/>
+`version: 3.7`  # docker compose version<br/>
+`service:`  # service usually equals the container name<br/>
+&nbsp; &nbsp;`website:`<br/>
+&nbsp; &nbsp;&nbsp; &nbsp;`image: nginx`<br/>
