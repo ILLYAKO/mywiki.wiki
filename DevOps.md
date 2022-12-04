@@ -49,4 +49,4 @@ Dockerfiles lines:<br/>
 `EXPLOSE 80` #we want to map one(80) of the ports on my Mac to the port on the container.
 
 Build docker image<br/>
-$ `docker build --tag website .`  # create image with tag/name "website"
+$ `docker build --tag website .`  # create image with tag/name "website" from "." (current directory)
