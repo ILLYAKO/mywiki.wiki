@@ -64,6 +64,6 @@ docker-compose.yml<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;`build:` # looking for Dockerfile and build image<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`context: .` # Dockerfile address "."-current directory<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`name: website` # image name "website". It can be blank<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;`port:` # container ports HOST:Container<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`ports:` # container ports HOST:Container<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`- 80:80` # Dockerfile address "."-current directory<br/>
 
