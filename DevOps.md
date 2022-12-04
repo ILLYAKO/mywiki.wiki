@@ -58,12 +58,15 @@ $ `docker run --publish 80:80 website`  # publish on ports HOST:Container
 >Docker compose is a simple and lightweight platform for running multiple container applications in a single stack.
 
 **docker-compose.yml**<br/>
-`version: 3.7`  # docker compose version<br/>
-`service:`<br/>
+`version: '3.7'`  # docker compose version<br/>
+`services:`<br/>
 &nbsp;&nbsp;`website:` # service name usually equals the container name<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;`build:` # looking for Dockerfile and build image<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`context: .` # Dockerfile address "."-current directory<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`name: website` # image name "website". It can be blank<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;`ports:` # container ports HOST:Container<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`- 80:80` # Dockerfile address "."-current directory<br/>
+
+Run docker-comose and build container
+`$ docker-compose run website`
 
