@@ -72,7 +72,7 @@ $ `docker run --publish 80:80 website`  # publish on ports HOST:Container
 **Up** docker-comose and build container and make port maping<br/>
 `$ docker-compose up`
 
-Show a list of the docker-compose container running in 
+Show a list of the docker-compose container running in <br/>
 `$ docker-compose ps`
 Show a list of the docker container running in 
 `$ docker ps`
