@@ -52,4 +52,4 @@ Build docker image<br/>
 $ `docker build --tag website .`  # create image with tag/name "website" from "." (current directory)
 
 Run Container<br/>
-$ `docker run website`
+$ `docker run --publish 80:80 website`  # publish on ports HOST:Container
