@@ -27,7 +27,7 @@ $ brew install cask docker //cask(third-part repository) installs Docker, Docker
 1.4. Test Docker
 $ docker run hello-world
 
-### Dockerfile
+### [Dockerfile](https://docs.docker.com/)
 >The Dockerfile is a manifest that describes the image that the container will use when we run it.
 >Docker will do a few things. 
 1. The Docker reads and parses the Dockerfile. 
@@ -40,7 +40,13 @@ All of the configuration dependencies and environment dependencies and everythin
 'alpine' is the smallest version of the image
 
 Dockerfiles lines:<br/>
-**FROM** nginx:alpine  #_parent image:tag_<br/>
-**MAINTAINER** Illya Korotun <illya.korotun@gmail.com>  #_author_<br/>
-**COPY** website /website  #_copy context into the image host directory to the container directory_<br/>
-**COPY** nginx.conf /etc/nginx/nginx.cong  #_copy config file to container_<br/>
+`FROM nginx:alpine`  #_parent image:tag_<br/>
+
+`MAINTAINER Illya Korotun <illya.korotun@gmail.com>`  #_author_<br/>
+`COPY website /website`  #_copy context into the image host directory to the container directory_<br/>
+`COPY nginx.conf /etc/nginx/nginx.cong`  #_copy config file to container_<br/>
+
+`EXPLOSE 80` #we want to map one(80) of the ports on my Mac to the port on the container.
+
+Build docker image<br/>
+$ `docker build --tag website .`  # create image with tag/name "website"
