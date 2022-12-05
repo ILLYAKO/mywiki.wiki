@@ -90,7 +90,7 @@ Stop the running container and remove the network<br/>
 ### 3.1 Create new directories 'spec' and 'spec/unit' in the project root directory<br/>
 `$ mkdir spec`<br/>
 `$ mkdir spec/unit`<br/>
-Create a new file page_spec.rb<br/>
+#### 3.2 Create a new file page_spec.rb<br/>
 `$ touch spec/unit/page_spec.rb`
 ```
 # spec/unit/page_spec.rb
