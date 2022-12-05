@@ -81,14 +81,11 @@ Stop the running container and remove the network<br/>
 `$ docker-compose down`<br/>
 
 ## 3. Testing App with RSpec, Capybara, and Selenium
+* RSpec is a Ruby-based testing framework. RSpec is looking for a folder called Spes.
+* Capybara is a tool that lets you use a web driver to create a browser and interact with the website. It gets the HTML of a website, run Javascript, and tests things like a button looking like it should look.
+* The web driver, which is what spins up the browser and runs tests against it.
+* Rack Test is a very simple web browser that just renders HTML and tests it, but it can't do more complicated things like running Javascript or computing CSS.
+* Selenium is a web driver that spins up a real web browser and tests against whatever the web browser sees, which is nice because our website does have computed CSS, and spinning up a real web browser and getting the results of that computed CSS.
 
-RSpec is a Ruby-based testing framework. RSpec is looking for a folder called Spes
-
-Capybara is a tool that lets you use a web driver to create a browser and interact with the website. It gets the HTML of a website, run Javascript, and tests things like a button looking like it should look. 
-
-the web driver, which is what spins up the browser and runs tests against it.
-
-Rack Test is a very simple web browser that just renders HTML and tests it, but it can't do more complicated things like running Javascript or computing CSS.
-
-Selenium is a web driver that spins up a real web browser and tests against whatever the web browser sees, which is nice because our website does have computed CSS, and spinning up a real web browser and getting the results of that computed CSS.
+Create new directories 'spec' and 'spec/unit' in the project root directory
 
