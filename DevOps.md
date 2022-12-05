@@ -8,11 +8,11 @@ Terraform
 ### CI/CD Pipeline (build, test, deploy)
 Jenkins
 
-## Docker
+##Docker (1)
 ### Docker Installation
 > Docker is a platform for running applications and their dependencies in isolated environments called containers, on nearly any operating system.
 Homebrew (brew.sh)for installing applications on Mac(Linux)
-Aptitude, YUM, and YaST are package managers that lets you install anything on the Mac
+Aptitude, YUM, and YaST are package managers that let you install anything on the Mac
 
 1.1. Install Homebrew
 $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -32,7 +32,7 @@ $ docker run hello-world
 >Docker will do a few things. 
 1. The Docker reads and parses the Dockerfile. 
 2. The Docker fetches the parent image that this image is going to use. If there is no parent image that you're going to use, you would start from scratch. 
-3. The Docker runs any commands, within the Dockerfile that is on top of that image and lastly if defined you can set a process that runs whenever a container from that image is spun up.
+3. The Docker runs any commands, within the Dockerfile that is on top of that image, lastly if defined you can set a process that runs whenever a container from that image is spun up.
 
 All of the configuration dependencies and environment dependencies and everything that the application needs will be expressed within the Dockerfile.
 
@@ -49,13 +49,13 @@ Dockerfiles lines:<br/>
 `EXPLOSE 80` #we want to map one(80) of the ports on my Mac to the port on the container.
 
 Build docker image<br/>
-$ `docker build --tag website .`  # create image with tag/name "website" from "." (current directory)
+$ `docker build --tag website .`  # create an image with tag/name "website" from "." (current directory)
 
 Run Container<br/>
 $ `docker run --publish 80:80 website`  # publish on ports HOST:Container
 
-## Docker Compose manifest
->Docker compose is a simple and lightweight platform for running multiple container applications in a single stack and cretes a network.
+##Docker Compose manifest  (2)
+>Docker compose is a simple and lightweight platform for running multiple container applications in a single stack and creating a network.
 
 **docker-compose.yml**<br/>
 `version: '3.7'`  # docker compose version<br/>
@@ -80,6 +80,15 @@ Show a list of the docker container running<br/>
 Stop the running container and remove the network<br/>
 `$ docker-compose down`<br/>
 
-3. Testing App wtitth RSpec, Capybara and Selenium
+##Testing App with RSpec, Capybara, and Selenium (3)
 
+RSpec is a Ruby-based testing framework. RSpec is looking for a folder called Spes
+
+Capybara is a tool that lets you use a web driver to create a browser and interact with the website. It gets the HTML of a website, run Javascript, and tests things like a button looking like it should look. 
+
+the web driver, which is what spins up the browser and runs tests against it.
+
+Rack Test is a very simple web browser that just renders HTML and tests it, but it can't do more complicated things like running Javascript or computing CSS.
+
+Selenium is a web driver that spins up a real web browser and tests against whatever the web browser sees, which is nice because our website does have computed CSS, and spinning up a real web browser and getting the results of that computed CSS.
 
