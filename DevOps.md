@@ -129,8 +129,12 @@ services:
     volumes:                       # mount the existing volume to the container
       - "$PWD:/app"                #current directory to /app
     build:                         # build a new image
-      context: .                   # current context
-      dockerfile: rspec.dockerfile # spesific dockerfile     
+      context: .                   #current context
+      dockerfile: rspec.dockerfile #spesific dockerfile
+    command:
+      - --pattern                  # entrypoint option
+      - spec/unit/*_spec.rb        # entrypoint option test target
+    
 ```
 
 #### 2.1.4 Create new file rspec.dockerfile
