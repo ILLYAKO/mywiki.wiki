@@ -163,10 +163,84 @@ ENTRYPOINT ['option1', 'option2'] # is mean `docker run this_image --option1 --o
 ENTRYPOINT ['rspec'] # is mean `docker run this_image rspec`<br/>
 
 #### 2.1.5 Execute docker-compose -d to hide the output of the container
-`docker-compose up -d website`
+`$ docker-compose up -d website`
 
 #### 2.1.6 Run container unit-test with the option to remove the container after use
-`docker-compose run --rm unit-test`<br/>
+`$ docker-compose run --rm unit-test`<br/>
 The dot '.' should be shown as result of the successful test
 
-#### 2.1.7 Add tests
+#### 2.1.7 Docker Compose config file
+`$ docker-compose config`
+
+#### 2.1.8 Run container 'website' in the background
+`$ docker-compose up -d website`
+
+#### 2.1.9 Add tests
+```ruby
+# spec/unit/page_spec.rb
+require 'capybara'
+require 'capybara/dsl'
+require 'selenium-webdriver'
+
+include Capybara::DSL
+Capybara.app_host = "http://website" # Using Selenium; connect over network
+Capybara.run_server = false # Disable Rack since we are using Selenium.
+Capybara.register_driver :selenium do |app|
+  Capybara::Selenium::Driver.new(
+    app,
+    browser: :remote,
+    url: "http://#{ENV['SELENIUM_HOST']}:#{ENV['SELENIUM_PORT']}/wd/hub",
+    desired_capabilities: Selenium::WebDriver::Remote::Capabilities.chrome(
+      "chromeOptions" => {
+        "args" => ['--no-default-browser-check']
+      }
+    )
+  )
+end
+Capybara.default_driver = :selenium
+
+describe "Example page render unit tests" do
+  it "Shows the Explore California logo" do
+    visit('/')
+    expect(page.has_selector? '.logo').to be true
+  end
+end
+
+```
+#### 2.1.10 Run container unit-tests
+`$ docker-compose run --rm unit-test`
+
+#### 2.1.11 Add Selenium to docker-compose.yml
+```yaml
+version: "3.7"
+services:
+  selenium:
+    image: selenium/standalone-chrome-debug # debug version include VNC
+    ports:
+      - 4444:4444
+      - 5901:5900 # VNC ports. The 5900 is default VNC port
+  unit-test: # new service
+    build: # build new image
+      dockerfile: rspec.dockerfile #spesific dockerfile
+      context: . #current context
+    volumes: # mount existen volume to container
+      - $PWD:/app #current directorin to /app
+    command:
+      - --pattern # entrypoint option
+      - /app/spec/unit/*_spec.rb # entrypoint option test target
+  website:
+    build:
+      context: .
+    ports:
+      - 80:80
+```
+
+#### 2.1.12 Run service website selenium
+`$ docker-compose up -d website selenium`
+
+#### 2.1.13 Run container unit-tests
+`$ docker-compose run --rm unit-test`
+
+#### 2.2.1 Open VNC (VNC Viewer for Windows)
+
+
