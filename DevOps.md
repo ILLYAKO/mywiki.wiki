@@ -151,12 +151,12 @@ RUN apk add build-base ruby-nokogiri
 # install in contaimer from ruby gem library rubygems.org
 RUN gem install rspec capybara selenium-webdriver
 
-#Which process should start when container is starting
-ENTRYPOINT ['rspec']
+#Which process should start when the container is starting. Use double equate 
+ENTRYPOINT ["rspec"]
 ```
 Two way say container how to run `CMD` and `ENTRYPOINT`<br/>
 Every container start with the default comand `#/bin/sh -c`<br/>
-CMD ['rspec'] # is mean `#/bin/sh -c 'rspec'`<br/>
+CMD ["rspec"] # is mean `#/bin/sh -c "rspec"`<br/>
 
 ENTRYPOINT is running the command where it placed<br/>
 ENTRYPOINT ['option1', 'option2'] # is mean `docker run this_image --option1 --option2` <br/> 
