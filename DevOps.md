@@ -133,3 +133,27 @@ services:
       dockerfile: rspec.dockerfile # spesific dockerfile     
 ```
 
+#### 2.1.4 Create new file rspec.dockerfile
+$ `touch rspec.dockerfile`
+```
+# create from base ruby image
+FROM ruby:alpine 
+MAINTAINER Illy Korotun <illya.korotun@gmail.com>
+
+# apk is pacage from alpine
+# add package ruby-nokogiri for parsing 
+RUN apk add build-base ruby-nokogiri
+
+# install in contaimer from ruby gem library rubygems.org
+RUN gem install rspec capybar selenium-webdriver
+
+#Which process should start when container is starting
+ENTRYPOINT ['rspec']
+```
+Two way say container how to run `CMD` and `ENTRYPOINT`<br/>
+Every container start with the default comand `#/bin/sh -c`<br/>
+CMD ['rspec'] # is mean `#/bin/sh -c 'rspec'`<br/>
+
+ENTRYPOINT is running the command where it placed<br/>
+ENTRYPOINT ['option1', 'option2'] # is mean `docker run this_image --option1 --option2` <br/> 
+ENTRYPOINT ['rspec'] # is mean `docker run this_image rspec`<br/>
