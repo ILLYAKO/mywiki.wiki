@@ -43,11 +43,10 @@ FROM nginx:alpine                                   #parent image:tag
 
 MAINTAINER Illya Korotun <illya.korotun@gmail.com>  #author
 COPY website /website                               #copy context into the image host directory to the container directory
-COPY nginx.conf /etc/nginx/nginx.cong                #copy the config file to the container
+COPY nginx.conf /etc/nginx/nginx.cong               #copy the config file to the container
 
 EXPLOSE 80 #we want to map one(80) of the ports on my Mac to the port on the container.
 ```
-
 #### 1.2.3. Build docker image<br/>
 `$ docker build --tag website .`  # create an image with tag/name "website" from "." (current directory)
 
