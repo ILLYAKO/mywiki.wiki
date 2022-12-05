@@ -3,8 +3,10 @@ Docker, Docker Compose
 
 ### Test (Unit test and Integration test)
 RSpec, Capybara, Selenium
+
 ### Deploy
 Terraform
+
 ### CI/CD Pipeline (build, test, deploy)
 Jenkins
 
@@ -16,6 +18,7 @@ Homebrew (brew.sh)for installing applications on Mac(Linux)
 Aptitude, YUM, and YaST are package managers that let you install anything on the Mac<br/>
 
 ### 1.1. Docker Installation
+
 #### 1.1.1. Install Homebrew on Linux
 `$ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 
@@ -49,6 +52,7 @@ COPY nginx.conf /etc/nginx/nginx.cong               #copy the config file to the
 
 EXPLOSE 80 #we want to map one(80) of the ports on my Mac to the port on the container.
 ```
+
 #### 1.2.3. Build docker image<br/>
 `$ docker build --tag website .`  # create an image with tag/name "website" from "." (current directory)
 
@@ -68,14 +72,19 @@ services:
     ports:       # container ports HOST:Container
       - 80:80    # Dockerfile address "."-current directory
 ```
+
 ##### 1.3.2 **Run** docker-comose and build container
 `$ docker-compose run website`
+
 ##### 1.3.3 **Up** docker-comose and build container and make port maping
 `$ docker-compose up`
+
 ##### 1.3.4 Show a list of the docker-compose container running in
 `$ docker-compose ps`
+
 ##### 1.3.5 Show a list of the docker container running
 `$ docker ps`
+
 ##### 1.3.6 Stop the running container and remove the network
 `$ docker-compose down`
 
@@ -87,10 +96,13 @@ services:
 * The web driver, which is what spins up the browser and runs tests against it.
 * Rack Test is a very simple web browser that just renders HTML and tests it, but it can't do more complicated things like running Javascript or computing CSS.
 * Selenium is a web driver that spins up a real web browser and tests against whatever the web browser sees, which is nice because our website does have computed CSS, and spinning up a real web browser and getting the results of that computed CSS.
+
 ### 2.1. RSpec
+
 ### 2.1.1. Create new directories 'spec' and 'spec/unit' in the project root directory<br/>
 `$ mkdir spec`<br/>
 `$ mkdir spec/unit`<br/>
+
 #### 2.1.2. Create a new file page_spec.rb<br/>
 `$ touch spec/unit/page_spec.rb`
 ```
@@ -102,5 +114,24 @@ describe "Ecample page render unit tests" do
   it "Shold show the Explore California logo" do
   end
 end
+```
+
+#### 2.1.3 Edit [docker-compose](https://docs.docker.com/compose/) adding the 'unit-test'
+```
+version: "3.7"
+services:
+  website:
+    build:
+      context: .
+    ports:
+      - 80:80
+  unit-test: # new service
+    volumes: # mount existen volume to container
+      - "$PWD:/app" #current directorin to /app
+    build: # build new image
+      context: . #current context
+      dockerfile: rspec.dockerfile #spesific dockerfile
+      
+
 ```
 
