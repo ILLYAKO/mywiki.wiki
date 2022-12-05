@@ -125,13 +125,11 @@ services:
       context: .
     ports:
       - 80:80
-  unit-test: # new service
-    volumes: # mount existen volume to container
-      - "$PWD:/app" #current directorin to /app
-    build: # build new image
-      context: . #current context
-      dockerfile: rspec.dockerfile #spesific dockerfile
-      
-
+  unit-test:                       # new service
+    volumes:                       # mount the existing volume to the container
+      - "$PWD:/app"                #current directory to /app
+    build:                         # build a new image
+      context: .                   # current context
+      dockerfile: rspec.dockerfile # spesific dockerfile     
 ```
 
