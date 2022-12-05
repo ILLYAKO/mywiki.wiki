@@ -8,7 +8,7 @@ Terraform
 ### CI/CD Pipeline (build, test, deploy)
 Jenkins
 
-##Docker (1)
+## 1. Docker
 ### Docker Installation
 > Docker is a platform for running applications and their dependencies in isolated environments called containers, on nearly any operating system.
 Homebrew (brew.sh)for installing applications on Mac(Linux)
@@ -54,7 +54,7 @@ $ `docker build --tag website .`  # create an image with tag/name "website" from
 Run Container<br/>
 $ `docker run --publish 80:80 website`  # publish on ports HOST:Container
 
-##Docker Compose manifest  (2)
+## 2. Docker Compose manifest
 >Docker compose is a simple and lightweight platform for running multiple container applications in a single stack and creating a network.
 
 **docker-compose.yml**<br/>
@@ -80,7 +80,7 @@ Show a list of the docker container running<br/>
 Stop the running container and remove the network<br/>
 `$ docker-compose down`<br/>
 
-##Testing App with RSpec, Capybara, and Selenium (3)
+## 3. Testing App with RSpec, Capybara, and Selenium
 
 RSpec is a Ruby-based testing framework. RSpec is looking for a folder called Spes
 
