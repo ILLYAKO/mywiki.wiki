@@ -149,7 +149,7 @@ MAINTAINER Illy Korotun <illya.korotun@gmail.com>
 RUN apk add build-base ruby-nokogiri
 
 # install in contaimer from ruby gem library rubygems.org
-RUN gem install rspec capybar selenium-webdriver
+RUN gem install rspec capybara selenium-webdriver
 
 #Which process should start when container is starting
 ENTRYPOINT ['rspec']
@@ -164,5 +164,5 @@ ENTRYPOINT ['rspec'] # is mean `docker run this_image rspec`<br/>
 #### 2.1.5 Execute docker-compose -d to hide the output of the container
 `docker-compose up -d website`
 #### 2.1.6 Run container unit-test with the option to remove the container after use
-`docker-compose run --rm unit-test`
-#### 2.1.6.1. The dot '.' should be shown as result of the successful test
+`docker-compose run --rm unit-test`<be/>
+The dot '.' should be shown as result of the successful test
