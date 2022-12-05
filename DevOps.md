@@ -238,9 +238,13 @@ services:
 #### 2.1.12 Run service website selenium
 `$ docker-compose up -d website selenium`
 
+#### 2.2.1 Open VNC (VNC Viewer for Windows) 
+localhost:5901
+password: secret
+
 #### 2.1.13 Run container unit-tests
 `$ docker-compose run --rm unit-test`
 
-#### 2.2.1 Open VNC (VNC Viewer for Windows)
+Setting up Selenium
 
 
