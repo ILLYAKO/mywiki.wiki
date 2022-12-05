@@ -161,8 +161,12 @@ CMD ['rspec'] # is mean `#/bin/sh -c 'rspec'`<br/>
 ENTRYPOINT is running the command where it placed<br/>
 ENTRYPOINT ['option1', 'option2'] # is mean `docker run this_image --option1 --option2` <br/> 
 ENTRYPOINT ['rspec'] # is mean `docker run this_image rspec`<br/>
+
 #### 2.1.5 Execute docker-compose -d to hide the output of the container
 `docker-compose up -d website`
+
 #### 2.1.6 Run container unit-test with the option to remove the container after use
-`docker-compose run --rm unit-test`<be/>
+`docker-compose run --rm unit-test`<br/>
 The dot '.' should be shown as result of the successful test
+
+#### 2.1.7 Add tests
