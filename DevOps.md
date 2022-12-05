@@ -87,5 +87,7 @@ Stop the running container and remove the network<br/>
 * Rack Test is a very simple web browser that just renders HTML and tests it, but it can't do more complicated things like running Javascript or computing CSS.
 * Selenium is a web driver that spins up a real web browser and tests against whatever the web browser sees, which is nice because our website does have computed CSS, and spinning up a real web browser and getting the results of that computed CSS.
 
-Create new directories 'spec' and 'spec/unit' in the project root directory
+Create new directories 'spec' and 'spec/unit' in the project root directory<br/>
+`$ mkdir spec`<br/>
+`$ mkdir spec/unit`<br/>
 
