@@ -238,7 +238,7 @@ services:
 `$ docker-compose run --rm unit-test`
 
 #### 2.2.1 Open VNC (VNC Viewer for Windows) 
-localhost:5901
+`localhost:5901`<br/>
 password: secret
 
 #### 2.1.13 Run container unit-tests
