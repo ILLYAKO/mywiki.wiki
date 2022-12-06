@@ -207,10 +207,8 @@ describe "Example page render unit tests" do
 end
 
 ```
-#### 2.1.10 Run container unit-tests
-`$ docker-compose run --rm unit-test`
 
-#### 2.1.11 Add Selenium to docker-compose.yml
+#### 2.1.10 Add Selenium to docker-compose.yml
 ```yaml
 version: "3.7"
 services:
@@ -235,8 +233,9 @@ services:
       - 80:80
 ```
 
-#### 2.1.12 Run service website selenium
-`$ docker-compose up -d website selenium`
+#### 2.1.11 Run service website selenium and Run container unit-tests
+`$ docker-compose up -d website selenium`<br/>
+`$ docker-compose run --rm unit-test`
 
 #### 2.2.1 Open VNC (VNC Viewer for Windows) 
 localhost:5901
