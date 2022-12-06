@@ -190,7 +190,7 @@ Capybara.register_driver :selenium do |app|
     app,
     browser: :remote,
     url: "http://#{ENV['SELENIUM_HOST']}:#{ENV['SELENIUM_PORT']}/wd/hub",
-    desired_capabilities: Selenium::WebDriver::Remote::Capabilities.chrome(
+    capabilities: Selenium::WebDriver::Remote::Capabilities.chrome( # desired_capabilities was replaced by capabilities in new Capybara 4
       "chromeOptions" => {
         "args" => ['--no-default-browser-check']
       }
