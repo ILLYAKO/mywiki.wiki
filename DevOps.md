@@ -275,7 +275,7 @@ ENTRYPOINT [ "/terraform" ]
 `~$ exit`<br/>
 
 #### 3.4 Build Terraform docker image with name and source file and temporary working directory - context ($PWS or dot ".")(same directory)
-`docker build --tag terraform --file terraform.Dockerfile .`
+`docker build --tag terraform --file terraform.dockerfile .`
 
 #### 3.5 Run Terraform docker container and remove it and show the version
 `docker run --rm terraform -version`
@@ -287,6 +287,7 @@ service:
   terraform:
     build:
       context: .
+      dockerfile: terraform.dockerfile
 ...
 ```
 
@@ -340,6 +341,7 @@ output "website_bucket_url" {
 ```
 
 #### 3.9. Init Terraform with docker-compose
+`docker-compose run --rm terraform init`
 
 
 
