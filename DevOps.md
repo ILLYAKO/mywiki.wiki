@@ -309,12 +309,11 @@ service:
 #### 3.6.1 Run Terraform docker-compose
 `$ docker-compose run --rm terraform`
 
-#### 3.7. AWS
-AWS - Amazon Web Service is a cloud provider of resources for Amazon data center
-Elastic Cloud Compute or EC2 allows the creation of virtual machines
-Amazon S3 is a simple storage service
-console.aws.amazon.com
-the project will be copied into the bucket of the S3
+#### 3.7. [AWS console](https://console.aws.amazon.com)
+AWS - Amazon Web Service is a cloud provider of resources for Amazon data center.<br/>
+Elastic Cloud Compute or EC2 allows the creation of virtual machines.<br/>
+Amazon S3 is a simple storage service.<br/>
+The project will be copied into the bucket of the S3.<br/>
 
 #### 3.8 Terraform (terraform.io) configuration file main.tf is the Terraform entry point.
 ```terraform 
@@ -359,8 +358,16 @@ output "website_bucket_url" {
 `docker-compose run --rm terraform init`
 
 #### 3.10 Run Terraform plan
-`docker-compose run --rm terraform plan`
+`docker-compose run --rm terraform plan`<br/>
 Enter a value: us-east1  // closest server location
+
+#### 3.11 Run Terraform apply
+`docker-compose run --rm terraform apply`<br/>
+
+#### 3.12 Add AWS in docker-compose
+```yaml
+
+```
 
 
 
