@@ -246,6 +246,12 @@ password: secret
 ***
 
 ## 3. Infrastructure as Code with Terraform
+>Terraform is an open-source infrastructure-as-configuration software tool created by HashiCorp. Users define and provide data center infrastructure using a declarative configuration language known as HashiCorp Configuration Language, or optionally JSON. the file is saved in .terraform/terraform.tfstate
+Terraform backend is usually stored in AWS S3
+Terraform plugins which created by providers
+CA certificate 
+add CA-certificate in docker file
+
 
 #### 3.1 Create Terraform Dockerfile
 ```dockerfile
@@ -257,6 +263,8 @@ MAINTAINER Illya Korotun <illya.korotun@gmainl.com>
 
 RUN wget -O /tmp/terraform.zip https://releases.hashicorp.com/terraform/0.12.12/terraform_0.12.12_linux_amd64.zip
 RUN unzip /tmp/terraform.zip -d /
+
+# add CA-certificate
 RUN apk add --no-cache ca-certificates curl
 
 # nobody user has privileges to execute
@@ -286,8 +294,15 @@ ENTRYPOINT [ "/terraform" ]
 service:
   terraform:
     build:
-      context: .
       dockerfile: terraform.dockerfile
+      context: .
+    environment:
+      AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID}"
+      AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY}"
+      AWS_REGION: "${AWS_REGION}"
+    volumes:
+      - $PWD:/app
+    working_dir: /app
 ...
 ```
 
@@ -342,6 +357,10 @@ output "website_bucket_url" {
 
 #### 3.9. Init Terraform with docker-compose
 `docker-compose run --rm terraform init`
+
+#### 3.10 Run Terraform plan
+`docker-compose run --rm terraform plan`
+Enter a value: us-east1  // closest server location
 
 
 
