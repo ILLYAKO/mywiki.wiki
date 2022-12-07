@@ -292,6 +292,7 @@ service:
 #### 3.6.1 Run Terraform docker-compose
 `$ docker-compose run --rm terraform`
 
+#### 3.7. AWS
 AWS - Amazon Web Service is a cloud provider of resources for Amazon data center
 Elastic Cloud Compute or EC2 allows the creation of virtual machines
 Amazon S3 is a simple storage service
