@@ -244,6 +244,15 @@ password: secret
 #### 2.1.13 Run container unit-tests
 `$ docker-compose run --rm unit-test`
 
-Setting up Selenium
+## Infrastructure as Code with Terraform
+
+#### Terraform Dockerfile
+```
+```
+
+#### Build Terraform image
+`$ docker build -t terraform . -f terraform.Dockerfile`
+
+
 
 
