@@ -43,7 +43,7 @@ Aptitude, YUM, and YaST are package managers that let you install anything on th
 The 'alpine' is the smallest version of the image
 
 #### 1.2.2. Dockerfiles lines:<br/>
-```
+```dockerfile
 FROM nginx:alpine                                   #parent image:tag
 
 MAINTAINER Illya Korotun <illya.korotun@gmail.com>  #author
@@ -63,7 +63,7 @@ EXPLOSE 80 #we want to map one(80) of the ports on my Mac to the port on the con
 >Docker compose is a simple and lightweight platform for running multiple container applications in a single stack and creating a network.
 
 ##### 1.3.1 **docker-compose.yml**<br/>
-```
+```yaml
 version: '3.7'   # docker compose version
 services:
   website:       # service name usually equals the container name
@@ -105,7 +105,7 @@ services:
 
 #### 2.1.2. Create a new file page_spec.rb<br/>
 `$ touch spec/unit/page_spec.rb`
-```
+```ruby
 # spec/unit/page_spec.rb
 require 'capybara'
 require 'capybara/dsl'
@@ -117,7 +117,7 @@ end
 ```
 
 #### 2.1.3 Edit [docker-compose](https://docs.docker.com/compose/) adding the 'unit-test'
-```
+```yaml
 version: "3.7"
 services:
   website:
@@ -139,7 +139,7 @@ services:
 
 #### 2.1.4 Create new file rspec.dockerfile
 $ `touch rspec.dockerfile`
-```
+```dockerfile
 # create from base ruby image
 FROM ruby:alpine 
 MAINTAINER Illy Korotun <illya.korotun@gmail.com>
@@ -205,7 +205,6 @@ describe "Example page render unit tests" do
     expect(page.has_selector? '.logo').to be true
   end
 end
-
 ```
 
 #### 2.1.10 Add Selenium to docker-compose.yml
@@ -247,7 +246,7 @@ password: secret
 ## Infrastructure as Code with Terraform
 
 #### Terraform Dockerfile
-```
+```dockerfile
 # create from Linux alpine
 FROM alpine
 MAINTAINER Illya Korotun <illya.korotun@gmainl.com>
@@ -265,9 +264,9 @@ USER nobody
 `$ docker build -t terraform . -f terraform.Dockerfile`
 
 #### Run container and remove(--rm) it when it done, using interactive command to use shell(--interactive) and shell session(--tty), and change entrypoint for container (sh terraform)
-`$ docker run --rm --interactive --tty --entrypoint sh terraform`
-`~$ /terraform` #check installed terraform in the container
-`~$ exit`
+`$ docker run --rm --interactive --tty --entrypoint sh terraform`<br/>
+`~$ /terraform` #check installed terraform in the container<br/>
+`~$ exit`<br/>
 
 
 
