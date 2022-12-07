@@ -67,7 +67,7 @@ EXPLOSE 80 #we want to map one(80) of the ports on my Mac to the port on the con
 version: '3.7'   # docker compose version
 services:
   website:       # service name usually equals the container name
-    build:       # looking for Dockerfile and build an image
+    build:       # look for Dockerfile and build an image
       context: . # Dockerfile address "."-current directory
     ports:       # container ports HOST:Container
       - 80:80    # Dockerfile address "."-current directory
@@ -76,7 +76,7 @@ services:
 ##### 1.3.2 **Run** docker-comose and build container
 `$ docker-compose run website`
 
-##### 1.3.3 **Up** docker-comose and build container and make port maping
+##### 1.3.3 **Up** docker-comose and build container and make port mapping
 `$ docker-compose up`
 
 ##### 1.3.4 Show a list of the docker-compose container running in
@@ -110,8 +110,8 @@ services:
 require 'capybara'
 require 'capybara/dsl'
 
-describe "Ecample page render unit tests" do
-  it "Shold show the Explore California logo" do
+describe "Example page render unit tests" do
+  it "Should show the Explore California logo" do
   end
 end
 ```
@@ -148,14 +148,14 @@ MAINTAINER Illy Korotun <illya.korotun@gmail.com>
 # add package ruby-nokogiri for parsing 
 RUN apk add build-base ruby-nokogiri
 
-# install in contaimer from ruby gem library rubygems.org
+# install in the container from the ruby gem library rubygems.org
 RUN gem install rspec capybara selenium-webdriver
 
 #Which process should start when the container is starting. Use double equate 
 ENTRYPOINT ["rspec"]
 ```
 Two way say container how to run `CMD` and `ENTRYPOINT`<br/>
-Every container start with the default comand `#/bin/sh -c`<br/>
+Every container start with the default command `#/bin/sh -c`<br/>
 CMD ["rspec"] # is mean `#/bin/sh -c "rspec"`<br/>
 
 ENTRYPOINT is running the command where it placed<br/>
@@ -167,7 +167,7 @@ ENTRYPOINT ['rspec'] # is mean `docker run this_image rspec`<br/>
 
 #### 2.1.6 Run container unit-test with the option to remove the container after use
 `$ docker-compose run --rm unit-test`<br/>
-The dot '.' should be shown as result of the successful test
+The dot '.' should be shown as a result of the successful test
 
 #### 2.1.7 Docker Compose config file
 `$ docker-compose config`
@@ -215,13 +215,13 @@ services:
     image: selenium/standalone-chrome-debug # debug version include VNC
     ports:
       - 4444:4444
-      - 5901:5900 # VNC ports. The 5900 is default VNC port
+      - 5901:5900 # VNC ports. The 5900 is the default VNC port
   unit-test: # new service
-    build: # build new image
+    build: # build a new image
       dockerfile: rspec.dockerfile #spesific dockerfile
       context: . #current context
-    volumes: # mount existen volume to container
-      - $PWD:/app #current directorin to /app
+    volumes: # mount the existing volume to the container
+      - $PWD:/app #current directory to /app
     command:
       - --pattern # entrypoint option
       - /app/spec/unit/*_spec.rb # entrypoint option test target
@@ -243,9 +243,11 @@ password: secret
 #### 2.1.13 Run container unit-tests
 `$ docker-compose run --rm unit-test`
 
-## Infrastructure as Code with Terraform
+***
 
-#### Terraform Dockerfile
+## 3. Infrastructure as Code with Terraform
+
+#### 3.1 Create Terraform Dockerfile
 ```dockerfile
 # create from Linux alpine
 FROM alpine
@@ -256,17 +258,47 @@ MAINTAINER Illya Korotun <illya.korotun@gmainl.com>
 RUN wget -O /tmp/terraform.zip https://releases.hashicorp.com/terraform/0.12.12/terraform_0.12.12_linux_amd64.zip
 RUN unzip /tmp/terraform.zip -d /
 
-# nobody - user has privileges to execute
+# nobody user has privileges to execute
 USER nobody 
+
+# check installed terraform in the container
+ENTRYPOINT [ "/terraform" ]
 ```
 
-#### Build Terraform image
+#### 3.2 Build Terraform image
 `$ docker build -t terraform . -f terraform.Dockerfile`
 
-#### Run container and remove(--rm) it when it done, using interactive command to use shell(--interactive) and shell session(--tty), and change entrypoint for container (sh terraform)
+#### 3.3 Run container and remove(--rm) it when it done, using interactive command to use shell(--interactive) and shell session(--tty), and change entrypoint for container (sh terraform)
 `$ docker run --rm --interactive --tty --entrypoint sh terraform`<br/>
 `~$ /terraform` #check installed terraform in the container<br/>
 `~$ exit`<br/>
+
+#### 3.4 Build Terraform docker image with name and source file and temporary working directory - context ($PWS or dot ".")(same directory)
+`docker build --tag terraform --file terraform.Dockerfile .`
+
+#### 3.5 Run Terraform docker container and remove it and show the version
+`docker run --rm terraform -version`
+
+#### 3.6 Add Terraform to docker-compose
+```yaml
+...
+service:
+  terraform:
+    build:
+      context: .
+...
+```
+
+#### 3.6.1 Run Terraform docker-compose
+`$ docker-compose run --rm terraform`
+
+AWS - Amazon Web Service is a cloud provider of resources for Amazon data center
+Elastic Cloud Compute or EC2 allows the creation of virtual machines
+Amazon S3 is a simple storage service
+console.aws.amazon.com
+the project will be copied into the bucket of the S3
+
+
 
 
 
