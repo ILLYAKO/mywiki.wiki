@@ -248,10 +248,27 @@ password: secret
 
 #### Terraform Dockerfile
 ```
+# create from Linux alpine
+FROM alpine
+MAINTAINER Illya Korotun <illya.korotun@gmainl.com>
+
+#download Terraform from https://developer.hashicorp.com/terraform/downloads
+
+RUN wget -O /tmp/terraform.zip https://releases.hashicorp.com/terraform/0.12.12/terraform_0.12.12_linux_amd64.zip
+RUN unzip /tmp/terraform.zip -d /
+
+# nobody - user has privileges to execute
+USER nobody 
 ```
 
 #### Build Terraform image
 `$ docker build -t terraform . -f terraform.Dockerfile`
+
+#### Run container and remove(--rm) it when it done, using interactive command to use shell(--interactive) and shell session(--tty), and change entrypoint for container (sh terraform)
+`$ docker run --rm --interactive --tty --entrypoint sh terraform`
+`~$ /terraform` #check installed terraform in the container
+`~$ exit`
+
 
 
 
