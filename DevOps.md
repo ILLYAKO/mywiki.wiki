@@ -257,6 +257,7 @@ MAINTAINER Illya Korotun <illya.korotun@gmainl.com>
 
 RUN wget -O /tmp/terraform.zip https://releases.hashicorp.com/terraform/0.12.12/terraform_0.12.12_linux_amd64.zip
 RUN unzip /tmp/terraform.zip -d /
+RUN apk add --no-cache ca-certificates curl
 
 # nobody user has privileges to execute
 USER nobody 
@@ -298,6 +299,49 @@ Elastic Cloud Compute or EC2 allows the creation of virtual machines
 Amazon S3 is a simple storage service
 console.aws.amazon.com
 the project will be copied into the bucket of the S3
+
+#### 3.8 Terraform (terraform.io) configuration file main.tf is the Terraform entry point.
+```terraform 
+data "aws_iam_policy_document" "bucket_policy" {
+  statement {
+    sid = "PublicReadGetObject"
+    effect = "Allow"
+    actions = [ "s3:GetObject" ]
+    principals {
+      type = "*"
+      identifiers = [ "*" ]
+    }
+    resources = [ "arn:aws:s3:::explorecalifornia.org/*" ]
+  }
+}
+
+/* We can access properties from data sources using this format:
+   ${data.<data_source_type>.<data_source_name>.<property>.
+
+   In this case, we need the JSON document, which the documentation
+   says can be accessed from the .json property. */
+
+resource "aws_s3_bucket" "website" {
+  bucket = "explorecalifornia.org"  // The name of the bucket.
+  acl    = "public-read"            /* Access control list for the bucket.
+                                       Websites need to be publicly-available
+                                       to the Internet for website hosting to
+                                       work. */
+  policy = "${data.aws_iam_policy_document.bucket_policy.json}"
+  website {
+    index_document = "index.htm"   // The root of the website.
+    error_document = "error.htm"   // The page to show when people hit invalid pages.
+  }
+}
+
+output "website_bucket_url" {
+  value = "${aws_s3_bucket.website.website_endpoint}"
+}
+```
+
+#### 3.9. Init Terraform with docker-compose
+
+
 
 
 
