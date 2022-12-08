@@ -366,7 +366,19 @@ Enter a value: us-east1  // closest server location
 
 #### 3.12 Add AWS in docker-compose
 ```yaml
-
+services:
+...
+  aws:
+    image: organs/awscli
+    environment:
+      AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID}"
+      AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY}"
+      AWS_REGION: "${AWS_REGION}"
+      AWS_DEFAULT_REGION: us-weat-2
+    volumes:
+      - $PWD:/app
+    working_dir: /app
+...
 ```
 
 
