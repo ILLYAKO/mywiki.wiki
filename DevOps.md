@@ -337,7 +337,7 @@ data "aws_iam_policy_document" "bucket_policy" {
    says can be accessed from the .json property. */
 
 resource "aws_s3_bucket" "website" {
-  bucket = "explorecalifornia.org"  // The name of the bucket.
+  bucket = "explorecalifornia.org"  // The name of the bucket. It should be unique. 
   acl    = "public-read"            /* Access control list for the bucket.
                                        Websites need to be publicly-available
                                        to the Internet for website hosting to
@@ -353,6 +353,7 @@ output "website_bucket_url" {
   value = "${aws_s3_bucket.website.website_endpoint}"
 }
 ```
+The terraform state should be removed from the public repository.
 
 #### 3.9. Init Terraform with docker-compose
 `docker-compose run --rm terraform init`
@@ -374,18 +375,112 @@ services:
       AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID}"
       AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY}"
       AWS_REGION: "${AWS_REGION}"
-      AWS_DEFAULT_REGION: us-weat-2
+      AWS_DEFAULT_REGION: us-west-2
     volumes:
       - $PWD:/app
     working_dir: /app
 ...
 ```
+#### 3.12.1. Run AWS CLI
+The default entrypoint 'sh'
+`$ docker-compose run --rm aws`
 
+#### 3.12.2. Run AWS CLI and see the EC2
+`$ docker-compose run --rm --entrypoint aws aws ec2 describe-instances`
 
+#### 3.12.3. Run AWS CLI and get the URL of the buckets
+`$ docker-compose run -rm terraform output`
 
+#### 3.12.4. Run AWS CLI and copy local to buckets (Deploy)
+`$ docker-compose run -rm --entrypoint aws aws s3 cp --recursive website/ s3://explorecalifornia.org`
 
+#### 3.12.5. Run AWS CLI and See what is in the buckets
+`$ docker-compose run -rm --entrypoint aws aws s3 ls s3://explorecalifornia.org*`
 
+#### 3.12.6. Run AWS CLI and Delete the buckets
+`$ docker-compose run -rm --entrypoint aws aws s3 rm s3://explorecalifornia.org --recursive`
 
+#### 3.12.7. Run AWS CLI and Desrtoy
+`$ docker-compose run -rm terraform destroy`
 
+#### 3.13. Integration test
+#### 3.13.1. Create a new directory "spec/integration" and copy the unit test
+`$ mkdir spec/integration`
+`$ cp spec/unit/page_spec.rb spec/integration/`
 
+#### 3.13.2. Change  'Capybara.app_host' in the page_spec.rd
+```ruby
+include Capybara::DSL
+Capybara.app_host = "http://#{ENV['WEBSITE_URL']}"
+...
+```
 
+#### 3.13.3. Run Terraform
+`docker-compose run --rm terraform plan`
+`docker-compose run --rm terraform apply`
+
+#### 3.13.4. Add integration test in the docker-compose
+```yaml
+services:
+...
+  integration-test: # new service
+    environment:
+      SELENIUM_HOST: selenium
+      SELENIUM_PORT: 4444
+    volumes: # mount existen volume to container
+      - $PWD:/app #current directorin to /app
+    build: # build new image
+      dockerfile: rspec.dockerfile #spesific dockerfile
+      context: . #current context
+    command:
+      - --pattern # entrypoint option
+      - /app/integration/unit/*_spec.rb # entrypoint option test target  
+...
+```
+
+#### 3.13.5. Run integration test
+#### 3.13.5.1. Copy to s3
+`$ docker-compose run -rm --entrypoint aws aws s3 cp --recursive website/ s3://explorecalifornia.org`
+`$ docker-compose up -d selenium`<br/>
+  Start VNC session localhost:5901<br/>
+`$ docker-compose run --rm -e WEBSITE_URL=your_remote_site_url integration-test`
+"." is mean that it is passing test
+
+#### 3.13.6. If we don't need the website it could be deleted and destroyed
+#### 3.13.6.1. Run AWS CLI and Delete the buckets
+`$ docker-compose run -rm --entrypoint aws aws s3 rm s3://explorecalifornia.org --recursive`
+
+#### 3.13.6.2. Run AWS CLI and Desrtoy
+`$ docker-compose run -rm terraform destroy`
+
+#### 3.13.6.3. Down Selenium container
+`$ docker-compose down`
+
+***
+
+## 4. CI Jenkins on docker
+
+#### 4.1 Jenkins on docker
+
+#### 4.1.1 jenkins.dockerfile
+```docker
+# hub.docker.com
+FROM jenkins/jenkins:alpine
+MAINTAINER Illya Korotun <illya.korotun@gmail.com>
+
+# Jenkins plugins
+COPY plugins.txt /usr/share/jenkins/plugins.txt
+
+# Install jenkins plugins
+RUN /usr/local/bin/install-plugins.sh < /usr/share/jenkins/plugins.txt
+
+# Expose jenkins default port
+EXPOSE 8080
+
+```
+
+#### 4.1.2 jenkins plugins.txt
+plugins.jenkins.io
+workflow-aggregator
+seed
+git
