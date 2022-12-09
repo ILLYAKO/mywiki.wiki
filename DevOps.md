@@ -523,8 +523,8 @@ or in the file /var/jenkins_home/secrets/initialAdminPassword<br/>
 Start using Jenkins
 
 #### 4.1.6. Create Jenkinsfile https://www.jenkins.io/doc/book/pipeline/syntax/
-declarative Jenkins pipeline (more readable)
-scriptive Jenkins pipeline (Grovy)
+declarative Jenkins pipeline (more readable)<br/>
+scriptive Jenkins pipeline (Grovy)<br/>
 ```
 pipeline {    //
   agent any  // what kind of Jenkins slaves to build this job on
