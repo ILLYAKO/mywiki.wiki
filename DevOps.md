@@ -460,7 +460,7 @@ services:
 
 ## 4. CI Jenkins on docker
 
-#### 4.1 Jenkins on docker
+#### 4.1 Dockerized instance of Jenkins
 
 #### 4.1.1 jenkins.dockerfile
 ```docker
@@ -549,5 +549,43 @@ pipeline {    //
   }
 }
 ```
+#### 4.1.7. Add scripts
+
+#### 4.1.7.1. build.sh
+```sh
+echo "I am running: $0"
+
+```
+#### 4.1.7.2. unit_tests.sh
+```sh
+echo "I am running: $0"
+
+```
+#### 4.1.7.3. deploy_website.sh
+```sh
+echo "I am running: $0"
+
+```
+#### 4.1.8. Git
+#### 4.1.8.1. Git initialize
+`$ git init`
+#### 4.1.8.2. Add .gitignore
+```git
+node_modules
+.DS_Store
+.idea/*
+jenkins_home/
+```
+#### 4.1.8.3. Create a new branch if not exist
+`git checkout -b master` // production ready branch
+#### 4.1.8.4. Update the index using the current content found in the working tree, to prepare the content staged for the next commit.
+`git add .`
+#### 4.1.8.5. Commit files
+`git commit -m "Initialize repository."`
+#### 4.1.9.
+`docker-compose up jenkins`
+
+
+
 
 
