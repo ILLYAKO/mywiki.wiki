@@ -472,15 +472,56 @@ MAINTAINER Illya Korotun <illya.korotun@gmail.com>
 COPY plugins.txt /usr/share/jenkins/plugins.txt
 
 # Install jenkins plugins
-RUN /usr/local/bin/install-plugins.sh < /usr/share/jenkins/plugins.txt
+# RUN /usr/local/bin/install-plugins.sh < /usr/share/jenkins/plugins.txt
+RUN jenkins-plugin-cli -f /usr/share/jenkins/plugins.txt
 
 # Expose jenkins default port
 EXPOSE 8080
-
 ```
 
 #### 4.1.2 jenkins plugins.txt
-plugins.jenkins.io
-workflow-aggregator
-seed
-git
+plugins.jenkins.io<br/>
+workflow-aggregator<br/>
+seed<br/>
+git<br/>
+
+#### 4.1.3 Add a new service Jenkins in docker-compose.yml
+```yaml
+...
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: jenkins.dockerfile
+    volumes:
+      - $PWD/jenkins_home:/var/jenkins_home #Jenkins working directory on HOST : Container
+      - $PWD:/app #current directory for app HOST:Container chenge to Git
+    ports:
+      - 8080:8080 # HOST_port:Container_port
+...
+```
+#### 4.1.4 Up Jenkins container
+`$ docker-compose up Jenkins`
+
+#### 4.1.5. Open Jenkins in the browser http://localhost:8080
+
+username: admin
+password in the log
+```
+Jenkins initial setup is required. An admin user has been created and a password generated.
+
+Please use the following password to proceed to installation:
+
+
+ccc96995dba047faa4280bc57471d001
+
+
+This may also be found at: /var/jenkins_home/secrets/initialAdminPassword
+```
+or in the file /var/jenkins_home/secrets/initialAdminPassword<br/>
+**Not commit Jenkins home to Git repository**
+Start using Jenkins
+
+#### 4.1.6. Create Jenkinsfile
+
+
