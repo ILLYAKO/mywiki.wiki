@@ -582,8 +582,29 @@ jenkins_home/
 `git add .`
 #### 4.1.8.5. Commit files
 `git commit -m "Initialize repository."`
-#### 4.1.9.
+#### 4.1.9. Jenkins
 `docker-compose up jenkins`
+#### 4.1.9.1. Login http://localhost:8080/
+username: admin
+password: in /var/jenkins_home/secrets/initialAdminPassword
+
+#### 4.1.9.2. Start building your software project<br/>
+Create job<br/>
+Enter an item name: "Explore_California_CI"<br/>
+Multibranch Pipeline - Ok<br/>
+Configuration:<br/>
+ General: <br/>
+   Display Name: Explore California CI name<br/>
+   Description: This pipeline deploys the Explore California website.<br/>
+   Branch Sources: Add Source: Git: Project Repository: file:///app (or https://github.com/ILLYAKO/DevOps-foundations.git)<br/>
+ Build Configuration<br/>
+  Mode by Jenkins<br/>
+  Script Path Jenkins<br/>
+Save - Apply
+#### 4.1.9.3. Go to Dashboard - Explore California CI name
+
+
+
 
 
 
