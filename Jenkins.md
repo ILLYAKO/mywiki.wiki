@@ -7,7 +7,8 @@ _jenkins-docker-app_
 4. Jenkinsfile<br/>
 Code -> Commit-> Git Repo-> Trigger build -> Jenkinsfile:test, build, deploy
 
-# 1. Run Jenkins in Docker Container (setup)
+# 1. Jenkins Container Setup
+>Run Jenkins in Docker Container
 
 ## 1.1. Find a Jenkins image in [dockerhub](https://hub.docker.com/)
 The image '[jenkins/jenkins](https://hub.docker.com/r/jenkins/jenkins)' should be used.
@@ -42,7 +43,7 @@ This may also be found at: /var/jenkins_home/secrets/initialAdminPassword
 ### 1.3.4. Install suggested plugins
 
 ### 1.3.5. Create the First Admin User
-Ilya 1234 Illya K ilhaifa@yandex.ru Jenkins URL http://localhost:8080/ Save and Finish
+IlLya 1234 Illya K ilhaifa@yandex.ru Jenkins URL http://localhost:8080/ Save and Finish
 
 ### 1.3.6. + New Item
 * Freestyle: simple, single tasks e.g. run tests
@@ -50,6 +51,41 @@ Ilya 1234 Illya K ilhaifa@yandex.ru Jenkins URL http://localhost:8080/ Save and 
 * Multibranch Pipeline : like pipeline for multiple branches
 
 ### 1.3.7. Go to Dashboard -> Manage Jenkins -> Manage Plugins
+Updates
+Available plugins
+Installed plugins
+Advanced settings
+Download progress
 
+# 2. Create Multibrach Pipeline with Git
+## 2.1 + New Item
+Name: "my-pipeline"
+## 2.2. Multibranch Pipeline
+Branch Source = Project you want to build<br/>
+Add Source -> Git<br/>
+Project Repository - Specify the URL of this remote repository. This uses the same syntax as your git clone command HTTPS.<br/>
+https://github.com/ILLYAKO/jenkins-docker-app.git<br/>
+Behaviours -> Add -> Filter by name (with regular expression) -> .* (default means all branches)<br/>
+Build Configuration
+Mode ->  by Jenkins(default)<br/>
+Script Path -> Jenkinsfile(default)<br/>
+
+### 2.2.1 Jenkins Credentials
+"Credentials" Plugin to store and manage them centrally<br/>
+Dashboards -> Manage Jenkins -> Manage Credentials -> Credentials -> Jenkins System(Store) -> global(Domains)  -> Add Credentials
+
+Kinds:<br/>
+-Username with password<br/>
+-GitHub App<br/>
+-SSH Username with private key <br/>
+-Secret file<br/>
+-Secret text<br/>
+-Certificate<br/>
+
+Credential Scopes:<br/>
+-System: Only available on Jenkins server NOT for Jenkins jobs<br/>
+-Global: Everywhere accessible<br/>
+
+ID = Reference for your credentials 
 
 
