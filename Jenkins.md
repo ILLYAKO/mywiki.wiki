@@ -7,7 +7,7 @@ _jenkins-docker-app_
 4. Jenkinsfile<br/>
 Code -> Commit-> Git Repo-> Trigger build -> Jenkinsfile:test, build, deploy
 
-# 1. Run Jenkins in Docker Container
+# 1. Run Jenkins in Docker Container (setup)
 
 ## 1.1. Find a Jenkins image in [dockerhub](https://hub.docker.com/)
 The image '[jenkins/jenkins](https://hub.docker.com/r/jenkins/jenkins)' should be used.
@@ -21,10 +21,13 @@ The image '[jenkins/jenkins](https://hub.docker.com/r/jenkins/jenkins)' should b
 
 ## 1.3. Run docker container in CLI
 `docker run -p 8080:8080 -p 50000:50000 -d -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts`
+
 ### 1.3.1. Docker Container list
 `docker ps`
+
 ### 1.3.2. Docker logs
 `docker logs your_ContainerID`
+
 #### 1.3.2.1  An **admin** user has been created and a password generated
 ```log
 Jenkins initial setup is required. An admin user has been created and a password generated.
@@ -35,7 +38,18 @@ Please use the following password to proceed to installation:
 This may also be found at: /var/jenkins_home/secrets/initialAdminPassword
 ```
 ### 1.3.3. Open browser localhost:8080 and insert the admin password from the log
+
 ### 1.3.4. Install suggested plugins
+
 ### 1.3.5. Create the First Admin User
 Ilya 1234 Illya K ilhaifa@yandex.ru Jenkins URL http://localhost:8080/ Save and Finish
+
+### 1.3.6. + New Item
+* Freestyle: simple, single tasks e.g. run tests
+* Pipeline: whole delivery cycle e.g. test|build|... for a single branch
+* Multibranch Pipeline : like pipeline for multiple branches
+
+### 1.3.7. Go to Dashboard -> Manage Jenkins -> Manage Plugins
+
+
 
