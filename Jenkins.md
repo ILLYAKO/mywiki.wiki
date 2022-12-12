@@ -134,7 +134,7 @@ Filter by name(with regular expression):^dev|master|feature.*$<br/>
 -'agent' -where to execute
 -'stages' -where the 'work' happens
    -'stage' and 'steps'
--'step'  -where execute a command in Jenkins server
+-'step'  -where execute a command in the Jenkins server
 ```
 pipeline {
     agent any
@@ -185,19 +185,74 @@ Dashboard->my-pieline->branch->Build History(choose last)-> Replay -> Main Scrip
 Dashboard->my-pieline->branch->Build History(choose dropdown menu) -> Restart from Stage -> Chose Stage -> Run
 
 # 4. Trigger Jenkins build automatically
-Git Integration
--Push Notification
--Polling for Changes
-commit -> Git Repo -> trigger build
+Git Integration<br/>
+-Push Notification<br/>
+-Polling for Changes<br/>
+commit -> Git Repo -> trigger build<br/>
 
 2 ways to trigger a build
--Push Notification: Version Control notifies Jenkins on a new commit(more efficient)
--Polling: Jenkins polls in regular intervals
+-Push Notification: Version Control notifies Jenkins on a new commit(more efficient)<br/>
+-Polling: Jenkins polls in regular intervals<br/>
 
-# 4.1. Push notification
--Install the Jenkins plugin based on your Version Control System
--Configure Repository Server Hostname
--Access Token and Credential
+### 4.1. Push notification
+Trigger build:<br/>
+-Install the Jenkins plugin based on your Version Control System<br/>
+-Configure Repository Server Hostname<br/>
+-Access Token and Credential in Dashboard->Manage Jenkins->Configure System->GitHub->Add GitHub Server<br/>
+Developer->commits->Git Repo->pushes to->Jenkins Webhook url->Jenkins lets me trigger that build for you
+
+### 4.2. Polling
+Dashboard->my-pipeline->Configuration->Scan Multibranch Pipeline Triggers->Interval(1 hour)->Save
+Goof strategy to configure both as a backup plan
+
+# 5. Jenkinsfile configuration
+>Scripted pipeline. Pipeline as a code
+-scripted pipeline
+-is created in your repository
+
+### 5.1. From Scripted to Declarative Pipeline Syntax
+Pipeline Syntax<br/>
+* Scripted
+-first syntax<br/>
+-Groovy engine<br/>
+-Advanced scripting capabilities, high flexibility<br/>
+-difficult to start<br/>
+* Declarative
+-recent addition
+-easier to get started, but not that powerful
+-pre-defined structure
+
+### 5.2. Required Fields of Jenkinsfile
+-'pipeline' must be top-level
+-'agent' -where to execute
+-'stages' -where the 'work' happens
+   -'stage' and 'steps'
+-'step'  -where execute a command in the Jenkins server
+```
+pipeline {
+    agent any
+    stages {
+        stage("build") {
+            steps {
+                echo 'building the application...'
+            }
+        }
+        stage("test") {
+            steps {
+                echo 'testing the application...'
+            }
+        }
+        stage("deploy") {
+            steps {
+                echo 'deploying the application...'
+            }
+        }
+    }
+}
+```
+
+### 5.3. Post Build Actions in Jenkinsfile
+
 
 
 
