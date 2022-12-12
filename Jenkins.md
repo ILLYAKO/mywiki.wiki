@@ -87,27 +87,27 @@ Kinds:<br/>
 Credential Scopes:<br/>
 -System: Only available on Jenkins server NOT for Jenkins jobs<br/>
 -Global: Everywhere accessible<br/>
--Project: Limited to project, ONLY with multibranch pipeline (on project page)
-
+-Project: Limited to project, ONLY with multibranch pipeline (on project page)<br/>
 ID = Reference for your credentials 
+
 #### 2.2.1.1 Create Jenkins Global Credentials
-Kind: User with password
-Scope: Global (Jenkins, nodes, items, all child items, etc)
-Username: global
-Password: 1234
-ID: global
+Kind: User with password<br/>
+Scope: Global (Jenkins, nodes, items, all child items, etc)<br/>
+Username: global<br/>
+Password: 1234<br/>
+ID: global<br/>
 
 #### 2.2.1.1 Create Jenkins System Credentials
-Kind: User with password
-Scope: System (Jenkins and nodes only)
-Username: system
-Password: 1234
-ID: system
+Kind: User with password<br/>
+Scope: System (Jenkins and nodes only)<br/>
+Username: system<br/>
+Password: 1234<br/>
+ID: system<br/>
 
 ### 2.2.2. Go to the pipeline "my-pipeline" git credentials
-kind: username with password
-Username: ilhaifa@yandex.ru
-password: *******
-ID: demo-app-git-credentials
+kind: username with password<br/>
+Username: ilhaifa@yandex.ru<br/>
+password: *******<br/>
+ID: demo-app-git-credentials<br/>
 
 
