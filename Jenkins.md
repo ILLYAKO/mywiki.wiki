@@ -66,7 +66,10 @@ Add Source -> Git<br/>
 Project Repository - Specify the URL of this remote repository. This uses the same syntax as your git clone command HTTPS.<br/>
 https://github.com/ILLYAKO/jenkins-docker-app.git<br/>
 Credentials - > choose created credentials for git repo.<br/>
-Behaviours -> Add -> Filter by name (with regular expression) -> .* (default means all branches)<br/>
+Behaviours -> Add -> 
+Behaviors: Discover branches<br/>
+Filter by name (with regular expression) -> .* (default means all branches)<br/>
+
 Build Configuration
 Mode ->  by Jenkins(default)<br/>
 Script Path -> Jenkinsfile(default)<br/>
@@ -109,5 +112,63 @@ kind: username with password<br/>
 Username: ilhaifa@yandex.ru<br/>
 password: *******<br/>
 ID: demo-app-git-credentials<br/>
+
+### 2.2.3. Discover branches by name
+Go Dashboard -> my-pipeline -> Configuration -> Branch Sources -> Behaviours -> Add <br/>
+Behaviors: Discover branches<br/>
+Filter by name(with regular expression):^dev|master|feature.*$<br/>
+
+# 3. Basic Jenkinsfile
+### 3.1. Pipeline Syntax
+* Scripted
+-first syntax<br/>
+-Groovy engine<br/>
+-Advanced scripting capabilities, high flexibility<br/>
+-difficult to start<br/>
+* Declarative
+-recent addition
+-easier to get started, but not that powerful
+-pre-defined structure
+### 3.2. Required Fields of Jenkinsfile
+-'pipeline' must be top-level
+-'agent' -where to execute
+-'stages' -where the 'work' happens
+   -'stage' and 'steps'
+-'step'  -where execute a command in Jenkins server
+```
+pipeline {
+    agent any
+    stages {
+        stage("build") {
+            steps {
+                echo 'building the application...'
+            }
+        }
+        stage("test") {
+            steps {
+                echo 'testing the application...'
+            }
+        }
+        stage("deploy") {
+            steps {
+                echo 'deploying the application...'
+            }
+        }
+    }
+}
+```
+### 3.2.1. Scan Multibranch Pipeline Now
+ Dashboard -> my-pipeline -> Scan Multibranch Pipeline Now
+### 3.2.2. Scan Multibranch Pipeline Log
+ Dashboard -> my-pipeline -> Scan Multibranch Pipeline Log
+
+**Project configuration must be done in the project pipeline  or Jenkinsfile (NOT in the branch)**
+
+### 3.2.3. Adjust and play Jenkinsfile directly in the version with Replay
+Dashboard->my-pieline->branch->Build History(choose last)-> Replay -> Main Script-> Change -> Run
+ 
+
+
+
 
 
