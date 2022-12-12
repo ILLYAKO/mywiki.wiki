@@ -65,10 +65,12 @@ Branch Source = Project you want to build<br/>
 Add Source -> Git<br/>
 Project Repository - Specify the URL of this remote repository. This uses the same syntax as your git clone command HTTPS.<br/>
 https://github.com/ILLYAKO/jenkins-docker-app.git<br/>
+Credentials - > choose created credentials for git repo.<br/>
 Behaviours -> Add -> Filter by name (with regular expression) -> .* (default means all branches)<br/>
 Build Configuration
 Mode ->  by Jenkins(default)<br/>
 Script Path -> Jenkinsfile(default)<br/>
+Save
 
 ### 2.2.1 Jenkins Credentials
 "Credentials" Plugin to store and manage them centrally<br/>
@@ -85,7 +87,27 @@ Kinds:<br/>
 Credential Scopes:<br/>
 -System: Only available on Jenkins server NOT for Jenkins jobs<br/>
 -Global: Everywhere accessible<br/>
+-Project: Limited to project, ONLY with multibranch pipeline (on project page)
 
 ID = Reference for your credentials 
+#### 2.2.1.1 Create Jenkins Global Credentials
+Kind: User with password
+Scope: Global (Jenkins, nodes, items, all child items, etc)
+Username: global
+Password: 1234
+ID: global
+
+#### 2.2.1.1 Create Jenkins System Credentials
+Kind: User with password
+Scope: System (Jenkins and nodes only)
+Username: system
+Password: 1234
+ID: system
+
+### 2.2.2. Go to the pipeline "my-pipeline" git credentials
+kind: username with password
+Username: ilhaifa@yandex.ru
+password: *******
+ID: demo-app-git-credentials
 
 
