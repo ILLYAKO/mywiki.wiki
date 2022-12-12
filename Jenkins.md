@@ -109,7 +109,7 @@ ID: system<br/>
 
 ### 2.2.2. Go to the pipeline "my-pipeline" git credentials
 kind: username with password<br/>
-Username: ilhaifa@yandex.ru<br/>
+Username: my@email.com<br/>
 password: *******<br/>
 ID: demo-app-git-credentials<br/>
 
@@ -166,6 +166,43 @@ pipeline {
 
 ### 3.2.3. Adjust and play Jenkinsfile directly in the version with Replay
 Dashboard->my-pieline->branch->Build History(choose last)-> Replay -> Main Script-> Change -> Run
+
+### 3.2.4. Add Groovy in the Jenkinsfile with the script
+```Jenkinsfile
+...
+            steps {
+                echo 'building the application...'
+                script{
+                    def test = 2+2 > 3 ? 'cool' : 'not good'
+                    echo test
+                }
+            }
+...
+
+```
+
+### 3.2.4. Restart from Stage
+Dashboard->my-pieline->branch->Build History(choose dropdown menu) -> Restart from Stage -> Chose Stage -> Run
+
+# 4. Trigger Jenkins build automatically
+Git Integration
+-Push Notification
+-Polling for Changes
+commit -> Git Repo -> trigger build
+
+2 ways to trigger a build
+-Push Notification: Version Control notifies Jenkins on a new commit(more efficient)
+-Polling: Jenkins polls in regular intervals
+
+# 4.1. Push notification
+-Install the Jenkins plugin based on your Version Control System
+-Configure Repository Server Hostname
+-Access Token and Credential
+
+
+
+
+
  
 
 
