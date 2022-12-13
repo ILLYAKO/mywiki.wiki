@@ -440,3 +440,34 @@ pipeline {
 ```
 ### 5.9. Adjust and play Jenkinsfile directly in the version with Replay
 Dashboard->my-pieline->branch->Build History(choose last)-> Replay -> Main Script-> Change -> Run
+
+***
+
+Learn Jenkins! Complete Jenkins Course - Zero to Hero
+https://youtu.be/6YZvp2GwT0A
+
+# 1. Jenkins Infrastructure - Master Server and Agents 
+Master Server
+-Controls Pipelines
+-Schedules Builds
+Agents/Minions
+-Perform the Build
+
+Workflow:
+1. Commit Triggers Pipeline
+2. Agent Selected based on Configured Labels
+3. Agent Runs Build
+
+Agent Types:
+- Permanent Agents: Dedicated Servers for Running jobs
+- Cloud Agents: Ephemeral/Dynamic Agents spun up on demand (Docker, Kubernetes)
+
+Build Types:
+- Freestyle Build
+   - Simplest method to create a build
+   - "Feels" like Shell Scripting
+- Pipelines
+  - Use theGroovy Syntax
+  - Use Stages to break down Components of builds (clone, build, test, package, deploy)
+
+
