@@ -388,6 +388,7 @@ If there is an empty parameter or choice, go to "Build with Parameters"<br/>
 Jenkins Dashboard  -> my-pipeline -> master-> Build with Parameters
 
 #### 5.8. Groovy script
+All environmental variables in Jenkinsfile are available in the groovy script
 ##### 5.8.1. Groovy file
 ```groovy
 def buildApp() {
@@ -437,13 +438,5 @@ pipeline {
             }
         }
 ```
-
-
-
-
- 
-
-
-
-
-
+### 5.9. Adjust and play Jenkinsfile directly in the version with Replay
+Dashboard->my-pieline->branch->Build History(choose last)-> Replay -> Main Script-> Change -> Run
