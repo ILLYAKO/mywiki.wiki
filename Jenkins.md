@@ -252,6 +252,137 @@ pipeline {
 ```
 
 ### 5.3. Post Build Actions in Jenkinsfile
+>Execute some logic AFTER all stages executed
+Conditions:<br/>
+-always
+-success
+-failure
+Build Status or Build Status Changes
+
+```
+pipeline {
+    agent any
+    stages {
+...        
+    }
+    post {
+        always{}
+        success{}
+        failure{}
+    }
+}
+```
+
+### 5.4. Define Conditionals / When expression
+> The "When condition" directs if steps will be executed
+```
+...
+        stage("build") {
+            when {
+                expression {
+                    BRANCH_NAME == 'dev' && CODE_CHANGE == true
+                }
+            }
+            steps {
+                echo 'testing the application...'
+            }
+        }
+        stage("test") {
+            when {
+                expression {
+                    BRANCH_NAME == 'dev' || BRANCH_NAME == 'master'
+                }
+            }
+            steps {
+                echo 'testing the application...'
+            }
+        }
+...
+```
+
+### 5.5. Environmental Variables
+> Jenkins variable located here http://localhost:8080/env-vars.html/
+Double quotes must use.
+```
+pipeline {
+    agent any
+    environment {
+        NEW_VERSION = '1.3.0'
+    }
+    stages {
+        stage("build") {
+            steps {
+                echo "building the application version ${NEW_VERSION}"
+            }
+...
+```
+#### 5.5.1. Using Credentials in Jenkinsfile
+1. Define Credentials in Jenkins GUI (Global Domain)
+2. "credentials("credentialId")" binds the credentials to your env variable
+3. For that you need a "Credentials Binding" Plugin
+```
+pipeline {
+    agent any
+    environment {
+        NEW_VERSION = '1.3.0'
+        SERVER_CREDENTIAS = credentials('server-credentials') // credentialID from Jenkins server 
+    }
+....
+```
+
+#### 5.5.2. Credentials in line
+```
+...
+stage("deploy") {
+    steps {
+        echo 'deploying the application...'
+        withCredentials([
+            usernamePassord(credentials: 'server-credentials', usernameVariable: USER, passwordVariable: PWD)
+        ]){
+            sh "some script ${USER} ${PWD}" 
+        }
+    }
+}
+...
+```
+#### 5.5.3. Credentials Plugins:
+-Credentials
+-Credentials Binding
+
+#### 5.6. Tools attribute for building tools
+Access build tools for your projects<br/>
+Only 3 build tools are available: gradle, maven, jdk
+the tool should be preinstalled in the Jenkins server Dashboard -> Manage Jankins -> Global Tool Configuration
+```
+pipeline {
+    agent any
+    tools{
+        maven 'Maven'
+    }
+...
+```
+#### 5.7. Jenkins Parameters
+Types of Parameter:<br/>
+-string (name, defaultValue, description)
+-choice (name, choices, description)
+-booleanParam (name, defaultValue, description)
+```
+pipeline {
+    agent any
+    parameters {
+        string(name: 'VERSION', defaultValue: '', description: 'version to deploy on prod')
+        choice(name: 'VERSION', choices: ['1.1.0', '1.2.0', '1.3.0'])
+        booleanParam(name: 'executeTests', defaultValue: true)
+    }
+...
+
+            when {
+                expression {
+                    params.executeTests == true
+                }
+            }
+...
+```
 
 
 
