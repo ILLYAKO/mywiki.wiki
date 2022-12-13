@@ -383,8 +383,60 @@ pipeline {
             }
 ...
 ```
+#### 5.7.1. Build with Parameters
+If there is an empty parameter or choice, go to "Build with Parameters"<br/>
+Jenkins Dashboard  -> my-pipeline -> master-> Build with Parameters
 
-
+#### 5.8. Groovy script
+##### 5.8.1. Groovy file
+```groovy
+def buildApp() {
+    echo 'building the application from grovy script'
+}
+def testApp() {
+    echo 'testing the application from grovy script'
+}
+def deployApp() {
+    echo 'deploying the application from grovy script'
+}
+return this
+```
+##### 5.8.2. Groovy script in Jenkinsfile
+```jenkins
+def gv
+pipeline {
+    agent any
+    parameters {
+        string(name: 'VERSION', defaultValue: '', description: 'version to deploy on prod')
+        choice(name: 'VERSION1', choices: ['1.1.0', '1.2.0', '1.3.0'])
+        booleanParam(name: 'executeTests', defaultValue: true)
+    }
+    environment {
+        NEW_VERSION = '1.3.0'
+        SERVER_CREDENTIAS = credentials('server-credentials') // credentialID from jendins server 
+    }
+    stages {
+        stage("init") {
+            steps {
+                script {
+                    gv = load "script.groovy"
+                }
+            }
+        }
+        stage("build") {
+            when {
+                expression {
+                    BRANCH_NAME == 'dev' && CODE_CHANGE == true
+                }
+            }
+            steps {
+                echo "building the application version ${NEW_VERSION}"
+                script {
+                    gv.buildApp()
+                }
+            }
+        }
+```
 
 
 
