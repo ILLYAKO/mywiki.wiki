@@ -545,14 +545,46 @@ https://localhost:8080/
 ### 2.5.2. Create the First Admin User
 Illya 1234 Illya K my@email.com Jenkins URL http://localhost:8080/ Save and Finish
 
-### Create New Item
+### 2.6 Create New Item
 Freestyle project
+name my_first_job
 
-## 2.6. Installation Reference:
+#### 2.6.1. Simple Build 
+Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell
+`echo "Hello world!!!"`
+->Save ->Build Now
+Output:
++ echo Hello world!!!   // command
+Hello world!!!          // result
+
+
+#### 2.6.2. List of available environment variables
+Dashboard->my_first_job->Configure->General->Build->See [the list of available environment variables](http://localhost:8080/env-vars.html)
+`echo "The build ID of this job is ${BUILD_ID}"`
+`echo "The built URL is ${BUILD_URL}"`
+->Save ->Build Now
+
+#### 2.6.3. Create the file
+Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell
+`ls -ltr`
+`echo "1234" > test.txt`
+`ls -ltr`
+->Save ->Build Now
+There is a file in Dashboard->my_first_job->Workspace
+
+#### 2.6.3. Delete Workspace
+Dashboard->my_first_job->Configure->Build Triggers-> Build Environment-> Delete workspace before build starts
+->Save ->Build Now
+
+
+
+
+
+## 2.x. Installation Reference:
 https://www.jenkins.io/doc/book/installing/docker/
 
 
-## 2.7. alpine/socat container to forward traffic from Jenkins to Docker Desktop on Host Machine
+## 2.x+1. alpine/socat container to forward traffic from Jenkins to Docker Desktop on Host Machine
 
 https://stackoverflow.com/questions/47709208/how-to-find-docker-host-uri-to-be-used-in-jenkins-docker-plugin
 ```
@@ -560,7 +592,7 @@ docker run -d --restart=always -p 127.0.0.1:2376:2375 --network jenkins -v /var/
 docker inspect <container_id> | grep IPAddress
 ```
 
-## 2.8. Using my Jenkins Python Agent
+## 2.x+2. Using my Jenkins Python Agent
 ```
 docker pull devopsjourney1/myjenkinsagents:python
 ```
