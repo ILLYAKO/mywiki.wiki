@@ -545,36 +545,75 @@ https://localhost:8080/
 ### 2.5.2. Create the First Admin User
 Illya 1234 Illya K my@email.com Jenkins URL http://localhost:8080/ Save and Finish
 
-### 2.6 Create New Item
-Freestyle project
-name my_first_job
+### 2.6 Create New Item `my_first_job`
+Freestyle project<br/>
+name my_first_job<br/>
 
 #### 2.6.1. Simple Build 
-Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell
-`echo "Hello world!!!"`
-->Save ->Build Now
-Output:
-+ echo Hello world!!!   // command
-Hello world!!!          // result
-
+Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell<br/>
+`echo "Hello world!!!"`<br/>
+->Save ->Build Now<br/>
+Output:<br/>
++ echo Hello world!!!   // command<br/>
+Hello world!!!          // result<br/>
 
 #### 2.6.2. List of available environment variables
-Dashboard->my_first_job->Configure->General->Build->See [the list of available environment variables](http://localhost:8080/env-vars.html)
-`echo "The build ID of this job is ${BUILD_ID}"`
-`echo "The built URL is ${BUILD_URL}"`
-->Save ->Build Now
+Dashboard->my_first_job->Configure->General->Build->See [the list of available environment variables](http://localhost:8080/env-vars.html)<br/>
+`echo "The build ID of this job is ${BUILD_ID}"`<br/>
+`echo "The built URL is ${BUILD_URL}"`<br/>
+->Save ->Build Now<br/>
 
 #### 2.6.3. Create the file
-Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell
-`ls -ltr`
-`echo "1234" > test.txt`
-`ls -ltr`
-->Save ->Build Now
-There is a file in Dashboard->my_first_job->Workspace
+Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell<br/>
+`ls -ltr`<br/>
+`echo "1234" > test.txt`<br/>
+`ls -ltr`<br/>
+->Save ->Build Now<br/>
+There is a file in Dashboard->my_first_job->Workspace<br/>
 
-#### 2.6.3. Delete Workspace
-Dashboard->my_first_job->Configure->Build Triggers-> Build Environment-> Delete workspace before build starts
-->Save ->Build Now
+#### 2.6.3. Delete Workspace<br/>
+Dashboard->my_first_job->Configure->Build Triggers-> Build Environment-> Delete workspace before build starts<br/>
+->Save ->Build Now<br/>
+
+### 2.7. Jenkins file structure in the Docker container
+Terminal WSL->Ubuntu<br/>
+`docker exec -it jenkins-blueocean bash`<br/>
+`pwd`<br/>
+`cd /var/jenkins_home`<br/>
+`ls -ltra`<br/>
+`cd workspace/my_first_job`<br/>
+
+### 2.8 Create New Item `my_python_job`
+Freestyle project<br/>
+name my_python_job<br/>
+
+#### 2.8.1. Source Code Management
+Dashboard->my_python_job->Configure->Source Code Management->Git->Repository URL<br/>
+`https://github.com/ILLYAKO/jenkins-journey.git`<br/>
+if the repository is private the credentials should be added<br/>
+
+#### 2.8.2. Execute shell 
+Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell<br/>
+`python3 helloworld.py`<br/>
+->Save ->Build Now<br/>
+Output:<br/>
++ python3 helloworld.py   // command<br/>
+Hello world          // result<br/>
+
+### 2.9. Docker Cloud Agent
+Dashboard->Manage Jenkins->Manage Nodes and Clouds-> Configure Cloud-> Go to plugin manager->Install Docker(Cloud Providers)->Download now and install after restart->Restart Jenkins checkbox-> wait for restart->Dashboard->Manage Jenkins->Go to plugin manager->Installed->4 installed docker plugins ->Dashboard->Manage Nodes and Clouds-> Configure Cloud-> Add a new cloud-> Docker->Docker Cloud Details->Run Docker Desktop
+New node configure the permanent agent to Jenkins(deprecated way)
+
+#### 2.9.1. Jenkins Agent using Desktop Docker
+#### 2.9.1.1. Launch a container running the alpine socad image
+`docker run -d --restart=always -p 127.0.0.1:2376:2375 --network jenkins -v /var/run/docker.sock:/var/run/docker.sock alpine/socat tcp-listen:2375,fork,reuseaddr unix-connect:/var/run/docker.sock
+docker inspect <container_id> | grep IPAddress`
+
+
+
+
+
+
 
 
 
