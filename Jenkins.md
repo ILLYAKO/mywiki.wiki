@@ -43,7 +43,7 @@ This may also be found at: /var/jenkins_home/secrets/initialAdminPassword
 ### 1.3.4. Install suggested plugins
 
 ### 1.3.5. Create the First Admin User
-IlLya 1234 Illya K ilhaifa@yandex.ru Jenkins URL http://localhost:8080/ Save and Finish
+IlLya 1234 Illya K my@email.com Jenkins URL http://localhost:8080/ Save and Finish
 
 ### 1.3.6. + New Item
 * Freestyle: simple, single tasks e.g. run tests
@@ -470,9 +470,31 @@ Build Types:
   - Use theGroovy Syntax
   - Use Stages to break down Components of builds (clone, build, test, package, deploy)
 
-# 2. Setting up Jenkins Docker Ccontainer
+# 2. Setting up Jenkins Docker Container
+## 2.0. Create or clone the project
+`git clone https://github.com/git_user_name/your_repo`
+`cd your_repo`
 
-## 2.1. Build Jenkins BlueOcean Docker Image
+## 2.1. Jenkins BlueOcean Docker Image
+>Blue Ocean allows users to graphically create, visualize and diagnose CI/CD Pipelines
+
+### 2.1.1. Dockerfile
+```dockerfile
+FROM jenkins/jenkins:2.332.3-jdk11
+USER root
+RUN apt-get update && apt-get install -y lsb-release
+RUN curl -fsSLo /usr/share/keyrings/docker-archive-keyring.asc \
+  https://download.docker.com/linux/debian/gpg
+RUN echo "deb [arch=$(dpkg --print-architecture) \
+  signed-by=/usr/share/keyrings/docker-archive-keyring.asc] \
+  https://download.docker.com/linux/debian \
+  $(lsb_release -cs) stable" > /etc/apt/sources.list.d/docker.list
+RUN apt-get update && apt-get install -y docker-ce-cli
+USER jenkins
+RUN jenkins-plugin-cli --plugins "blueocean:1.25.3 docker-workflow:1.28"
+```
+
+### 2.1.2. Build Jenkins BlueOcean Docker Image
 ```
 docker build -t myjenkins-blueocean:2.332.3-1 .
 ```
@@ -481,6 +503,8 @@ docker build -t myjenkins-blueocean:2.332.3-1 .
 ```
 docker network create jenkins
 ```
+### 2.2.1 Verify docker networks
+`docker network ls'
 
 ## 2.3. Run Docker Container
 ### 2.3.1. MacOS / Linux
@@ -503,17 +527,26 @@ docker run --name jenkins-blueocean --restart=on-failure --detach `
   --volume jenkins-docker-certs:/certs/client:ro `
   --publish 8080:8080 --publish 50000:50000 myjenkins-blueocean:2.332.3-1
 ```
-
+### 2.3.1 Verify Running Docker Container
+`docker ps`
 
 ## 2.4. Get Password
 ```
 docker exec jenkins-blueocean cat /var/jenkins_home/secrets/initialAdminPassword
 ```
+and put in the password field in localhost:8080
 
 ## 2.5. Connect to Jenkins
 ```
 https://localhost:8080/
 ```
+### 2.5.1. Install suggested plugins
+
+### 2.5.2. Create the First Admin User
+Illya 1234 Illya K my@email.com Jenkins URL http://localhost:8080/ Save and Finish
+
+### Create New Item
+Freestyle project
 
 ## 2.6. Installation Reference:
 https://www.jenkins.io/doc/book/installing/docker/
