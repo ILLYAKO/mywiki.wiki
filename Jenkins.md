@@ -601,13 +601,61 @@ Output:<br/>
 Hello world          // result<br/>
 
 ### 2.9. Docker Cloud Agent
-Dashboard->Manage Jenkins->Manage Nodes and Clouds-> Configure Cloud-> Go to plugin manager->Install Docker(Cloud Providers)->Download now and install after restart->Restart Jenkins checkbox-> wait for restart->Dashboard->Manage Jenkins->Go to plugin manager->Installed->4 installed docker plugins ->Dashboard->Manage Nodes and Clouds-> Configure Cloud-> Add a new cloud-> Docker->Docker Cloud Details->Run Docker Desktop
+Dashboard->Manage Jenkins->Manage Nodes and Clouds-> Configure Cloud-> Go to plugin manager->Install Docker(Cloud Providers)->Download now and install after restart->Restart Jenkins checkbox-> wait for restart-><br/>
+Dashboard->Manage Jenkins->Go to plugin manager->Installed->4 installed docker plugins -><br/>
+Run Docker Desktop<br/>
+Dashboard->Manage Nodes and Clouds-> Configure Cloud-> Add a new cloud-> Docker->Docker Cloud Details->S
 New node configure the permanent agent to Jenkins(deprecated way)
 
 #### 2.9.1. Jenkins Agent using Desktop Docker
 #### 2.9.1.1. Launch a container running the alpine socad image
-`docker run -d --restart=always -p 127.0.0.1:2376:2375 --network jenkins -v /var/run/docker.sock:/var/run/docker.sock alpine/socat tcp-listen:2375,fork,reuseaddr unix-connect:/var/run/docker.sock
-docker inspect <container_id> | grep IPAddress`
+`docker run -d --restart=always -p 127.0.0.1:2376:2375 --network jenkins -v /var/run/docker.sock:/var/run/docker.sock alpine/socat tcp-listen:2375,fork,reuseaddr unix-connect:/var/run/docker.sock`<br/>
+`docker ps`<br/>
+`docker inspect <container_id> | grep IPAddress` // Docker Host URI<br/>
+#### 2.9.1.2. Add Docker Host URI from 'docker.sock' container and port 2375
+`tcp://172.21.0.2:2375`
+#### 2.9.1.3. Tick Enabled check-box
+#### 2.9.1.4. Test connection and return version and Save
+#### 2.9.1.5. Create a Docker Agent template
+Dashboard->Manage Jenkins->Manage Nodes and Clouds->Configure Clouds->Docker Agent Templates<br/>
+Labels: docker-agent-alpine  // which agent should run the build<br/>
+Enabled<br/>
+Name: docker-agent-alpine // is the same as a Label<br/>
+Docker image: jenkins/agent:alpine-jdk11  // from docker hub or private repository in Registry Authentication... <br/>
+Container settings... is default<br/>
+Instance Capacity: 2 // maximum number of container<br/>
+Remote File System Root: /home/jenkins    // Jenkins working directory<br/>
+...<br/>
+Save<br/>
+#### 2.9.1.5.1. Using Labels to restrict Jobs to Agents
+Dashboard->my_first_job->Configure->General->Restrict where this project can be run->Label Expression->docker-agent-alpine 
+Save-> Build Now
+#### 2.9.1.6. Create a Docker Agent template for Python
+Dashboard->Manage Jenkins->Manage Nodes and Clouds->Configure Clouds->Docker Agent Templates-> Add Docker Template<br/>
+Labels: docker-agent-python<br/>
+Enabled<br/>
+Name: docker-agent-python <br/>
+Docker image: devopsjourney1/myjenkinsagents:python<br/>
+Container settings... is default<br/>
+Instance Capacity: 2<br/>
+Remote File System Root: /home/jenkins<br/>
+...<br/>
+Save<br/>
+Docker image: devopsjourney1/myjenkinsagents:python<br/>
+```docker
+FROM jenkins/agent:alpine-jdk11
+USER root
+RUN apk add python3
+RUN apk add py3-pip
+USER jenkins
+```
+#### 2.9.1.6.1. Using Labels to restrict Jobs to Agents
+Dashboard->my_python_job->Configure->General->Restrict where this project can be run->Label Expression->docker-agent-python 
+Save-> Build Now
+
+### 2.10. Setting Builds to be automatically triggered on commits 
+
+
 
 
 
