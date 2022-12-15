@@ -663,7 +663,47 @@ Dashboard->my_python_job->Configure->Source Code Management->Build Triggers->Pol
 `*/5****` // every 5 minute
 Save
 
-### 2.11. CI/CD Setting up Declarative Pipelines using Groovy 
+### 2.11. CI/CD Setting up Declarative Pipelines using Groovy
+Dashboard->New Item->my_first_build_pipeline->Pipeline->Ok->Pipeline->Script<br/>
+Declarative Pipeline is a relatively recent addition to Jenkins Pipeline which presents a more simplified and opinionated syntax on top of the Pipeline sub-systems.<br/>
+
+#### 2.11.1. Jenkinsfile Script template
+```jenkins
+pipeline {
+    agent { 
+        node {
+            label 'jenkins-agent-goes-here'
+            }
+      }
+    stages {
+        stage('Build') {
+            steps {
+                echo "Building.."
+                sh '''
+                echo "doing build stuff.."
+                '''
+            }
+        }
+        stage('Test') {
+            steps {
+                echo "Testing.."
+                sh '''
+                echo "doing test stuff..
+                '''
+            }
+        }
+        stage('Deliver') {
+            steps {
+                echo 'Deliver....'
+                sh '''
+                echo "doing delivery stuff.."
+                '''
+            }
+        }
+    }
+}
+```
+Save -> Build Now
  
 
 
