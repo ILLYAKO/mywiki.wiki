@@ -1,4 +1,318 @@
 # Jenkins
+https://youtu.be/6YZvp2GwT0A
+
+## 1. Jenkins Infrastructure - Master Server and Agents 
+Master Server
+-Controls Pipelines
+-Schedules Builds
+Agents/Minions
+-Perform the Build
+
+Workflow:
+1. Commit Triggers Pipeline
+2. Agent Selected based on Configured Labels
+3. Agent Runs Build
+
+Agent Types:
+- Permanent Agents: Dedicated Servers for Running jobs
+- Cloud Agents: Ephemeral/Dynamic Agents spun up on demand (Docker, Kubernetes)
+
+Build Types:
+- Freestyle Build
+   - Simplest method to create a build
+   - "Feels" like Shell Scripting
+- Pipelines
+  - Use theGroovy Syntax
+  - Use Stages to break down Components of builds (clone, build, test, package, deploy)
+
+## 2. Setting up Jenkins Docker Container
+### 2.0. Create or clone the project
+`git clone https://github.com/git_user_name/your_repo`
+`cd your_repo`
+
+### 2.1. Jenkins BlueOcean Docker Image
+>Blue Ocean allows users to graphically create, visualize and diagnose CI/CD Pipelines
+
+#### 2.1.1. Dockerfile
+```dockerfile
+FROM jenkins/jenkins:2.332.3-jdk11
+USER root
+RUN apt-get update && apt-get install -y lsb-release
+RUN curl -fsSLo /usr/share/keyrings/docker-archive-keyring.asc \
+  https://download.docker.com/linux/debian/gpg
+RUN echo "deb [arch=$(dpkg --print-architecture) \
+  signed-by=/usr/share/keyrings/docker-archive-keyring.asc] \
+  https://download.docker.com/linux/debian \
+  $(lsb_release -cs) stable" > /etc/apt/sources.list.d/docker.list
+RUN apt-get update && apt-get install -y docker-ce-cli
+USER jenkins
+RUN jenkins-plugin-cli --plugins "blueocean:1.25.3 docker-workflow:1.28"
+```
+
+#### 2.1.2. Build Jenkins BlueOcean Docker Image
+```
+docker build -t myjenkins-blueocean:2.332.3-1 .
+```
+
+### 2.2. Create network 'jenkins'
+```
+docker network create jenkins
+```
+#### 2.2.1 Verify docker networks
+`docker network ls'
+
+### 2.3. Run Docker Container
+#### 2.3.1. MacOS / Linux
+```
+docker run --name jenkins-blueocean --restart=on-failure --detach \
+  --network jenkins --env DOCKER_HOST=tcp://docker:2376 \
+  --env DOCKER_CERT_PATH=/certs/client --env DOCKER_TLS_VERIFY=1 \
+  --publish 8080:8080 --publish 50000:50000 \
+  --volume jenkins-data:/var/jenkins_home \
+  --volume jenkins-docker-certs:/certs/client:ro \
+  myjenkins-blueocean:2.332.3-1
+```
+
+#### 2.3.2. Windows
+```
+docker run --name jenkins-blueocean --restart=on-failure --detach `
+  --network jenkins --env DOCKER_HOST=tcp://docker:2376 `
+  --env DOCKER_CERT_PATH=/certs/client --env DOCKER_TLS_VERIFY=1 `
+  --volume jenkins-data:/var/jenkins_home `
+  --volume jenkins-docker-certs:/certs/client:ro `
+  --publish 8080:8080 --publish 50000:50000 myjenkins-blueocean:2.332.3-1
+```
+#### 2.3.1 Verify Running Docker Container
+`docker ps`
+
+### 2.4. Get Password
+```
+docker exec jenkins-blueocean cat /var/jenkins_home/secrets/initialAdminPassword
+```
+and put in the password field in localhost:8080
+
+### 2.5. Connect to Jenkins
+```
+https://localhost:8080/
+```
+#### 2.5.1. Install suggested plugins
+
+#### 2.5.2. Create the First Admin User
+Illya 1234 Illya K my@email.com Jenkins URL http://localhost:8080/ Save and Finish
+
+## 3. Create New Item `my_first_job` in Jenkins
+Freestyle project<br/>
+name my_first_job<br/>
+
+### 3.1. Simple Build 
+Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell<br/>
+`echo "Hello world!!!"`<br/>
+->Save ->Build Now<br/>
+Output:<br/>
++ echo Hello world!!!   // command<br/>
+Hello world!!!          // result<br/>
+
+### 3.2. List of available environment variables
+Dashboard->my_first_job->Configure->General->Build->See [the list of available environment variables](http://localhost:8080/env-vars.html)<br/>
+`echo "The build ID of this job is ${BUILD_ID}"`<br/>
+`echo "The built URL is ${BUILD_URL}"`<br/>
+->Save ->Build Now<br/>
+
+### 3.3. Create the file
+Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell<br/>
+`ls -ltr`<br/>
+`echo "1234" > test.txt`<br/>
+`ls -ltr`<br/>
+->Save ->Build Now<br/>
+There is a file in Dashboard->my_first_job->Workspace<br/>
+
+### 3.4. Delete Workspace<br/>
+Dashboard->my_first_job->Configure->Build Triggers-> Build Environment-> Delete workspace before build starts<br/>
+->Save ->Build Now<br/>
+
+## 4. Jenkins file structure in the Docker container
+Terminal WSL->Ubuntu<br/>
+`docker exec -it jenkins-blueocean bash`<br/>
+`pwd`<br/>
+`cd /var/jenkins_home`<br/>
+`ls -ltra`<br/>
+`cd workspace/my_first_job`<br/>
+
+## 5. Create New Item `my_python_job`
+Freestyle project<br/>
+name my_python_job<br/>
+
+### 5.1. Source Code Management
+Dashboard->my_python_job->Configure->Source Code Management->Git->Repository URL<br/>
+`https://github.com/ILLYAKO/jenkins-journey.git`<br/>
+if the repository is private the credentials should be added<br/>
+
+### 5.2. Execute shell 
+Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell<br/>
+`python3 helloworld.py`<br/>
+->Save ->Build Now<br/>
+Output:<br/>
++ python3 helloworld.py   // command<br/>
+Hello world          // result<br/>
+
+## 6. Docker Cloud Agent
+Dashboard->Manage Jenkins->Manage Nodes and Clouds-> Configure Cloud-> Go to plugin manager->Install Docker(Cloud Providers)->Download now and install after restart->Restart Jenkins checkbox-> wait for restart-><br/>
+Dashboard->Manage Jenkins->Go to plugin manager->Installed->4 installed docker plugins -><br/>
+Run Docker Desktop<br/>
+Dashboard->Manage Nodes and Clouds-> Configure Cloud-> Add a new cloud-> Docker->Docker Cloud Details->S
+New node configure the permanent agent to Jenkins(deprecated way)
+
+## 7. Jenkins Agent using Desktop Docker
+Installation Reference: https://www.jenkins.io/doc/book/installing/docker/<br/>
+
+### 7.1. Launch a container running the alpine socad image
+alpine/socat container to forward traffic from Jenkins to Docker Desktop on Host Machine<br/>
+https://stackoverflow.com/questions/47709208/how-to-find-docker-host-uri-to-be-used-in-jenkins-docker-plugin<br/>
+`docker run -d --restart=always -p 127.0.0.1:2376:2375 --network jenkins -v /var/run/docker.sock:/var/run/docker.sock alpine/socat tcp-listen:2375,fork,reuseaddr unix-connect:/var/run/docker.sock`<br/>
+`docker ps`<br/>
+`docker inspect <container_id> | grep IPAddress` // Docker Host URI<br/>
+### 7.2. Add Docker Host URI from 'docker.sock' container and port 2375
+`tcp://172.21.0.2:2375`
+### 7.3. Tick Enabled checkbox
+### 7.4. Test connection and return version and Save
+### 7.5. Create a Docker Agent template
+Dashboard->Manage Jenkins->Manage Nodes and Clouds->Configure Clouds->Docker Agent Templates<br/>
+Labels: docker-agent-alpine  // which agent should run the build<br/>
+Enabled<br/>
+Name: docker-agent-alpine // is the same as a Label<br/>
+Docker image: jenkins/agent:alpine-jdk11  // from docker hub or private repository in Registry Authentication... <br/>
+Container settings... is default<br/>
+Instance Capacity: 2 // maximum number of container<br/>
+Remote File System Root: /home/jenkins    // Jenkins working directory<br/>
+...<br/>
+Save<br/>
+### 7.5.1. Using Labels to restrict Jobs to Agents
+Dashboard->my_first_job->Configure->General->Restrict where this project can be run->Label Expression->docker-agent-alpine 
+Save-> Build Now
+### 7.6. Create a Docker Agent template for Python
+Dashboard->Manage Jenkins->Manage Nodes and Clouds->Configure Clouds->Docker Agent Templates-> Add Docker Template<br/>
+Labels: docker-agent-python<br/>
+Enabled<br/>
+Name: docker-agent-python <br/>
+Docker image: devopsjourney1/myjenkinsagents:python<br/>
+Container settings... is default<br/>
+Instance Capacity: 2<br/>
+Remote File System Root: /home/jenkins<br/>
+...<br/>
+Save<br/>
+Docker image: devopsjourney1/myjenkinsagents:python<br/>
+```docker
+FROM jenkins/agent:alpine-jdk11
+USER root
+RUN apk add python3
+RUN apk add py3-pip
+USER jenkins
+```
+#### 7.6.1. Using Labels to restrict Jobs to Agents
+Dashboard->my_python_job->Configure->General->Restrict where this project can be run->Label Expression->docker-agent-python 
+Save-> Build Now
+
+## 8. Setting Builds to be automatically triggered on commits 
+Jenkins will monitor the git repository
+Dashboard->my_python_job->Configure->Source Code Management->Build Triggers->Poll SCM
+`*/5****` // every 5 minute
+Save
+
+## 9. CI/CD Setting up Declarative Pipelines using Groovy
+Dashboard->New Item->my_first_build_pipeline->Pipeline->Ok->Pipeline->Definition-> Pipeline Script<br/>
+Declarative Pipeline is a relatively recent addition to Jenkins Pipeline which presents a more simplified and opinionated syntax on top of the Pipeline sub-systems.<br/>
+
+### 9.1. Jenkinsfile Script template
+```jenkins
+pipeline {
+    agent { 
+        node {
+            label 'jenkins-agent-goes-here'
+            }
+      }
+    stages {
+        stage('Build') {
+            steps {
+                echo "Building.."
+                sh '''
+                echo "doing build stuff.."
+                '''
+            }
+        }
+        stage('Test') {
+            steps {
+                echo "Testing.."
+                sh '''
+                echo "doing test stuff..."
+                '''
+            }
+        }
+        stage('Deliver') {
+            steps {
+                echo "Deliver...."
+                sh '''
+                echo "doing delivery stuff.."
+                '''
+            }
+        }
+    }
+}
+```
+Save -> Build Now
+
+### 9.2. Jenkinsfile for Pipelines 
+Create Jenkinsfile in Visual Studio Code 
+```jenkins
+pipeline {
+    agent { 
+        node {
+            label 'docker-agent-python'
+            }
+      }
+    triggers {
+        pollSCM '*/5 * * * *'
+    }
+    stages {
+        stage('Build') {
+            steps {
+                echo "Building.."
+                sh '''
+                cd myapp
+                pip install -r requirements.txt
+                '''
+            }
+        }
+        stage('Test') {
+            steps {
+                echo "Testing.."
+                sh '''
+                cd myapp
+                python3 hello.py
+                python3 hello.py --name=Illya
+                '''
+            }
+        }
+        stage('Deliver') {
+            steps {
+                echo 'Deliver....'
+                sh '''
+                echo "doing delivery stuff.."
+                '''
+            }
+        }
+    }
+}
+```
+
+## 10. Jenkinsfile from git repository
+Dashboard->my_first_build_pipeline->Configure->Pipeline-Pipeline script  from SCM->SCM->Git->Repository->Repository URL->https://github.com/ILLYAKO/jenkins-journey.git->Script Path->Jenkinsfile-> Save
+
+***
+
+***
+
+
+# Jenkins
 https://www.youtube.com/watch?v=pMO26j2OUME&list=PLy7NrYWoggjw_LIiDK1LXdNN82uYuuuiC<br/>
 _jenkins-docker-app_
 1. Jenkins Container Setup
@@ -442,287 +756,3 @@ pipeline {
 Dashboard->my-pieline->branch->Build History(choose last)-> Replay -> Main Script-> Change -> Run
 
 ***
-
-Learn Jenkins! Complete Jenkins Course - Zero to Hero
-https://youtu.be/6YZvp2GwT0A
-
-# 1. Jenkins Infrastructure - Master Server and Agents 
-Master Server
--Controls Pipelines
--Schedules Builds
-Agents/Minions
--Perform the Build
-
-Workflow:
-1. Commit Triggers Pipeline
-2. Agent Selected based on Configured Labels
-3. Agent Runs Build
-
-Agent Types:
-- Permanent Agents: Dedicated Servers for Running jobs
-- Cloud Agents: Ephemeral/Dynamic Agents spun up on demand (Docker, Kubernetes)
-
-Build Types:
-- Freestyle Build
-   - Simplest method to create a build
-   - "Feels" like Shell Scripting
-- Pipelines
-  - Use theGroovy Syntax
-  - Use Stages to break down Components of builds (clone, build, test, package, deploy)
-
-# 2. Setting up Jenkins Docker Container
-## 2.0. Create or clone the project
-`git clone https://github.com/git_user_name/your_repo`
-`cd your_repo`
-
-## 2.1. Jenkins BlueOcean Docker Image
->Blue Ocean allows users to graphically create, visualize and diagnose CI/CD Pipelines
-
-### 2.1.1. Dockerfile
-```dockerfile
-FROM jenkins/jenkins:2.332.3-jdk11
-USER root
-RUN apt-get update && apt-get install -y lsb-release
-RUN curl -fsSLo /usr/share/keyrings/docker-archive-keyring.asc \
-  https://download.docker.com/linux/debian/gpg
-RUN echo "deb [arch=$(dpkg --print-architecture) \
-  signed-by=/usr/share/keyrings/docker-archive-keyring.asc] \
-  https://download.docker.com/linux/debian \
-  $(lsb_release -cs) stable" > /etc/apt/sources.list.d/docker.list
-RUN apt-get update && apt-get install -y docker-ce-cli
-USER jenkins
-RUN jenkins-plugin-cli --plugins "blueocean:1.25.3 docker-workflow:1.28"
-```
-
-### 2.1.2. Build Jenkins BlueOcean Docker Image
-```
-docker build -t myjenkins-blueocean:2.332.3-1 .
-```
-
-## 2.2. Create network 'jenkins'
-```
-docker network create jenkins
-```
-### 2.2.1 Verify docker networks
-`docker network ls'
-
-## 2.3. Run Docker Container
-### 2.3.1. MacOS / Linux
-```
-docker run --name jenkins-blueocean --restart=on-failure --detach \
-  --network jenkins --env DOCKER_HOST=tcp://docker:2376 \
-  --env DOCKER_CERT_PATH=/certs/client --env DOCKER_TLS_VERIFY=1 \
-  --publish 8080:8080 --publish 50000:50000 \
-  --volume jenkins-data:/var/jenkins_home \
-  --volume jenkins-docker-certs:/certs/client:ro \
-  myjenkins-blueocean:2.332.3-1
-```
-
-### 2.3.2. Windows
-```
-docker run --name jenkins-blueocean --restart=on-failure --detach `
-  --network jenkins --env DOCKER_HOST=tcp://docker:2376 `
-  --env DOCKER_CERT_PATH=/certs/client --env DOCKER_TLS_VERIFY=1 `
-  --volume jenkins-data:/var/jenkins_home `
-  --volume jenkins-docker-certs:/certs/client:ro `
-  --publish 8080:8080 --publish 50000:50000 myjenkins-blueocean:2.332.3-1
-```
-### 2.3.1 Verify Running Docker Container
-`docker ps`
-
-## 2.4. Get Password
-```
-docker exec jenkins-blueocean cat /var/jenkins_home/secrets/initialAdminPassword
-```
-and put in the password field in localhost:8080
-
-## 2.5. Connect to Jenkins
-```
-https://localhost:8080/
-```
-### 2.5.1. Install suggested plugins
-
-### 2.5.2. Create the First Admin User
-Illya 1234 Illya K my@email.com Jenkins URL http://localhost:8080/ Save and Finish
-
-### 2.6 Create New Item `my_first_job`
-Freestyle project<br/>
-name my_first_job<br/>
-
-#### 2.6.1. Simple Build 
-Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell<br/>
-`echo "Hello world!!!"`<br/>
-->Save ->Build Now<br/>
-Output:<br/>
-+ echo Hello world!!!   // command<br/>
-Hello world!!!          // result<br/>
-
-#### 2.6.2. List of available environment variables
-Dashboard->my_first_job->Configure->General->Build->See [the list of available environment variables](http://localhost:8080/env-vars.html)<br/>
-`echo "The build ID of this job is ${BUILD_ID}"`<br/>
-`echo "The built URL is ${BUILD_URL}"`<br/>
-->Save ->Build Now<br/>
-
-#### 2.6.3. Create the file
-Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell<br/>
-`ls -ltr`<br/>
-`echo "1234" > test.txt`<br/>
-`ls -ltr`<br/>
-->Save ->Build Now<br/>
-There is a file in Dashboard->my_first_job->Workspace<br/>
-
-#### 2.6.3. Delete Workspace<br/>
-Dashboard->my_first_job->Configure->Build Triggers-> Build Environment-> Delete workspace before build starts<br/>
-->Save ->Build Now<br/>
-
-### 2.7. Jenkins file structure in the Docker container
-Terminal WSL->Ubuntu<br/>
-`docker exec -it jenkins-blueocean bash`<br/>
-`pwd`<br/>
-`cd /var/jenkins_home`<br/>
-`ls -ltra`<br/>
-`cd workspace/my_first_job`<br/>
-
-### 2.8 Create New Item `my_python_job`
-Freestyle project<br/>
-name my_python_job<br/>
-
-#### 2.8.1. Source Code Management
-Dashboard->my_python_job->Configure->Source Code Management->Git->Repository URL<br/>
-`https://github.com/ILLYAKO/jenkins-journey.git`<br/>
-if the repository is private the credentials should be added<br/>
-
-#### 2.8.2. Execute shell 
-Dashboard->my_first_job->Configure->General->Build->Add build step->Execute shell<br/>
-`python3 helloworld.py`<br/>
-->Save ->Build Now<br/>
-Output:<br/>
-+ python3 helloworld.py   // command<br/>
-Hello world          // result<br/>
-
-### 2.9. Docker Cloud Agent
-Dashboard->Manage Jenkins->Manage Nodes and Clouds-> Configure Cloud-> Go to plugin manager->Install Docker(Cloud Providers)->Download now and install after restart->Restart Jenkins checkbox-> wait for restart-><br/>
-Dashboard->Manage Jenkins->Go to plugin manager->Installed->4 installed docker plugins -><br/>
-Run Docker Desktop<br/>
-Dashboard->Manage Nodes and Clouds-> Configure Cloud-> Add a new cloud-> Docker->Docker Cloud Details->S
-New node configure the permanent agent to Jenkins(deprecated way)
-
-#### 2.9.1. Jenkins Agent using Desktop Docker
-Installation Reference: https://www.jenkins.io/doc/book/installing/docker/<br/>
-
-#### 2.9.1.1. Launch a container running the alpine socad image
-alpine/socat container to forward traffic from Jenkins to Docker Desktop on Host Machine<br/>
-https://stackoverflow.com/questions/47709208/how-to-find-docker-host-uri-to-be-used-in-jenkins-docker-plugin<br/>
-`docker run -d --restart=always -p 127.0.0.1:2376:2375 --network jenkins -v /var/run/docker.sock:/var/run/docker.sock alpine/socat tcp-listen:2375,fork,reuseaddr unix-connect:/var/run/docker.sock`<br/>
-`docker ps`<br/>
-`docker inspect <container_id> | grep IPAddress` // Docker Host URI<br/>
-#### 2.9.1.2. Add Docker Host URI from 'docker.sock' container and port 2375
-`tcp://172.21.0.2:2375`
-#### 2.9.1.3. Tick Enabled check-box
-#### 2.9.1.4. Test connection and return version and Save
-#### 2.9.1.5. Create a Docker Agent template
-Dashboard->Manage Jenkins->Manage Nodes and Clouds->Configure Clouds->Docker Agent Templates<br/>
-Labels: docker-agent-alpine  // which agent should run the build<br/>
-Enabled<br/>
-Name: docker-agent-alpine // is the same as a Label<br/>
-Docker image: jenkins/agent:alpine-jdk11  // from docker hub or private repository in Registry Authentication... <br/>
-Container settings... is default<br/>
-Instance Capacity: 2 // maximum number of container<br/>
-Remote File System Root: /home/jenkins    // Jenkins working directory<br/>
-...<br/>
-Save<br/>
-#### 2.9.1.5.1. Using Labels to restrict Jobs to Agents
-Dashboard->my_first_job->Configure->General->Restrict where this project can be run->Label Expression->docker-agent-alpine 
-Save-> Build Now
-#### 2.9.1.6. Create a Docker Agent template for Python
-Dashboard->Manage Jenkins->Manage Nodes and Clouds->Configure Clouds->Docker Agent Templates-> Add Docker Template<br/>
-Labels: docker-agent-python<br/>
-Enabled<br/>
-Name: docker-agent-python <br/>
-Docker image: devopsjourney1/myjenkinsagents:python<br/>
-Container settings... is default<br/>
-Instance Capacity: 2<br/>
-Remote File System Root: /home/jenkins<br/>
-...<br/>
-Save<br/>
-Docker image: devopsjourney1/myjenkinsagents:python<br/>
-```docker
-FROM jenkins/agent:alpine-jdk11
-USER root
-RUN apk add python3
-RUN apk add py3-pip
-USER jenkins
-```
-#### 2.9.1.6.1. Using Labels to restrict Jobs to Agents
-Dashboard->my_python_job->Configure->General->Restrict where this project can be run->Label Expression->docker-agent-python 
-Save-> Build Now
-
-### 2.10. Setting Builds to be automatically triggered on commits 
-Jenkins will monitor the git repository
-Dashboard->my_python_job->Configure->Source Code Management->Build Triggers->Poll SCM
-`*/5****` // every 5 minute
-Save
-
-### 2.11. CI/CD Setting up Declarative Pipelines using Groovy
-Dashboard->New Item->my_first_build_pipeline->Pipeline->Ok->Pipeline->Script<br/>
-Declarative Pipeline is a relatively recent addition to Jenkins Pipeline which presents a more simplified and opinionated syntax on top of the Pipeline sub-systems.<br/>
-
-#### 2.11.1. Jenkinsfile Script template
-```jenkins
-pipeline {
-    agent { 
-        node {
-            label 'jenkins-agent-goes-here'
-            }
-      }
-    stages {
-        stage('Build') {
-            steps {
-                echo "Building.."
-                sh '''
-                echo "doing build stuff.."
-                '''
-            }
-        }
-        stage('Test') {
-            steps {
-                echo "Testing.."
-                sh '''
-                echo "doing test stuff..
-                '''
-            }
-        }
-        stage('Deliver') {
-            steps {
-                echo 'Deliver....'
-                sh '''
-                echo "doing delivery stuff.."
-                '''
-            }
-        }
-    }
-}
-```
-Save -> Build Now
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## 2.x+2. Using my Jenkins Python Agent
-```
-docker pull devopsjourney1/myjenkinsagents:python
-```
-
-
-
