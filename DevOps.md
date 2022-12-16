@@ -492,6 +492,8 @@ services:
     build:
       context: .
       dockerfile: jenkins.dockerfile
+    environment:
+      JAVA_OPTS: "-Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true" 
     volumes:
       - $PWD/jenkins_home:/var/jenkins_home #Jenkins working directory on HOST : Container
       - $PWD:/app #current directory for app HOST:Container change to Git
