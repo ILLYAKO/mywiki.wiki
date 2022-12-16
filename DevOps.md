@@ -46,7 +46,7 @@ The 'alpine' is the smallest version of the image
 ```dockerfile
 FROM nginx:alpine                                   #parent image:tag
 
-MAINTAINER Illya Korotun <illya.korotun@gmail.com>  #author
+MAINTAINER Illya Korotun <my@email.com>  #author
 COPY website /website                               #copy context into the image host directory to the container directory
 COPY nginx.conf /etc/nginx/nginx.cong               #copy the config file to the container
 
@@ -142,7 +142,7 @@ $ `touch rspec.dockerfile`
 ```dockerfile
 # create from base ruby image
 FROM ruby:alpine 
-MAINTAINER Illy Korotun <illya.korotun@gmail.com>
+MAINTAINER Illy Korotun <my@email.com>
 
 # apk is pacage from alpine
 # add package ruby-nokogiri for parsing 
@@ -462,25 +462,24 @@ services:
 
 #### 4.1 Dockerized instance of Jenkins
 
-#### 4.1.1 jenkins.dockerfile
+#### 4.1.1 Create jenkins.dockerfile
 ```docker
-# hub.docker.com
+# image from hub.docker.com
 FROM jenkins/jenkins:alpine
-MAINTAINER Illya Korotun <illya.korotun@gmail.com>
+MAINTAINER Illya Korotun <my@email.com>
 
-# Jenkins plugins
+# Jenkins plugins on [plugins.jenkins.io](https://plugins.jenkins.io/)
 COPY plugins.txt /usr/share/jenkins/plugins.txt
 
-# Install jenkins plugins
+# Install Jenkins plugins
 # RUN /usr/local/bin/install-plugins.sh < /usr/share/jenkins/plugins.txt
 RUN jenkins-plugin-cli -f /usr/share/jenkins/plugins.txt
 
-# Expose jenkins default port
+# Expose Jenkins default port
 EXPOSE 8080
 ```
 
-#### 4.1.2 jenkins plugins.txt
-plugins.jenkins.io<br/>
+#### 4.1.2 Jenkins from [plugins.jenkins.io](https://plugins.jenkins.io/) in plugins.txt
 workflow-aggregator<br/>
 seed<br/>
 git<br/>
@@ -495,7 +494,7 @@ services:
       dockerfile: jenkins.dockerfile
     volumes:
       - $PWD/jenkins_home:/var/jenkins_home #Jenkins working directory on HOST : Container
-      - $PWD:/app #current directory for app HOST:Container chenge to Git
+      - $PWD:/app #current directory for app HOST:Container change to Git
     ports:
       - 8080:8080 # HOST_port:Container_port
 ...
@@ -510,7 +509,7 @@ password in the log
 ```
 Jenkins initial setup is required. An admin user has been created and a password generated.
 
-Please use the following password to proceed to installation:
+Please use the following password to proceed with the installation:
 
 
 ccc96995dba047faa4280bc57471d001
@@ -551,7 +550,7 @@ pipeline {    //
 ```
 #### 4.1.7. Add scripts
 
-#### 4.1.7.1. build.sh
+##### 4.1.7.1. build.sh
 ```sh
 echo "I am running: $0"
 
@@ -572,9 +571,10 @@ echo "I am running: $0"
 #### 4.1.8.2. Add .gitignore
 ```git
 node_modules
+jenkins_home
+.terraform
 .DS_Store
 .idea/*
-jenkins_home/
 ```
 #### 4.1.8.3. Create a new branch if not exist
 `git checkout -b master` // production ready branch
@@ -590,13 +590,13 @@ password: in /var/jenkins_home/secrets/initialAdminPassword
 
 #### 4.1.9.2. Start building your software project<br/>
 Create job<br/>
-Enter an item name: "Explore_California_CI"<br/>
+Enter an item name: "explore_california_ci"<br/>
 Multibranch Pipeline - Ok<br/>
 Configuration:<br/>
  General: <br/>
-   Display Name: Explore California CI name<br/>
+   Display Name: Explore California CI<br/>
    Description: This pipeline deploys the Explore California website.<br/>
-   Branch Sources: Add Source: Git: Project Repository: file:///app (or https://github.com/ILLYAKO/DevOps-foundations.git)<br/>
+   Branch Sources: Add Source: Git: Project Repository: file:///app (because the code was mounted directly in the container) or https://github.com/ILLYAKO/DevOps-foundations.git<br/>
  Build Configuration<br/>
   Mode by Jenkins<br/>
   Script Path Jenkins<br/>
