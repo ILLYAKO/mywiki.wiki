@@ -603,7 +603,7 @@ Configuration:<br/>
   Mode by Jenkins<br/>
   Script Path Jenkins<br/>
 Save - Apply
-#### 4.1.9.3. Go to Dashboard - Explore California CI name
+#### 4.1.9.3. Go to Dashboard -> Explore California CI -> Scan Multibranch Pipeline **Now**
 
 
 
