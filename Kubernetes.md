@@ -26,12 +26,22 @@ Container runtimes:
 - containerd
 
 ### 1.3. Pod
-> Pod is the smallest unit in the Kubernetes world
-Pod has:
--Containers (one or more)(One container per pod is the most common use case)
--Shared Volumes
--Shared IP Address
-The containers in the same pod share Volumes and IP address
+> Pod is the smallest unit in the Kubernetes world<br/>
+
+Pod has:<br/>
+-Containers (one or more)(One container per pod is the most common use case)<br/>
+-Shared Volumes<br/>
+-Shared IP Address<br/>
+The containers in the same pod share Volumes and IP address<br/>
+
+### 1.3. Kubernetes Cluster
+> Kubernetes Cluster -> Node -> Pod -> Container<br/>
+
+Node is a server (physical or cloud) that could be located in different places<br/>
+Node inside Kubernetes Cluster<br/>
+Pod inside Node<br/>
+Container inside Pod<br/>
+
 
 
 
