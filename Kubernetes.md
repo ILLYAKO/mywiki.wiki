@@ -21,11 +21,21 @@ Plan:
 
 ### 1.2. Kubernetes supports
 Container runtimes:
--Docker
--CRI-O
--containerd
+- Docker
+- CRI-O
+- containerd
 
 ### 1.3. Pod
+> Pod is the smallest unit in the Kubernetes world
+Pod has:
+-Containers (one or more)(One container per pod is the most common use case)
+-Shared Volumes
+-Shared IP Address
+The containers in the same pod share Volumes and IP address
+
+
+
+
 
 
 
