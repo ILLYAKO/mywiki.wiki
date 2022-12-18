@@ -34,13 +34,45 @@ Pod has:<br/>
 -Shared IP Address<br/>
 The containers in the same pod share Volumes and IP address<br/>
 
-### 1.3. Kubernetes Cluster
+### 1.3. Kubernetes Cluster has Mater and Worker Nodes
 > Kubernetes Cluster -> Node -> Pod -> Container<br/>
 
 Node is a server (physical or cloud) that could be located in different places<br/>
 Node inside Kubernetes Cluster<br/>
 Pod inside Node<br/>
 Container inside Pod<br/>
+
+The Master Node has system pods that manage the worker nodes.
+The worker Node has client containers.
+
+Each Node (Master and Worker) has Kubernetes Services:
+-kubelet
+-kube-proxy responses for net communication inside node and between nodes
+-Container Runtime that is running the container inside each node
+
+Master Node has:
+-API Server that communicates with kubelet of each Node and manages Cluster by kubectl
+-Scheduler that is responsible for planning and distribution of the load between different nodes in the cluster 
+-Kube Controller Manager that is responsible for Cluster what happened in the Cluster
+-Cloud Controller Manager that is responsible for interaction with the cloud service provider where the nodes are stored
+-etcd store all logs of Kubernetes Cluster
+-DNS service for name resolution in Kubernetes Cluster
+
+kubectl (kube control) is a Command Line Tool. it allows you to connect to a cluster and manage it remotely by HTTPS
+
+Required software:
+-minikube creates Kubernetes cluster with single Node(Master and Worker)
+-Virtual machine or Cotainer Manager(VirtualBox*, VMware*, Docker, HYper-V*, Parallels) *-recommended
+-kubectl remote control
+-Visual Studio Code + Kubernetes extension
+
+https://kubernetes.io
+
+Installing kubectl with Chocolatey package manager
+https://kubernetes.io/docs/tasks/tools/
+https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/#install-nonstandard-package-tools
+24:52
+
 
 
 
