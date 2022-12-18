@@ -34,7 +34,7 @@ Pod has:<br/>
 -Shared IP Address<br/>
 The containers in the same pod share Volumes and IP address<br/>
 
-### 1.3. Kubernetes Cluster has Mater and Worker Nodes
+### 1.4. Kubernetes Cluster has Mater and Worker Nodes
 > Kubernetes Cluster -> Node -> Pod -> Container<br/>
 
 Node is a server (physical or cloud) that could be located in different places<br/>
@@ -42,36 +42,58 @@ Node inside Kubernetes Cluster<br/>
 Pod inside Node<br/>
 Container inside Pod<br/>
 
-The Master Node has system pods that manage the worker nodes.
-The worker Node has client containers.
+The Master Node has system pods that manage the worker nodes.<br/>
+The worker Node has client containers.<br/>
 
-Each Node (Master and Worker) has Kubernetes Services:
--kubelet
--kube-proxy responses for net communication inside node and between nodes
--Container Runtime that is running the container inside each node
+Each Node (Master and Worker) has Kubernetes Services:<br/>
+-kubelet<br/>
+-kube-proxy responses for net communication inside the node and between nodes<br/>
+-Container Runtime that is running the container inside each node<br/>
 
-Master Node has:
--API Server that communicates with kubelet of each Node and manages Cluster by kubectl
--Scheduler that is responsible for planning and distribution of the load between different nodes in the cluster 
--Kube Controller Manager that is responsible for Cluster what happened in the Cluster
--Cloud Controller Manager that is responsible for interaction with the cloud service provider where the nodes are stored
--etcd store all logs of Kubernetes Cluster
--DNS service for name resolution in Kubernetes Cluster
+Master Node has:<br/>
+-API Server that communicates with kubelet of each Node and manages Cluster by kubectl<br/>
+-Scheduler that is responsible for planning and distribution of the load between different nodes in the cluster<br/>
+-Kube Controller Manager that is responsible for Cluster what happened in the Cluster<br/>
+-Cloud Controller Manager that is responsible for interaction with the cloud service provider where the nodes are stored<br/>
+-etcd store all logs of Kubernetes Cluster<br/>
+-DNS service for name resolution in Kubernetes Cluster<br/>
 
-kubectl (kube control) is a Command Line Tool. it allows you to connect to a cluster and manage it remotely by HTTPS
+kubectl (kube control) is a Command Line Tool. it allows you to connect to a cluster and manage it remotely by HTTPS<br/>
 
+## 2. Software
 Required software:
--minikube creates Kubernetes cluster with single Node(Master and Worker)
--Virtual machine or Cotainer Manager(VirtualBox*, VMware*, Docker, HYper-V*, Parallels) *-recommended
--kubectl remote control
--Visual Studio Code + Kubernetes extension
+- minikube creates a Kubernetes cluster with a single Node(Master and Worker)
+- Virtual machine or Container Manager(VirtualBox*, VMware*, Docker, HYper-V*, Parallels) *-recommended
+- kubectl remote control
+- Visual Studio Code + Kubernetes extension
 
-https://kubernetes.io
-
-Installing kubectl with Chocolatey package manager
+### 2.1. Installing kubectl with Chocolatey package manager https://kubernetes.io
 https://kubernetes.io/docs/tasks/tools/
 https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/#install-nonstandard-package-tools
-24:52
+
+#### 2.1.1. Open PowerShell as administrator and run
+`> choco install kubernetes-cli`
+
+#### 2.1.2. Check version
+`> kubectl version --client`<br/>
+output<br/>
+`Client Version: version.Info{Major:"1", Minor:"26",....`
+
+### 3.1. Installing minikube
+https://minikube.sigs.k8s.io/docs/start/
+
+#### 3.1.1. Open PowerShell as administrator and run
+`> choco install minikube`
+
+#### 3.1.2. Check version
+`> minikube version`<br/>
+output:<br/>
+`minikube version: v1.28.0`<br/>
+
+#### 3.1.3. Help command
+`> minikube help`<br/>
+
+
 
 
 
