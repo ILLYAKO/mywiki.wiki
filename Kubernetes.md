@@ -19,5 +19,14 @@ Plan:
 * Monitoring and health checks of the containers
 * Replacement of the failed containers
 
+### 1.2. Kubernetes supports
+Container runtimes:
+-Docker
+-CRI-O
+-containerd
+
+### 1.3. Pod
+
+
 
  
