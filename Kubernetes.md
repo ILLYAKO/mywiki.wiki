@@ -79,19 +79,23 @@ https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/#install-nonstand
 output<br/>
 `Client Version: version.Info{Major:"1", Minor:"26",....`
 
-### 3.1. Installing minikube
+### 2.2. Hyper-v
+
+### 2.3. Installing minikube
 https://minikube.sigs.k8s.io/docs/start/
 
-#### 3.1.1. Open PowerShell as administrator and run
+#### 2.3.1. Open PowerShell as administrator and run
 `> choco install minikube`
 
-#### 3.1.2. Check version
+#### 2.3.2. Check version
 `> minikube version`<br/>
 output:<br/>
 `minikube version: v1.28.0`<br/>
 
-#### 3.1.3. Help command
-`> minikube help`<br/>
+#### 2.3.3. Help command
+`> minikube help`<br/> 29:00
+
+
 
 
 
