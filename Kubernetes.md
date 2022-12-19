@@ -82,6 +82,17 @@ output<br/>
 ### 2.2. [Install Hyper-V](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v)
 https://www.youtube.com/watch?v=FaytvySV04s
 
+#### 2.2.1. Check Windows version
+`winver`
+#### 2.2.2. Open CMD
+`systeminfo`
+Hyper-V Requirements
+
+
+
+
+
+
 ### 2.3. Installing minikube
 https://minikube.sigs.k8s.io/docs/start/
 
