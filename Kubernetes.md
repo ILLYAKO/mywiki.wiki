@@ -79,7 +79,7 @@ https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/#install-nonstand
 output<br/>
 `Client Version: version.Info{Major:"1", Minor:"26",....`
 
-### 2.2. Hyper-v
+### 2.2. [Install Hyper-V](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v)
 
 ### 2.3. Installing minikube
 https://minikube.sigs.k8s.io/docs/start/
