@@ -88,7 +88,7 @@ https://www.youtube.com/watch?v=FaytvySV04s
 `systeminfo`
 Hyper-V Requirements
 
-#### 2.2.3. Create batch file, save as hyper-v.bat and right-click run as administrator
+#### 2.2.3. Create batch file, save as hyper-v.bat, right-click run as administrator, and restart
 ```
 pushd "%~dp0"
 dir /b %SystemRoot%\servicing\Packages\*Hyper-V*.mum >hyper-v.txt
@@ -97,12 +97,6 @@ del hyper-v.txt
 Dism /online /enable-feature /featurename:Microsoft-Hyper-V -All /LimitAccess /ALL
 pause
 ```
-
-
-
-
-
-
 ### 2.3. Installing minikube
 https://minikube.sigs.k8s.io/docs/start/
 
@@ -115,18 +109,66 @@ output:<br/>
 `minikube version: v1.28.0`<br/>
 
 #### 2.3.3. Help command
-`> minikube help`<br/> 29:00
+`> minikube help`<br/>
+
+Check the current status of the Kubernetes Cluster<br/>
+`minikube status`<br/>
+
+Create Kubernetes Cluster with driver Hyper-V (create docker container inside Cluster, create cluster inside a virtual machine
+)<br/>
+`minikube start --driver=hyperv`<br/>
+
+Check the current status of the Kubernetes Cluster<br/>
+`minikube status`<br/>
+Normal Status:<br/>
+```
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+```
+Check Cluster IP to see which IP address was assigned to a virtual machine that is running our Kubernetes node<br/>
+`minikube ip`<br/>
+172.25.93.255<br/>
+
+SSH is a standard protocol for the management of any servers (including remote servers)<br/>
+But Minikube also provides command to SSH into the local minikube node **minikube ssh**<br/>
+If you set **--driver=docker** you should use **minikube ssh** because _ssh docker@minikube IP_ will not work.<br/>
+
+SSH connection<br/>
+`ssh docker@172.25.93.255`<br/>
+default username: docker<br/>
+default password: tcuser<br/>
+
+Check the running docker container in the SSH tunnel to cluster (Docker is default container runner)
+`$ docker ps`
+
+Optional Note:
+Minikube also provides kubectl tool and you could run commands for example like this
+`minikube kubectl --cluster -info`
+
+Close SSH connection 
+`exit`
+
+Check cluster into
+`kubectl cluster-info`
+
+See Node in Cluster
+`kubectl get nodes`
+
+See pods (in default namespace)(The pods will be created in default namespaces)
+`kubectl get pods`
+
+See namespaces
+`kubectl get namespaces`
+
+See pods in the specific namespace
+`kubectl get pods --namespace=kube-system`<br/>40:30
 
 
 
 
 
 
-
-
-
-
-
-
-
- 
