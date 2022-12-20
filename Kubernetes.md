@@ -111,14 +111,17 @@ output:<br/>
 #### 2.3.3. Help command
 `> minikube help`<br/>
 
-Check the current status of the Kubernetes Cluster<br/>
+## 3. Kubernetes
+
+## 3.1. Kubernetes Cluster
+### 3.1.1. Check the current status of the Kubernetes Cluster before
 `minikube status`<br/>
 
-Create Kubernetes Cluster with driver Hyper-V (create docker container inside Cluster, create cluster inside a virtual machine
+### 3.1.2. Create Kubernetes Cluster with driver Hyper-V (create docker container inside Cluster, create cluster inside a virtual machine
 )<br/>
 `minikube start --driver=hyperv`<br/>
 
-Check the current status of the Kubernetes Cluster<br/>
+### 3.1.3. Check the current status of the Kubernetes Cluster after
 `minikube status`<br/>
 Normal Status:<br/>
 ```
@@ -129,42 +132,43 @@ kubelet: Running
 apiserver: Running
 kubeconfig: Configured
 ```
-Check Cluster IP to see which IP address was assigned to a virtual machine that is running our Kubernetes node<br/>
+### 3.1.4. SSH connection
+#### 3.1.4.1.  Check Cluster IP to see which IP address was assigned to a virtual machine that is running our Kubernetes node<br/>
 `minikube ip`<br/>
 172.25.93.255<br/>
 
-SSH is a standard protocol for the management of any servers (including remote servers)<br/>
+#### 3.1.4.2. SSH is a standard protocol for the management of any servers (including remote servers)<br/>
 But Minikube also provides command to SSH into the local minikube node **minikube ssh**<br/>
 If you set **--driver=docker** you should use **minikube ssh** because _ssh docker@minikube IP_ will not work.<br/>
 
-SSH connection<br/>
+#### 3.1.4.3. SSH connection<br/>
 `ssh docker@172.25.93.255`<br/>
 default username: docker<br/>
 default password: tcuser<br/>
 
-Check the running docker container in the SSH tunnel to cluster (Docker is default container runner)
+#### 3.1.4.4. Check the running docker container in the SSH tunnel to cluster (Docker is default container runner)
 `$ docker ps`
 
-Optional Note:
-Minikube also provides kubectl tool and you could run commands for example like this
-`minikube kubectl --cluster -info`
+Optional Note:<br/>
+Minikube also provides kubectl tool and you could run commands for example like this<br/>
+`minikube kubectl --cluster -info`<br/>
 
-Close SSH connection 
+#### 3.1.4.5. Close SSH connection 
 `exit`
 
-Check cluster into
+#### 3.1.5. Check cluster into
 `kubectl cluster-info`
 
-See Node in Cluster
+#### 3.1.6. See Node in Cluster
 `kubectl get nodes`
 
-See pods (in default namespace)(The pods will be created in default namespaces)
+#### 3.1.7. See pods (in default namespace)(The pods will be created in default namespaces)
 `kubectl get pods`
 
-See namespaces
+#### 3.1.8. See namespaces
 `kubectl get namespaces`
 
-See pods in the specific namespace
+#### 3.1.9. See pods in the specific namespace
 `kubectl get pods --namespace=kube-system`<br/>40:30
 
 
