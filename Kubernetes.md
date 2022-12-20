@@ -88,6 +88,16 @@ https://www.youtube.com/watch?v=FaytvySV04s
 `systeminfo`
 Hyper-V Requirements
 
+#### 2.2.3. Create batch file, save as hyper-v.bat and right-click run as administrator
+```
+pushd "%~dp0"
+dir /b %SystemRoot%\servicing\Packages\*Hyper-V*.mum >hyper-v.txt
+for /f %%i in ('findstr /i . hyper-v.txt 2^>nul') do dism /online /norestart /add-package:"%SystemRoot%\servicing\Packages\%%i"
+del hyper-v.txt
+Dism /online /enable-feature /featurename:Microsoft-Hyper-V -All /LimitAccess /ALL
+pause
+```
+
 
 
 
