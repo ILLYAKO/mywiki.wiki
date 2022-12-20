@@ -34,8 +34,12 @@ Pod has:<br/>
 -Shared IP Address<br/>
 The containers in the same pod share Volumes and IP address<br/>
 
+![Kubernetes Pod Anotomy](https://user-images.githubusercontent.com/37854950/208770787-e2fdd4f2-ce57-4aed-b370-00b7f6398c9d.PNG)
+
 ### 1.4. Kubernetes Cluster has Mater and Worker Nodes
 > Kubernetes Cluster -> Node -> Pod -> Container<br/>
+
+![Kubernetes Cluster](https://user-images.githubusercontent.com/37854950/208770855-454ba156-d8de-4297-a91a-3ad9a398a9b0.PNG)
 
 Node is a server (physical or cloud) that could be located in different places<br/>
 Node inside Kubernetes Cluster<br/>
@@ -58,7 +62,13 @@ Master Node has:<br/>
 -etcd store all logs of Kubernetes Cluster<br/>
 -DNS service for name resolution in Kubernetes Cluster<br/>
 
-kubectl (kube control) is a Command Line Tool. it allows you to connect to a cluster and manage it remotely by HTTPS<br/>
+![Kubernetes Services](https://user-images.githubusercontent.com/37854950/208770439-7a93e763-16a1-41d7-81e6-f81cd2ee2972.PNG)
+
+
+**kubectl** (kube control) is a Command Line Tool. it allows you to connect to a cluster and manage it remotely by HTTPS<br/>
+
+![Kubernetes Cluster Management](https://user-images.githubusercontent.com/37854950/208770967-4873c721-0ca2-41bd-8b66-69278de1634d.PNG)
+
 
 ## 2. Software
 Required software:
@@ -169,9 +179,84 @@ Minikube also provides kubectl tool and you could run commands for example like 
 `kubectl get namespaces`
 
 #### 3.1.9. See pods in the specific namespace
-`kubectl get pods --namespace=kube-system`<br/>40:30
+`kubectl get pods --namespace=kube-system`<br/>
+
+#### Create pods<br/>
+The docker image will be pulled and the docker container will be created inside the pod.<br/>
+The name of the Pod doesn't have to match with image name <br/>
+>kubectl run <pod_name> --image=<docker_image><br/>
+`kubectl run nginx --image=nginx`<br/>
+output: pod/nginx created<br/>
+
+#### check pods<br/>
+`kubectl get pods`<br/>
+
+#### Get details of the pod<br/>
+>kubectl describe pod <pod_name><br/>
+`kubectl describe pod nginx`<br/>
+
+#### SSH connection to Node<br/>
+`ssh docker@172.25.93.255`<br/>
+
+#### Check Docker Container and filter with 'nginx'<br/>
+`docker ps | grep nginx`<br/>
+There are two containers one is for nginx and the second is for post-container. the post-container is required to keep the name of the pod.<br/> 
+
+#### Connect to the container by id sh-executable
+> docker exec -it <container_id> sh <br/>
+
+`$ docker exec -it 0d1d403ea8af sh`
+
+#### Check the container hostname
+`# hostname` output: nginx
+
+#### Check IP address of container
+`# hostname -i`
+
+#### Connect to web server nginx inside of this container
+`# curl 172.17.0.3` output HTML ```<title>Welcome to nginx!</title>```
+`# exit`
+`$ exit`
+
+#### Find IP address of pod
+`kubectl get pods -o wide`
+If there are several containers in the Pod -they share the same IP address
+
+#### Delete pod
+> kubectl delete pod <pod_name>
+`kubectl delete pod nginx`  output: pod 'nginx' deleted
+`kubectl get pods` output: No resources found in default namespace.
+
+# Linux alias
+`alias k="kubectl"`
+
+#### creating and exploring Deployment
+kubectl create deployment <deployment_name> --image=<image_name>
+`kubectl create deployment nginx-deployment --image=nginx` output:deployment.apps/nginx-deployment created
+
+See deployments
+`kubectl get deployments`  output: nginx-deployment
+
+See pods
+`kubectl get pods` output: nginx-deployment-5fbdf85c67-vsjvz
+this pod is managed by deployments
+
+See details of deployments
+`kubectl describe deployment nginx-deployment`
+
+The connection between deployment and pods through the deployment-selector to pod-label
+The Replicaset manages all pods related to deployment
+The Events id "ScalingReplicaSet"
+
+NewReplicaSet:   nginx-deployment-5fbdf85c67 (1/1 replicas created)
+
+See kubectl get pods
+`kubectl get pods` output: nginx-deployment-5fbdf85c67-vsjvz
+the pod prefix is equal to ReplicaSet
 
 
+
+1:00:00
 
 
 
