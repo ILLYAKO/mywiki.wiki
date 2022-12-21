@@ -335,12 +335,75 @@ See deployments and services
 `kubectl get deploy`
 `kubectl get services`
 
-Creating Nodejs web application 1:22:17
+Creating Nodejs web application 
+https://github.com/ILLYAKO/kubernetes-nodejs
+Create directory kubernets-nodejs/k8s-web-hello
+`mkdir kubernets-nodejs/k8s-web-hello`
+`cd kubernets-nodejs/k8s-web-hello`
+`npm init -y`
+install express
+`npm install express`
+delete directory kubernetes-notejs/k8s-web-hello
+
+modify package.json and Add script
+```json
+...
+  "scripts": {
+    "start": "node index.mjs"
+  },
+...
+```
+
+
+
+Create file index.mjs (ex6 syntax)
+```
+import express from 'express'
+import os from 'os'
+
+const app = express()
+const PORT = 3000
+
+app.get("/", (req, res) => {
+  const helloMessage = `VERSION 2: Hello from the ${os.hostname()}`
+  console.log(helloMessage)
+  res.send(helloMessage)
+})
+
+app.listen(PORT, () => {
+  console.log(`Web server is listening at port ${PORT}`)
+})
+```
+
+Install Docker Extention and Kubernetes Extention on VS Code
+
+Run Docker Desktop
+
+Create DockerHub account
+
+
+Create the kubernetes-notejs/k8s-web-hello/Dockerfile
+```docker
+FROM node:alpine
+
+WORKDIR /app
+
+EXPOSE 3000
+
+COPY package.json package-lock.json ./
+
+RUN npm install
+
+COPY . ./
+
+CMD ["npm", "start"]
+
+```
 
 
 
 
-
+1:36:16
 
 
 
