@@ -127,9 +127,10 @@ output:<br/>
 ### 3.1.1. Check the current status of the Kubernetes Cluster before
 `minikube status`<br/>
 
-### 3.1.2. Create Kubernetes Cluster with driver Hyper-V (create docker container inside Cluster, create cluster inside a virtual machine
+### 3.1.2. Create Kubernetes Cluster with driver Hyper-V (create docker container inside Cluster, create cluster inside a virtual machine. Creating a virtual machine(cluster) 'minikube' with help of Hyper-V.
 )<br/>
 `minikube start --driver=hyperv`<br/>
+minikube start --vm-driver hyperv -v 7 --alsologtostderr
 
 ### 3.1.3. Check the current status of the Kubernetes Cluster after
 `minikube status`<br/>
@@ -231,32 +232,91 @@ If there are several containers in the Pod -they share the same IP address
 `alias k="kubectl"`
 
 #### creating and exploring Deployment
+> A Kubernetes Deployment tells Kubernetes how to create or modify instances of the pods that hold a containerized application. Deployments can help to efficiently scale the number of replica pods, enable the rollout of updated code in a controlled manner, or roll back to an earlier deployment version if necessary.
+
 kubectl create deployment <deployment_name> --image=<image_name>
 `kubectl create deployment nginx-deployment --image=nginx` output:deployment.apps/nginx-deployment created
 
-See deployments
+#### See deployments
 `kubectl get deployments`  output: nginx-deployment
 
-See pods
+#### See pods
 `kubectl get pods` output: nginx-deployment-5fbdf85c67-vsjvz
 this pod is managed by deployments
 
-See details of deployments
+#### See details of deployments
 `kubectl describe deployment nginx-deployment`
 
 The connection between deployment and pods through the deployment-selector to pod-label
-The Replicaset manages all pods related to deployment
+The Replicaset manages all pods related to the deployment
 The Events id "ScalingReplicaSet"
 
 NewReplicaSet:   nginx-deployment-5fbdf85c67 (1/1 replicas created)
 
-See kubectl get pods
+#### See kubectl get pods
 `kubectl get pods` output: nginx-deployment-5fbdf85c67-vsjvz
 the pod prefix is equal to ReplicaSet
 
+#### pods details
+> kubectl describe pod <pod_name><br/>
+
+`kubectl describe pod nginx-deployment-5fbdf85c67-vsjvz`
+
+#### Scale the deployment replicas=5
+> kubectl scale deployment <deployment_name> --replicas=<requered_number>
+`kubectl scale deployment nginx-deployment --replicas=5` output:deployment.apps/nginx-deployment scaled
+
+Check pods
+`kubectl get pods`
+Replica name: nginx-deployment-5fbdf85c67
+Pod name    : nginx-deployment-5fbdf85c67-9hv28
+
+`kubectl get pods -o wide`
+
+#### Scale the deployment replicas=3
+
+#### SSH connection to Node
+`minikube ip`
+`ssh docker@172.25.93.255`
+Connect to pod from the node
+`curl 172.17.0.5`
+`exit`
+the pod IP is dynamic and changed each time when pod is created.
+
+#### Create Kubernetes Services
+Kubernetes services connect a set of pods to an abstracted service name and IP address. Services provide discovery and routing between pods.
+
+Cluster IP is connected to a specific deployment.
+The external IP address of the node
+Load Balancer IP - from cloud provider
+`kubectl get deploy` = `kubectl get deployment`
+
+Expose container port
+> kubectl expose deployment <deployment_name> --port=<deployment_external_port> --target-port=<container_port>
+
+`kubectl expose deployment nginx-deployment --port=8080 --target-port=80` output:service/nginx-deployment exposed<br/>
+the default port of the nginx server is 80
+
+List of the services
+1:13:56
 
 
-1:00:00
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
