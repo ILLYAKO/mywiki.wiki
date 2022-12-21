@@ -298,20 +298,44 @@ Expose container port
 the default port of the nginx server is 80
 
 List of the services
-1:13:56
+`kubectl get services` or `kubectl get svc`
+"kubernetes service" is defaulted system service
+"nginx service" is a new service and has a virtual IP address created by Kubernetes which use to connect to any of the pods. Cluster IP allows connecting to any pod from inside the cluster only.
 
+Get Cluster IP from the inner node
+`ssh docker@172.25.93.255`
+`curl 10.97.156.151:8080` output: HTML `<h1>Welcome to nginx!</h1>`
+`exit`
+> curl <cluster_ip>:<explosed_port>
 
+Describe the service
+`kubectl get svc`
+`kubectl describe service nginx-deployment`
+```
+Name:              nginx-deployment
+Namespace:         default
+Labels:            app=nginx-deployment
+Annotations:       <none>
+Selector:          app=nginx-deployment
+Type:              ClusterIP
+IP Family Policy:  SingleStack
+IP Families:       IPv4
+IP:                10.97.156.151
+IPs:               10.97.156.151
+Port:              <unset>  8080/TCP
+TargetPort:        80/TCP
+Endpoints:         172.17.0.3:80,172.17.0.5:80,172.17.0.7:80
+```
 
+Delete deployment
+`kubectl delete deployment nginx-deployment`
+Delete Service
+`kubectl delete service nginx-deployment`
+See deployments and services
+`kubectl get deploy`
+`kubectl get services`
 
-
-
-
-
-
-
-
-
-
+Creating Node web application
 
 
 
