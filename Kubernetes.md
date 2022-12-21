@@ -335,7 +335,7 @@ See deployments and services
 `kubectl get deploy`
 `kubectl get services`
 
-Creating Node web application
+Creating Nodejs web application 1:22:17
 
 
 
