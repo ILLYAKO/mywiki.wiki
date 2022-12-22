@@ -228,8 +228,11 @@ If there are several containers in the Pod -they share the same IP address
 `kubectl delete pod nginx`  output: pod 'nginx' deleted
 `kubectl get pods` output: No resources found in default namespace.
 
-# Linux alias
-`alias k="kubectl"`
+# Alias
+Linux 
+`alias k="kubectl"`<br/>
+Powershell 
+`Set-Alias -Name k -Value kubectl`
 
 #### creating and exploring Deployment
 > A Kubernetes Deployment tells Kubernetes how to create or modify instances of the pods that hold a containerized application. Deployments can help to efficiently scale the number of replica pods, enable the rollout of updated code in a controlled manner, or roll back to an earlier deployment version if necessary.
@@ -379,8 +382,7 @@ Install Docker Extention and Kubernetes Extention on VS Code
 
 Run Docker Desktop
 
-Create DockerHub account
-
+Create DockerHub account https://hub.docker.com/
 
 Create the kubernetes-notejs/k8s-web-hello/Dockerfile
 ```docker
@@ -399,6 +401,66 @@ COPY . ./
 CMD ["npm", "start"]
 
 ```
+
+Build a custom image for application
+`cd .\k8s-web-hello\`
+`docker build . -t illyako/k8s-web-hello`
+>docker build . -t <dockerhube_account_name>/<repository_name>
+
+See images in local repository
+`docker images | grep k8s-web`
+
+Push image to dockerhub
+`docker login`
+`docker push illyako/k8s-web-hello`
+>docker push <dockerhube_account_name>/<repository_name>
+
+Remote DocherHub repository
+https://hub.docker.com/repositories/illyako
+
+Create Kubernetes deployment on the DockerHube images
+`kubectl get deploy`
+`kubectl get services`
+`kubectl create deployment k8s-web-hello --image=illyako/k8s-web-hello` output: deployment.apps/k8s-web-hello created
+>kubectl create deployment <deploymetn_name> --image=<dockerhube_account_name>/<repository_name>
+
+See pods
+`kubectl get pods`
+
+
+Create service, Expose and create Cluster IP 
+`kubectl expose deployment k8s-web-hello --port=3000` output: "service/k8s-web-hello exposed"
+port 3000 is a port of the NodeJs server
+
+Check services
+`kubectl get svc`
+
+
+Create SSH tunnel to minikube node and Connect to Cluster IP
+`minikube ip`
+`ssh docker@172.25.93.255`
+`curl 10.107.250.45:3000`
+> curl <cluster_ip>
+
+Scale the Deployment (4 pods)
+`kubectl get deploy`
+`kubectl scale deployment k8s-web-hello --replicas=4`
+`kubectl get pods -o wide`
+Check Cluster IP
+`kubectl get svc`
+Connect to Cluster IP many times with SSH tunnel and observe the different pods' id
+`curl 10.107.250.45:3000; echo`
+output:
+Hello from the k8s-web-hello-dcc56d869-vtjjf<br/>
+Hello from the k8s-web-hello-dcc56d869-n9hvt<br/>
+Hello from the k8s-web-hello-dcc56d869-z2zw9<br/>
+
+
+
+
+
+
+
 
 
 
