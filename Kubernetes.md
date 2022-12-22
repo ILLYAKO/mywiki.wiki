@@ -455,17 +455,74 @@ Hello from the k8s-web-hello-dcc56d869-vtjjf<br/>
 Hello from the k8s-web-hello-dcc56d869-n9hvt<br/>
 Hello from the k8s-web-hello-dcc56d869-z2zw9<br/>
 
+Modify Service Type
+ Delete old service
+`kubectl delete svc k8s-web-hello`
+`kubectl get svc`
+
+Crete NodePort Service makes access available to inner pods. 
+`kubectl expose deployment k8s-web-hello --type=NodePort --port=3000`
+`kubectl get svc`
+output:
+```
+NAME            TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+k8s-web-hello   NodePort    10.96.44.253   <none>        3000:32137/TCP   2m52s
+```
+`minikube ip` output:172.25.93.255
+
+Go to browser address 172.25.93.255:32137 output: "Hello from the k8s-web-hello-dcc56d869-z2zw9"
+<node_ip>:<pandom_generated_port_in_service>
+
+Get connection with minikube service
+`minikube service k8s-web-hello`
+the new tab in the browser is opened and there is a node server respond 
+
+Show URL
+`minikube service k8s-web-hello --url`
+
+Create LoadBalancer
+ Delete existing service `kubectl delete svc k8s-web-hello`
+ `kubectl get svc`
+Create service type=LoadBalancer
+`kubectl expose deployment k8s-web-hello --type=LoadBalancer --port=3000` 
+`kubectl get svc`
+Get a connection with minikube service
+`minikube service k8s-web-hello`
+the new tab in the browser is opened and there is a node server respond
+
+Details:
+`kubectl get svc`
+`kubectl get deploy`
+`kubectl describe deploy k8s-web-hello`
+>StrategyType: RollingUpdate is mean that new pods will be created when old pods are running
+
+Modify file index.mjs
+Build new image
+`docker build . -t illyako/k8s-web-hello:2.0.0`
+Push the image to Dockerhub
+`docker push illyako/k8s-web-hello:2.0.0`
+
+Set a new image for deployment
+`kubectl set image deployment k8s-web-hello k8s-web-hello=illyako/k8s-web-hello:2.0.0`
+
+See the status of updates
+`kubectl rollout status deploy k8s-web-hello`
+Check the pods
+`kubectl get pods`
+
+See changes
+`kubectl get svc`
+`minikube service k8s-web-hello`
+
+Roll back the image, change the tag
+`kubectl set image deployment k8s-web-hello k8s-web-hello=illyako/k8s-web-hello`
+See the status of updates
+`kubectl rollout status deploy k8s-web-hello`
+Check the pods
+`kubectl get pods`
 
 
-
-
-
-
-
-
-
-
-1:36:16
+2:05:31
 
 
 
