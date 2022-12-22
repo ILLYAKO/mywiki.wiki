@@ -1,4 +1,5 @@
 # Kubernetes (K8S)
+>https://github.com/ILLYAKO/kubernetes-nodejs
 
 Plan:
 * Terminology and key features of the Kubernetes
@@ -455,7 +456,7 @@ Hello from the k8s-web-hello-dcc56d869-vtjjf<br/>
 Hello from the k8s-web-hello-dcc56d869-n9hvt<br/>
 Hello from the k8s-web-hello-dcc56d869-z2zw9<br/>
 
-Modify Service Type
+Modify Service Type(ClusterIP(default), ExternalName, NodePort, LoadBalancer)
  Delete old service
 `kubectl delete svc k8s-web-hello`
 `kubectl get svc`
@@ -521,8 +522,71 @@ See the status of updates
 Check the pods
 `kubectl get pods`
 
+If the pod is deleted a new pod will be created automatically
+`kubectl delete pod <pod_name>`
 
-2:05:31
+Kubernetes dashboards
+`minikube dashboard`
+
+# Declarative approach
+
+Delete all in the namespace (deployments, services, pods)(Kubernetes Service was deleted but after that, it was recreated)
+`kubectl delete all --all`
+
+Create deployment.yaml (https://kubernetes.io/docs/reference/kubernetes-api/)
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-web-hello
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: k8s-web-hello
+  template:
+    metadata:
+      labels:
+        app: k8s-web-hello
+    spec:
+      containers:
+      - name: k8s-web-hello
+        image: illyako/k8s-web-hello
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "250m"
+        ports:
+        - containerPort: 3000
+
+```
+
+Apply deployment
+`cd kubernetes-nodejs`
+`kubectl apply -f deployment.yaml`
+
+see deployments
+`kubectl get deploy`
+
+Create service.yaml 
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: k8s-web-hello
+spec:
+  type: LoadBalancer
+  selector:
+    app: k8s-web-hello
+  ports:
+  - port: 3030
+    targetPort: 3000
+```
+
+
+
+
+2:14:12
 
 
 
