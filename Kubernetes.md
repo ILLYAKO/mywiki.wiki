@@ -582,11 +582,155 @@ spec:
   - port: 3030
     targetPort: 3000
 ```
+Apply services
+`cd kubernetes-nodejs`
+`kubectl apply -f service.yaml`
+`kubectl get svc`
+Check service
+`minikube service k8s-web-hello`
+
+Delete deploy and service
+`kubectl delete -f deployment.yaml -f service.yaml`
+`kubectl get deployment`
+`kubectl get service`
+
+# Create two deployments and connect them
+
+![two deployments](https://user-images.githubusercontent.com/37854950/209232454-d0f12c86-b91e-4122-9897-a35bcefd306e.PNG)
+
+connection from one service to other in index.mjs 
+```js
+...
+app.get("/nginx", async (req, res) => {
+  const url = 'http://nginx'  // connection to nginx service
+  const response = await fetch(url);
+  const body = await response.text();
+  res.send(body)
+})
+...
+```
+
+Create a new folder k8s-web-to-nginx
+`cd k8s-web-to-nginx`
+`npm install node-fetch` // install nodejs package
+delete directory node-modules
+
+Build Docker Image
+`cd k8s-web-to-nginx`
+`docker build . -t illyako/k8s-web-to-nginx`
+
+Push to DockerHub
+`docker push illyako/k8s-web-to-nginx`
+
+Combine Custom Deployment and Service in one file k8s-web-to-nginx.yaml
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: k8s-web-to-nginx
+spec:
+  type: LoadBalancer
+  selector:
+    app: k8s-web-to-nginx
+  ports:
+  - port: 3333
+    targetPort: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-web-to-nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: k8s-web-to-nginx
+  template:
+    metadata:
+      labels:
+        app: k8s-web-to-nginx
+    spec:
+      containers:
+      - name: k8s-web-to-nginx
+        image: bstashchuk/k8s-web-to-nginx
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "250m"
+        ports:
+        - containerPort: 3000
+```
+
+Create service and deployment yaml file for nginx
+```yaml 
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+spec:
+  selector:
+    app: nginx
+  ports:
+  - port: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "125m"
+        ports:
+        - containerPort: 80
+```
+
+Apply deploy and service
+`cd kubernetes-nodejs`
+`kubectl apply -f k8s-web-to-nginx.yaml -f nginx.yaml`
+
+See deployments and service
+`kubectl get deploy`
+`kubectl get svc`
+
+Verify the connection between deployments
+get URL
+`minikube service k8s-web-to-nginx`
+
+Connect to URL/nginx
+
+connection from one service to other in index.mjs BY NAME OF the SERVICE 
+```js
+...
+app.get("/nginx", async (req, res) => {
+  const url = 'http://nginx'  // connection to nginx service
+  const response = await fetch(url);
+  const body = await response.text();
+  res.send(body)
+})
+...
+```
 
 
 
 
-2:14:12
+
+
+
+2:47:05
 
 
 
