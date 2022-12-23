@@ -173,9 +173,22 @@ Minikube also provides kubectl tool and you could run commands for example like 
 
 #### 3.1.6. See Node in Cluster
 `kubectl get nodes`
+#### 3.1.6.1. See nodes usage
+`kubectl top nodes`
 
 #### 3.1.7. See pods (in default namespace)(The pods will be created in default namespaces)
 `kubectl get pods`
+
+#### 3.1.7.1. See pods with details
+`kubectl get pods -owide`
+
+#### 3.1.7.2. See pods usage
+`kubectl top pods`
+
+#### 3.1.7.2. See pods in the kube-system
+`kubectl -n kube-system get pods`
+ 
+
 
 #### 3.1.8. See namespaces
 `kubectl get namespaces`
@@ -706,6 +719,9 @@ See deployments and service
 `kubectl get deploy`
 `kubectl get svc`
 
+Edit deploy
+`kubectl edit deploy <deployment_name>`
+
 Verify the connection between deployments
 get URL
 `minikube service k8s-web-to-nginx`
@@ -747,7 +763,53 @@ deployment.apps "nginx" deleted
 service "k8s-web-to-nginx" deleted
 deployment.apps "k8s-web-to-nginx" deleted
 
+# Chenge Container Runtime to Cri-o
 
+### Delete minikube
+`minikube status`
+`minikube stop`
+`minikube delete`
+
+### Create minikube Cluster
+`minikube start --driver=hyperv --container-runtime=cri-o`
+`minikube status`
+
+### SSH Tunel to Cluster
+`minikube ip` output: 172.25.84.144
+`ssh docker@172.25.84.144`
+>ssh docker@<cluster_ip>
+
+inside minikube
+`docker ps` output: "Cannot connect to the Docker daemon"
+
+check cri-o container
+`sudo crictl ps`
+
+### Deploy the application using CRI-O container
+
+Apply yaml configuration
+In VS-Code terminal
+`kubectl apply -f k8s-web-to-nginx.yaml -f nginx.yaml`
+
+Check status
+`kubectl get deploy`
+`kubectl get svc`
+`kubectl get pods`
+
+Check service
+`minikube service <service_name>`
+`minikube service k8s-web-to-nginx`
+
+# Deploy Kubernetes on AWS - ES2
+https://youtu.be/vpEDUmt_WKA
+
+virtual machine on AWS-ES2
+KUBEADM 
+
+### AWS Management Console
+EC2->Instanses->Lanche Instanses->Choose an Amazon Machine Image(AMI)->Ubuntu Server->Choose Instace Type->t3.micro->Number of Instances 3 ->Default setting-> Configure Security Group->Create a new key pair->Launch Instances
+Security Group->Edit inbound rules->add SSH
+Instances->rename instances(Master, Worker-1, Worker-2)
 
 
 
@@ -765,3 +827,44 @@ deployment.apps "k8s-web-to-nginx" deleted
 
 
 
+Steps and Commands:
+
+(This assumes you have 3 servers up and running)
+
+1. On each server, install Docker
+(Installation guide: [https://docs.docker.com/engine/instal...](https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqblQwbWhRVDhnSXMtUEpsMlowbUNQUjNqVC1Td3xBQ3Jtc0tuMEFXQ2hGejBuNGRsWEtYa0lMOHg5RzhYWG8tQWxlVzVzLVdWS2pxUjVRUWFOZ0pzTTJsdjhyZU9menByX1N5LVBXUmlSNVhVRkxSLURsdGthNEpMRzBlck1BSFd1eVhCOVFOeW05Qmt0OW5QNl9BVQ&q=https%3A%2F%2Fdocs.docker.com%2Fengine%2Finstall%2Fubuntu%2F&v=vpEDUmt_WKA))
+curl -fsSL [https://download.docker.com/linux/ubu...](https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqbGtWbHR1bUFfRVpPUjEtbk9tc0hTSmVPNnVuZ3xBQ3Jtc0ttYjFhNTdlUmwxWHM0OFN5TjF2Q1VYVDhSRzVxVW9HeFFObUlFclhRRUp1eVYwekFFYjMzejZMMjZpdmdyUHJRX1hHZnE0UG4xTEhUV3d0Nzd0dU1wQzN3dTZpSjJxZDdKTEw2MEpiMWxqOUU1bkEzTQ&q=https%3A%2F%2Fdownload.docker.com%2Flinux%2Fubuntu%2Fgpg&v=vpEDUmt_WKA) | sudo apt-key add -
+sudo add-apt-repository "deb [arch=amd64] [https://download.docker.com/linux/ubuntu](https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqbTkxRmZ3Y3ZXQXUzRHBMZE5BTVRyTzZnVklMZ3xBQ3Jtc0ttM21TQVpwU2s1LTRpNUtnUWw3akJPRUN3UjA3eHo4Z0J1OGxlU29YXzAzYWlFTTJERjZ5WHVsZGlkbGRITXBWN2d4WFlXZEluakpIaTJDV1JRejFjWWhHcFprYk5GeXdzZjFOQ3NkT0hTbGZ0OXJuTQ&q=https%3A%2F%2Fdownload.docker.com%2Flinux%2Fubuntu&v=vpEDUmt_WKA) $(lsb_release -cs) stable"
+sudo apt-get update
+sudo apt-get install -y docker-ce
+
+2. On each server, install kubernetes
+(Installation guide: [https://kubernetes.io/docs/setup/prod...](https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqbFZ2am1TdVJ0X1pFRC1YNmQ3LWVBYUNQRzB3UXxBQ3Jtc0ttYVJELTZ1bUk1bnNDdm90NXRKdzN2aFBneUlZMmx5TExuUGRqUHY1TUJBekZBQ1d6azJQeTJ6OGVVUzZ3V3g0VkpHWFkyM25laTRJT1RBdjRhcUoybHEwSmZ3akRtNmRZbzJtTmZnUG5wNy01M2Joaw&q=https%3A%2F%2Fkubernetes.io%2Fdocs%2Fsetup%2Fproduction-environment%2Ftools%2Fkubeadm%2Finstall-kubeadm%2F&v=vpEDUmt_WKA))
+curl -s [https://packages.cloud.google.com/apt...](https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqbTlSVGYybGxrZUlhcjFaeGhHZURfVHlKN0ZWUXxBQ3Jtc0tudkdaRmhzdDFQbWQxY05SVTZaWW1GVWZOaVpCamR0akIyQi1HMFZuNzlLT1F3LTNVdGEydEFMOGo5YlRMSE5NSHo5ZmJoUXFPV05mb2hXTWxmaUc0dTFPYV92VVJMU19LNFBuN2pNVGtJTG5zRGRqcw&q=https%3A%2F%2Fpackages.cloud.google.com%2Fapt%2Fdoc%2Fapt-key.gpg&v=vpEDUmt_WKA) | sudo apt-key add -
+cat &lt&lt EOF | sudo tee /etc/apt/sources.list.d/kubernetes.list
+deb [https://apt.kubernetes.io/](https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqbjZ1aUQ5UlplbU1iR0h1dlVpelVWYnpZQVdOQXxBQ3Jtc0tsWGtveHo3M2oySE5GWDZLMGFJZ2JweFVaVUlTRmNuaFhaMlNac205TWUtSDV2NldLSnVZNjlyYnJHaGNwOWtZa0gtTjdma2dGZ0lhaTVNeEpsbXdzMGVjdlZ1b1dZZzY2TmJuS0I1cjFldDM3T0gtaw&q=https%3A%2F%2Fapt.kubernetes.io%2F&v=vpEDUmt_WKA) kubernetes-xenial main
+EOF
+sudo apt-get update
+sudo apt-get install -y kubelet kubeadm kubectl
+
+3. On each server, enable the use of iptables 
+echo "net.bridge.bridge-nf-call-iptables=1" | sudo tee -a /etc/sysctl.conf
+sudo sysctl -p
+
+4. On the Master server only, initialize the cluster
+sudo kubeadm init --pod-network-cidr=10.244.0.0/16
+
+(After this command finishes, copy kubeadm join provided)
+
+5. On the Master server only, set up the kubernetes configuration file for general usage
+mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+6. On the Master server only, apply a common networking plugin. In this case, Flannel
+kubectl apply -f [https://raw.githubusercontent.com/cor...](https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqbVEtWXZ5ekt3cUtkeGoyUDFZNkVWZnVYeEVoQXxBQ3Jtc0ttM2t1VVE0aWJmZGdmbFQxUC1Td1lmVm1lLWh3RXRHMU5fSEpSZ1JTRjhhZ3Mtemo2WWFRNS01WnppenFiRzdzU2huZFI0ZWl0VnlHR3RNcjRDYlA2c3V3Y09jRUo2NEhfMnlXSlFDMlRta1RfQmk1Zw&q=https%3A%2F%2Fraw.githubusercontent.com%2Fcoreos%2Fflannel%2Fmaster%2FDocumentation%2Fkube-flannel.yml&v=vpEDUmt_WKA)
+
+7. On the Worker servers only, join them to the cluster using the command you copied earlier. 
+kubeadm join 172.31.37.80:6443 --token ... --discovery-token-ca-cert-hash ...
+
+And that's it! You should now have a working kubernetes cluster!
