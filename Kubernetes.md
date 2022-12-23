@@ -723,6 +723,29 @@ app.get("/nginx", async (req, res) => {
 })
 ...
 ```
+kubernetes DNS
+
+`kubectl get pods`
+
+Kubectl exec command cantake any pod and execute commands inside the container
+`kubectl exec k8s-web-to-nginx-6ffcdb76-g6vr7 -- nslookup nginx`
+>kubectl exec <pod_name> -- nslookup <server_name>
+we try to resolve nginx name from inside the container. the DNS server gaves the IP address of nginx
+
+`kubectl get svc`
+there is a server IP which is like from exec command
+
+Conect to nginx server and return root page
+`kubectl exec k8s-web-to-nginx-6ffcdb76-g6vr7 -- wget -qO- http://nginx`
+output: Html <h1>Welcome to nginx!</h1>
+
+Delete apps
+`kubectl delete -f nginx.yaml -f k8s-web-to-nginx.yaml`
+output:
+service "nginx" deleted
+deployment.apps "nginx" deleted
+service "k8s-web-to-nginx" deleted
+deployment.apps "k8s-web-to-nginx" deleted
 
 
 
@@ -730,7 +753,14 @@ app.get("/nginx", async (req, res) => {
 
 
 
-2:47:05
+
+
+
+
+
+
+
+2:51:05
 
 
 
