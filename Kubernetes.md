@@ -196,138 +196,135 @@ Minikube also provides kubectl tool and you could run commands for example like 
 #### 3.1.9. See pods in the specific namespace
 `kubectl get pods --namespace=kube-system`<br/>
 
-#### Create pods<br/>
+#### 3.1.10. Create pods<br/>
 The docker image will be pulled and the docker container will be created inside the pod.<br/>
 The name of the Pod doesn't have to match with image name <br/>
 >kubectl run <pod_name> --image=<docker_image><br/>
 `kubectl run nginx --image=nginx`<br/>
 output: pod/nginx created<br/>
 
-#### check pods<br/>
+#### 3.1.11. check pods<br/>
 `kubectl get pods`<br/>
 
-#### Get details of the pod<br/>
+#### 3.1.12. Get details of the pod<br/>
 >kubectl describe pod <pod_name><br/>
 `kubectl describe pod nginx`<br/>
 
-#### SSH connection to Node<br/>
+#### 3.1.13. SSH connection to Node<br/>
 `ssh docker@172.25.93.255`<br/>
 
-#### Check Docker Container and filter with 'nginx'<br/>
+#### 3.1.14. Check Docker Container and filter with 'nginx'<br/>
 `docker ps | grep nginx`<br/>
 There are two containers one is for nginx and the second is for post-container. the post-container is required to keep the name of the pod.<br/> 
 
-#### Connect to the container by id sh-executable
+#### 3.1.15. Connect to the container by id sh-executable
 > docker exec -it <container_id> sh <br/>
 
 `$ docker exec -it 0d1d403ea8af sh`
 
-#### Check the container hostname
+#### 3.1.16. Check the container hostname
 `# hostname` output: nginx
 
-#### Check IP address of container
+#### 3.1.17. Check IP address of container
 `# hostname -i`
 
-#### Connect to web server nginx inside of this container
+#### 3.1.18. Connect to web server nginx inside of this container
 `# curl 172.17.0.3` output HTML ```<title>Welcome to nginx!</title>```
 `# exit`
 `$ exit`
 
-#### Find IP address of pod
+#### 3.1.19. Find IP address of pod
 `kubectl get pods -o wide`
 If there are several containers in the Pod -they share the same IP address
 
-#### Delete pod
+#### 3.1.20. Delete pod
 > kubectl delete pod <pod_name>
 `kubectl delete pod nginx`  output: pod 'nginx' deleted
 `kubectl get pods` output: No resources found in default namespace.
 
-# Alias
+### Alias
 Linux 
 `alias k="kubectl"`<br/>
 Powershell 
 `Set-Alias -Name k -Value kubectl`
 
-#### creating and exploring Deployment
+## 3.2. Creating and exploring Deployment
 > A Kubernetes Deployment tells Kubernetes how to create or modify instances of the pods that hold a containerized application. Deployments can help to efficiently scale the number of replica pods, enable the rollout of updated code in a controlled manner, or roll back to an earlier deployment version if necessary.
 
-kubectl create deployment <deployment_name> --image=<image_name>
+### 3.2.1. Kubectl create deployment <deployment_name> --image=<image_name>
 `kubectl create deployment nginx-deployment --image=nginx` output:deployment.apps/nginx-deployment created
 
-#### See deployments
+#### 3.2.1.1. See deployments
 `kubectl get deployments`  output: nginx-deployment
 
-#### See pods
+#### 3.2.1.2. See pods
 `kubectl get pods` output: nginx-deployment-5fbdf85c67-vsjvz
 this pod is managed by deployments
 
-#### See details of deployments
-`kubectl describe deployment nginx-deployment`
-
-The connection between deployment and pods through the deployment-selector to pod-label
-The Replicaset manages all pods related to the deployment
-The Events id "ScalingReplicaSet"
-
+#### 3.2.1.3. See details of deployments
+`kubectl describe deployment nginx-deployment`<br/>
+The connection between deployment and pods through the deployment-selector to pod-label<br/>
+The Replicaset manages all pods related to the deployment<br/>
+The Events id "ScalingReplicaSet"<br/>
 NewReplicaSet:   nginx-deployment-5fbdf85c67 (1/1 replicas created)
 
-#### See kubectl get pods
-`kubectl get pods` output: nginx-deployment-5fbdf85c67-vsjvz
-the pod prefix is equal to ReplicaSet
+#### 3.2.1.4. See kubectl get pods
+`kubectl get pods` output: nginx-deployment-5fbdf85c67-vsjvz<br/>
+the pod prefix is equal to ReplicaSet<br/>
 
-#### pods details
-> kubectl describe pod <pod_name><br/>
-
+#### 3.2.1.5. Pods details
+`kubectl describe pod <pod_name>`<br/>
 `kubectl describe pod nginx-deployment-5fbdf85c67-vsjvz`
 
-#### Scale the deployment replicas=5
-> kubectl scale deployment <deployment_name> --replicas=<requered_number>
+### 3.2.2. Scale the deployment replicas=5
+`kubectl scale deployment <deployment_name> --replicas=<requered_number>`<br/>
 `kubectl scale deployment nginx-deployment --replicas=5` output:deployment.apps/nginx-deployment scaled
 
-Check pods
-`kubectl get pods`
-Replica name: nginx-deployment-5fbdf85c67
-Pod name    : nginx-deployment-5fbdf85c67-9hv28
+#### 3.2.2.1. Check pods
+`kubectl get pods`<br/>
+Replica name: nginx-deployment-5fbdf85c67<br/>
+Pod name    : nginx-deployment-5fbdf85c67-9hv28<br/>
 
 `kubectl get pods -o wide`
 
-#### Scale the deployment replicas=3
+#### 3.2.2.2. Scale the deployment replicas=3
 
-#### SSH connection to Node
-`minikube ip`
-`ssh docker@172.25.93.255`
-Connect to pod from the node
-`curl 172.17.0.5`
-`exit`
+#### 3.2.2.3. SSH connection to Node
+`minikube ip`<br/>
+`ssh docker@172.25.93.255`<br/>
+Connect to pod from the node<br/>
+`curl 172.17.0.5`<br/>
+`exit`<br/>
 the pod IP is dynamic and changed each time when pod is created.
 
-#### Create Kubernetes Services
-Kubernetes services connect a set of pods to an abstracted service name and IP address. Services provide discovery and routing between pods.
+## 3.3. Create Kubernetes Services
+>Kubernetes services connect a set of pods to an abstracted service name and IP address. Services provide discovery and routing between pods.
 
-Cluster IP is connected to a specific deployment.
-The external IP address of the node
-Load Balancer IP - from cloud provider
-`kubectl get deploy` = `kubectl get deployment`
+Cluster IP is connected to a specific deployment.<br/>
+The external IP address of the node<br/>
+Load Balancer IP - from a cloud provider<br/>
+`kubectl get deploy` = `kubectl get deployment`<br/>
 
-Expose container port
+### 3.3.1. Expose container port
 > kubectl expose deployment <deployment_name> --port=<deployment_external_port> --target-port=<container_port>
 
 `kubectl expose deployment nginx-deployment --port=8080 --target-port=80` output:service/nginx-deployment exposed<br/>
 the default port of the nginx server is 80
 
-List of the services
-`kubectl get services` or `kubectl get svc`
-"kubernetes service" is defaulted system service
-"nginx service" is a new service and has a virtual IP address created by Kubernetes which use to connect to any of the pods. Cluster IP allows connecting to any pod from inside the cluster only.
+### 3.3.2. List of the services
+`kubectl get services` or `kubectl get svc`<br/>
+"kubernetes service" is defaulted system service<br/>
+"nginx service" is a new service and has a virtual IP address created by Kubernetes which use to connect to any of the pods. Cluster IP allows connecting to any pod from inside the cluster only.<br/>
 
-Get Cluster IP from the inner node
-`ssh docker@172.25.93.255`
-`curl 10.97.156.151:8080` output: HTML `<h1>Welcome to nginx!</h1>`
-`exit`
+### 3.3.3. Get Cluster IP from the inner node
+`ssh docker@172.25.93.255`<br/>
+`curl 10.97.156.151:8080` output: HTML `<h1>Welcome to nginx!</h1>`<br/>
+`exit`<br/>
 > curl <cluster_ip>:<explosed_port>
 
-Describe the service
-`kubectl get svc`
-`kubectl describe service nginx-deployment`
+### 3.3.4. Describe the service
+`kubectl get svc`<br/>
+`kubectl describe service nginx-deployment`<br/>
 ```
 Name:              nginx-deployment
 Namespace:         default
@@ -344,26 +341,35 @@ TargetPort:        80/TCP
 Endpoints:         172.17.0.3:80,172.17.0.5:80,172.17.0.7:80
 ```
 
-Delete deployment
+#### 3.3.4.1. Delete deployment
 `kubectl delete deployment nginx-deployment`
-Delete Service
+
+#### 3.3.4.2. Delete Service
 `kubectl delete service nginx-deployment`
-See deployments and services
-`kubectl get deploy`
+
+#### 3.3.4.3. See deployments and services
+`kubectl get deploy`<br/>
 `kubectl get services`
 
-Creating Nodejs web application 
-https://github.com/ILLYAKO/kubernetes-nodejs
-Create directory kubernets-nodejs/k8s-web-hello
-`mkdir kubernets-nodejs/k8s-web-hello`
-`cd kubernets-nodejs/k8s-web-hello`
-`npm init -y`
-install express
-`npm install express`
-delete directory kubernetes-notejs/k8s-web-hello
+# 4. Creating Nodejs web application 
+>https://github.com/ILLYAKO/kubernetes-nodejs
 
-modify package.json and Add script
-```json
+### 4.0.1. Install Docker Extention and Kubernetes Extention on VS Code
+### 4.0.2. Run Docker Desktop
+### 4.0.3. Create DockerHub account https://hub.docker.com/Create DockerHub account https://hub.docker.com/
+#### 4.0.3.1. Remote DocherHub repository https://hub.docker.com/repositories/illyako
+
+## 4.1. Create directory kubernets-nodejs/k8s-web-hello and npm init
+`mkdir kubernets-nodejs/k8s-web-hello`<br/>
+`cd kubernets-nodejs/k8s-web-hello`<br/>
+`npm init -y`
+
+## 4.2. Install express
+`npm install express`<br/>
+~~delete directory kubernetes-notejs/k8s-web-hello~~
+
+## 4.3. Modify package.json and Add script
+```js
 ...
   "scripts": {
     "start": "node index.mjs"
@@ -371,9 +377,7 @@ modify package.json and Add script
 ...
 ```
 
-
-
-Create file index.mjs (ex6 syntax)
+## 4.4. Create file index.mjs (ex6 syntax)
 ```
 import express from 'express'
 import os from 'os'
@@ -392,13 +396,7 @@ app.listen(PORT, () => {
 })
 ```
 
-Install Docker Extention and Kubernetes Extention on VS Code
-
-Run Docker Desktop
-
-Create DockerHub account https://hub.docker.com/
-
-Create the kubernetes-notejs/k8s-web-hello/Dockerfile
+## 4.5. Create the kubernetes-notejs/k8s-web-hello/Dockerfile
 ```docker
 FROM node:alpine
 
@@ -416,137 +414,145 @@ CMD ["npm", "start"]
 
 ```
 
-Build a custom image for application
-`cd .\k8s-web-hello\`
-`docker build . -t illyako/k8s-web-hello`
->docker build . -t <dockerhube_account_name>/<repository_name>
+## 4.6. Build a custom image for application
+`cd .\k8s-web-hello\`<br/>
+`docker build . -t illyako/k8s-web-hello`<br/>
+>docker build . -t <dockerhube_account_name>/<repository_name><br/>
 
-See images in local repository
+### 4.6.1. See images in local repository
 `docker images | grep k8s-web`
 
-Push image to dockerhub
-`docker login`
-`docker push illyako/k8s-web-hello`
->docker push <dockerhube_account_name>/<repository_name>
+## 4.7. Push image to dockerhub
+`docker login`<br/>
+`docker push illyako/k8s-web-hello`<br/>
+>docker push <dockerhube_account_name>/<repository_name><br/>
 
-Remote DocherHub repository
+### 4.7.1. Remote DocherHub repository
 https://hub.docker.com/repositories/illyako
 
-Create Kubernetes deployment on the DockerHube images
-`kubectl get deploy`
-`kubectl get services`
-`kubectl create deployment k8s-web-hello --image=illyako/k8s-web-hello` output: deployment.apps/k8s-web-hello created
->kubectl create deployment <deploymetn_name> --image=<dockerhube_account_name>/<repository_name>
+## 4.8. Create Kubernetes deployment on the DockerHube images
+`kubectl get deploy`<br/>
+`kubectl get services`<br/>
+`kubectl create deployment k8s-web-hello --image=illyako/k8s-web-hello` output: deployment.apps/k8s-web-hello created<br/>
+>kubectl create deployment <deploymetn_name> --image=<dockerhube_account_name>/<repository_name><br/>
 
-See pods
+### 4.8.1. See pods
 `kubectl get pods`
 
+## 4.9. Create service, Expose and create Cluster IP 
+`kubectl expose deployment k8s-web-hello --port=3000` output: "service/k8s-web-hello exposed"<br/>
+Port 3000 is a port of the NodeJs server
 
-Create service, Expose and create Cluster IP 
-`kubectl expose deployment k8s-web-hello --port=3000` output: "service/k8s-web-hello exposed"
-port 3000 is a port of the NodeJs server
-
-Check services
+### 4.9.1. Check services
 `kubectl get svc`
 
+## 4.10. Create SSH tunnel to minikube node and Connect to Cluster IP
+`minikube ip`<br/>
+`ssh docker@172.25.93.255`<br/>
+`curl 10.107.250.45:3000`<br/>
+> curl <cluster_ip><br/>
 
-Create SSH tunnel to minikube node and Connect to Cluster IP
-`minikube ip`
-`ssh docker@172.25.93.255`
-`curl 10.107.250.45:3000`
-> curl <cluster_ip>
+## 4.11. Scale the Deployment (4 pods)
+`kubectl get deploy`<br/>
+`kubectl scale deployment k8s-web-hello --replicas=4`<br/>
+`kubectl get pods -o wide`<br/>
 
-Scale the Deployment (4 pods)
-`kubectl get deploy`
-`kubectl scale deployment k8s-web-hello --replicas=4`
-`kubectl get pods -o wide`
-Check Cluster IP
+### 4.11.1. Check Cluster IP
 `kubectl get svc`
-Connect to Cluster IP many times with SSH tunnel and observe the different pods' id
-`curl 10.107.250.45:3000; echo`
-output:
+
+### 4.11.2. Connect to Cluster IP many times with SSH tunnel and observe the different pods' id
+`curl 10.107.250.45:3000; echo`<br/>
+output:<br/>
 Hello from the k8s-web-hello-dcc56d869-vtjjf<br/>
 Hello from the k8s-web-hello-dcc56d869-n9hvt<br/>
 Hello from the k8s-web-hello-dcc56d869-z2zw9<br/>
 
-Modify Service Type(ClusterIP(default), ExternalName, NodePort, LoadBalancer)
- Delete old service
-`kubectl delete svc k8s-web-hello`
-`kubectl get svc`
+## 4.11. Modify Service Type (ClusterIP(default), ExternalName, NodePort, LoadBalancer)
+### 4.11.1. Delete old service<br/>
+`kubectl delete svc k8s-web-hello`<br/>
+`kubectl get svc`<br/>
 
-Crete NodePort Service makes access available to inner pods. 
-`kubectl expose deployment k8s-web-hello --type=NodePort --port=3000`
-`kubectl get svc`
-output:
+### 4.11.2. Crete NodePort Service makes access available to inner pods. 
+`kubectl expose deployment k8s-web-hello --type=NodePort --port=3000`<br/>
+`kubectl get svc`<br/>
+output:<br/>
 ```
 NAME            TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
 k8s-web-hello   NodePort    10.96.44.253   <none>        3000:32137/TCP   2m52s
 ```
 `minikube ip` output:172.25.93.255
 
-Go to browser address 172.25.93.255:32137 output: "Hello from the k8s-web-hello-dcc56d869-z2zw9"
+### 4.11.3. Go to browser address 172.25.93.255:32137 output: "Hello from the k8s-web-hello-dcc56d869-z2zw9"
 <node_ip>:<pandom_generated_port_in_service>
 
-Get connection with minikube service
+### 4.11.4. Get a connection with minikube service
 `minikube service k8s-web-hello`
 the new tab in the browser is opened and there is a node server respond 
 
-Show URL
+### 4.11.5. Show URL
 `minikube service k8s-web-hello --url`
 
-Create LoadBalancer
- Delete existing service `kubectl delete svc k8s-web-hello`
+## 4.12. Create LoadBalancer
+
+### 4.12.1. Delete existing service `kubectl delete svc k8s-web-hello`
  `kubectl get svc`
-Create service type=LoadBalancer
-`kubectl expose deployment k8s-web-hello --type=LoadBalancer --port=3000` 
+
+### 4.12.2. Create service type=LoadBalancer
+`kubectl expose deployment k8s-web-hello --type=LoadBalancer --port=3000`<br/> 
 `kubectl get svc`
-Get a connection with minikube service
-`minikube service k8s-web-hello`
+
+### 4.12.3. Get a connection with minikube service
+`minikube service k8s-web-hello`<br/>
 the new tab in the browser is opened and there is a node server respond
 
-Details:
-`kubectl get svc`
-`kubectl get deploy`
-`kubectl describe deploy k8s-web-hello`
->StrategyType: RollingUpdate is mean that new pods will be created when old pods are running
+### 4.12.4. Details:
+`kubectl get svc`<br/>
+`kubectl get deploy`<br/>
+`kubectl describe deploy k8s-web-hello`<br/>
+>StrategyType: RollingUpdate means that new pods will be created when old pods are running
 
-Modify file index.mjs
-Build new image
+## 4.13. Modify file index.mjs
+
+### 4.13.1. Build new image
 `docker build . -t illyako/k8s-web-hello:2.0.0`
-Push the image to Dockerhub
+
+### 4.13.2. Push the image to Dockerhub
 `docker push illyako/k8s-web-hello:2.0.0`
 
-Set a new image for deployment
+### 4.13.3. Set a new image for deployment
 `kubectl set image deployment k8s-web-hello k8s-web-hello=illyako/k8s-web-hello:2.0.0`
 
-See the status of updates
+### 4.13.4. See the status of updates
 `kubectl rollout status deploy k8s-web-hello`
-Check the pods
+
+### 4.13.5. Check the pods
 `kubectl get pods`
 
-See changes
+### 4.13.6. See changes
 `kubectl get svc`
 `minikube service k8s-web-hello`
 
-Roll back the image, change the tag
+## 4.14. Roll back the image, change the tag
 `kubectl set image deployment k8s-web-hello k8s-web-hello=illyako/k8s-web-hello`
-See the status of updates
+
+### 4.14.1. See the status of updates
 `kubectl rollout status deploy k8s-web-hello`
-Check the pods
+
+### 4.14.2. Check the pods
 `kubectl get pods`
 
-If the pod is deleted a new pod will be created automatically
+## 4.15. If the pod is deleted a new pod will be created automatically
 `kubectl delete pod <pod_name>`
 
-Kubernetes dashboards
+## 4.16. Kubernetes dashboards
 `minikube dashboard`
 
-# Declarative approach
+# 5. Declarative approach
 
-Delete all in the namespace (deployments, services, pods)(Kubernetes Service was deleted but after that, it was recreated)
+### 5.0. Delete all in the namespace (deployments, services, pods)(Kubernetes Service was deleted but after that, it was recreated)
 `kubectl delete all --all`
 
-Create deployment.yaml (https://kubernetes.io/docs/reference/kubernetes-api/)
+## 5.1. Create deployment.yaml (https://kubernetes.io/docs/reference/kubernetes-api/)
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -574,14 +580,14 @@ spec:
 
 ```
 
-Apply deployment
+## 5.2. Apply deployment
 `cd kubernetes-nodejs`
 `kubectl apply -f deployment.yaml`
 
-see deployments
+### 5.2.1. See deployments
 `kubectl get deploy`
 
-Create service.yaml 
+## 5.3. Create service.yaml 
 ```yaml
 apiVersion: v1
 kind: Service
@@ -595,23 +601,25 @@ spec:
   - port: 3030
     targetPort: 3000
 ```
-Apply services
-`cd kubernetes-nodejs`
-`kubectl apply -f service.yaml`
-`kubectl get svc`
-Check service
+
+### 5.3.1. Apply services
+`cd kubernetes-nodejs`<br/>
+`kubectl apply -f service.yaml`<br/>
+`kubectl get svc`<br/>
+
+### 5.3.2. Check service
 `minikube service k8s-web-hello`
 
-Delete deploy and service
-`kubectl delete -f deployment.yaml -f service.yaml`
-`kubectl get deployment`
-`kubectl get service`
+### 5.3.3. Delete deploy and service
+`kubectl delete -f deployment.yaml -f service.yaml`<br/>
+`kubectl get deployment`<br/>
+`kubectl get service`<br/>
 
-# Create two deployments and connect them
+# 6. Create two deployments and connect them
 
 ![two deployments](https://user-images.githubusercontent.com/37854950/209232454-d0f12c86-b91e-4122-9897-a35bcefd306e.PNG)
 
-connection from one service to other in index.mjs 
+## 6.1. Connection from one service to other in index.mjs 
 ```js
 ...
 app.get("/nginx", async (req, res) => {
@@ -623,19 +631,19 @@ app.get("/nginx", async (req, res) => {
 ...
 ```
 
-Create a new folder k8s-web-to-nginx
-`cd k8s-web-to-nginx`
-`npm install node-fetch` // install nodejs package
-delete directory node-modules
+## 6.2. Create a new folder k8s-web-to-nginx
+`cd k8s-web-to-nginx`<br/>
+`npm install node-fetch` // install nodejs package<br/>
+~~delete directory node-modules~~<br/>
 
-Build Docker Image
-`cd k8s-web-to-nginx`
-`docker build . -t illyako/k8s-web-to-nginx`
+## 6.3. Build Docker Image
+`cd k8s-web-to-nginx`<br/>
+`docker build . -t illyako/k8s-web-to-nginx`<br/>
 
-Push to DockerHub
+## 6.4. Push to DockerHub
 `docker push illyako/k8s-web-to-nginx`
 
-Combine Custom Deployment and Service in one file k8s-web-to-nginx.yaml
+## 6.5. Combine Custom Deployment and Service in one file k8s-web-to-nginx.yaml
 ```yaml
 apiVersion: v1
 kind: Service
@@ -674,7 +682,7 @@ spec:
         - containerPort: 3000
 ```
 
-Create service and deployment yaml file for nginx
+## 6.6. Create service and deployment YAML file for nginx
 ```yaml 
 apiVersion: v1
 kind: Service
@@ -711,23 +719,22 @@ spec:
         - containerPort: 80
 ```
 
-Apply deploy and service
-`cd kubernetes-nodejs`
+## 6.7. Apply deploy and service
+`cd kubernetes-nodejs`<br/>
 `kubectl apply -f k8s-web-to-nginx.yaml -f nginx.yaml`
 
-See deployments and service
-`kubectl get deploy`
+### 6.7.1. See deployments and service
+`kubectl get deploy`<br/>
 `kubectl get svc`
 
-Edit deploy
+### 6.7.2. Edit deploy
 `kubectl edit deploy <deployment_name>`
 
-Verify the connection between deployments
-get URL
+### 6.7.3. Verify the connection between deployments
+get URL<br/>
 `minikube service k8s-web-to-nginx`
 
-Connect to URL/nginx
-
+## 6.8. Connect to URL/nginx
 connection from one service to other in index.mjs BY NAME OF the SERVICE 
 ```js
 ...
@@ -739,93 +746,80 @@ app.get("/nginx", async (req, res) => {
 })
 ...
 ```
-kubernetes DNS
 
+## 6.9. Kubernetes DNS
 `kubectl get pods`
 
-Kubectl exec command cantake any pod and execute commands inside the container
-`kubectl exec k8s-web-to-nginx-6ffcdb76-g6vr7 -- nslookup nginx`
->kubectl exec <pod_name> -- nslookup <server_name>
-we try to resolve nginx name from inside the container. the DNS server gaves the IP address of nginx
+## 6.10. Kubectl exec command can take any pod and execute commands inside the container
+`kubectl exec k8s-web-to-nginx-6ffcdb76-g6vr7 -- nslookup nginx`<br/>
+>kubectl exec <pod_name> -- nslookup <server_name><br/>
+We try to resolve the nginx name from inside the container. The DNS server gives the IP address of nginx<br/>
 
-`kubectl get svc`
-there is a server IP which is like from exec command
+### 6.10.1. See service
+`kubectl get svc`<br/>
+there is a server IP which is like from the exec command
 
-Conect to nginx server and return root page
-`kubectl exec k8s-web-to-nginx-6ffcdb76-g6vr7 -- wget -qO- http://nginx`
+### 6.10.2. Connect to the nginx server and return root page
+`kubectl exec k8s-web-to-nginx-6ffcdb76-g6vr7 -- wget -qO- http://nginx`<br/>
 output: Html <h1>Welcome to nginx!</h1>
 
-Delete apps
-`kubectl delete -f nginx.yaml -f k8s-web-to-nginx.yaml`
-output:
-service "nginx" deleted
-deployment.apps "nginx" deleted
-service "k8s-web-to-nginx" deleted
+### 6.10.3. Delete apps
+`kubectl delete -f nginx.yaml -f k8s-web-to-nginx.yaml`<br/>
+output:<br/>
+service "nginx" deleted<br/>
+deployment.apps "nginx" deleted<br/>
+service "k8s-web-to-nginx" deleted<br/>
 deployment.apps "k8s-web-to-nginx" deleted
 
-# Chenge Container Runtime to Cri-o
+# 7. Change Container Runtime to Cri-o
 
-### Delete minikube
-`minikube status`
-`minikube stop`
+### 7.0. Delete minikube
+`minikube status`<br/>
+`minikube stop`<br/>
 `minikube delete`
 
-### Create minikube Cluster
-`minikube start --driver=hyperv --container-runtime=cri-o`
+## 7.1. Create minikube Cluster
+`minikube start --driver=hyperv --container-runtime=cri-o`<br/>
 `minikube status`
 
-### SSH Tunel to Cluster
-`minikube ip` output: 172.25.84.144
-`ssh docker@172.25.84.144`
+## 7.2. SSH Tunel to Cluster
+`minikube ip` output: 172.25.84.144<br/>
+`ssh docker@172.25.84.144`<br/>
 >ssh docker@<cluster_ip>
 
-inside minikube
+### 7.2.1. Inside minikube
 `docker ps` output: "Cannot connect to the Docker daemon"
 
-check cri-o container
+### 7.2.2. Check cri-o container
 `sudo crictl ps`
 
-### Deploy the application using CRI-O container
+## 7.3. Deploy the application using CRI-O container
 
-Apply yaml configuration
-In VS-Code terminal
+### 7.3.1. Apply YAML configuration
+In VS-Code terminal<br/>
 `kubectl apply -f k8s-web-to-nginx.yaml -f nginx.yaml`
 
-Check status
+### 7.3.2. Check status
 `kubectl get deploy`
 `kubectl get svc`
 `kubectl get pods`
 
-Check service
+### 7.3.3. Check service
 `minikube service <service_name>`
 `minikube service k8s-web-to-nginx`
 
-# Deploy Kubernetes on AWS - ES2
+***
+
+# 8. Deploy Kubernetes on AWS - ES2
 https://youtu.be/vpEDUmt_WKA
 
-virtual machine on AWS-ES2
+The virtual machine on AWS-ES2<br/>
 KUBEADM 
 
-### AWS Management Console
-EC2->Instanses->Lanche Instanses->Choose an Amazon Machine Image(AMI)->Ubuntu Server->Choose Instace Type->t3.micro->Number of Instances 3 ->Default setting-> Configure Security Group->Create a new key pair->Launch Instances
-Security Group->Edit inbound rules->add SSH
+## 8.1.  AWS Management Console
+EC2->Instanses->Lanche Instanses->Choose an Amazon Machine Image(AMI)->Ubuntu Server->Choose Instace Type->t3.micro->Number of Instances 3 ->Default setting-> Configure Security Group->Create a new key pair->Launch Instances<br/>
+Security Group->Edit inbound rules->add SSH<br/>
 Instances->rename instances(Master, Worker-1, Worker-2)
-
-
-
-
-
-
-
-
-
-
-
-
-2:51:05
-
-
-
 
 Steps and Commands:
 
