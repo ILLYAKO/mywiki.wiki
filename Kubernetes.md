@@ -366,6 +366,7 @@ Endpoints:         172.17.0.3:80,172.17.0.5:80,172.17.0.7:80
 
 ## 4.2. Install express
 `npm install express`<br/>
+delete directory node-modules
 ~~delete directory kubernetes-notejs/k8s-web-hello~~
 
 ## 4.3. Modify package.json and Add script
@@ -634,7 +635,7 @@ app.get("/nginx", async (req, res) => {
 ## 6.2. Create a new folder k8s-web-to-nginx
 `cd k8s-web-to-nginx`<br/>
 `npm install node-fetch` // install nodejs package<br/>
-~~delete directory node-modules~~<br/>
+delete directory node-modules<br/>
 
 ## 6.3. Build Docker Image
 `cd k8s-web-to-nginx`<br/>
