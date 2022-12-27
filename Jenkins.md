@@ -335,7 +335,7 @@ The image '[jenkins/jenkins](https://hub.docker.com/r/jenkins/jenkins)' should b
 * image version -- latest (jenkins/jenkins:lts)<br/>.
 
 ## 1.3. Run docker container in CLI
-`docker run -p 8080:8080 -p 50000:50000 -d -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts`
+`docker run --name jenkins -p 8080:8080 -p 50000:50000 -d -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts`
 
 ### 1.3.1. Docker Container list
 `docker ps`
