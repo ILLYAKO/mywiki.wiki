@@ -365,11 +365,11 @@ IlLya 1234 Illya K my@email.com Jenkins URL http://localhost:8080/ Save and Fini
 * Multibranch Pipeline : like pipeline for multiple branches
 
 ### 1.3.7. Go to Dashboard -> Manage Jenkins -> Manage Plugins
-Updates
-Available plugins
-Installed plugins
-Advanced settings
-Download progress
+Updates<br/>
+Available plugins<br/>
+Installed plugins<br/>
+Advanced settings<br/>
+Download progress<br/>
 
 # 2. Create Multibrach Pipeline with Git
 ## 2.1 + New Item
