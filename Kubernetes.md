@@ -110,6 +110,7 @@ pause
 ```
 ### 2.3. Installing minikube
 https://minikube.sigs.k8s.io/docs/start/
+>A Kubernetes cluster can be deployed on either physical or virtual machines. To get started with Kubernetes development, you can use Minikube. Minikube is a lightweight Kubernetes implementation that creates a VM on your local machine and deploys a simple cluster containing only one node. Minikube is available for Linux, macOS, and Windows systems. The Minikube CLI provides basic bootstrapping operations for working with your cluster, including start, stop, status, and delete.
 
 #### 2.3.1. Open PowerShell as administrator and run
 `> choco install minikube`
