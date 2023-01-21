@@ -864,3 +864,83 @@ kubectl apply -f [https://raw.githubusercontent.com/cor...](https://www.youtube.
 kubeadm join 172.31.37.80:6443 --token ... --discovery-token-ca-cert-hash ...
 
 And that's it! You should now have a working kubernetes cluster!
+
+
+***
+
+# 9. Deploy Kubernetes on Docker Desktop
+https://docs.docker.com/desktop/kubernetes/
+
+### 9.1 Enable Kubernetes
+Docker Desktop->Setting->Kubernetes->check box Enable Kubernetes->Apply&restart<br/>
+Context: docker-desktop
+### 9.2 Check kubectl in wsl2-ubuntu
+`kubectl get all`<br/>
+output
+```
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   19m
+```
+### 9.3 Create deployment.yaml
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-deployment
+  labels:
+    app: orderlabel
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: orderlabel
+  template:
+    metadata:
+      labels:
+        app: orderlabel
+    spec:
+      containers:
+        - name: orderapi
+          image: nginx
+          resources:
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
+          ports:
+            - containerPort: 80
+```
+#### 9.3.1 Apply deployment
+`kubectl apply -f deployment.yaml`
+#### 9.3.2 Get the pods
+`kubectl get pods`
+
+### 9.4 Create service.yaml
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-service
+spec:
+  selector:
+    app: orderlabel
+  type: LoadBalancer
+  ports:
+    - protocol: TCP
+      port: 8083
+      targetPort: 80
+
+```
+#### 9.4.1 Apply service
+`kubectl apply -f service.yaml`
+#### 9.4.2 Get services
+`kubectl get services`
+output
+```
+NAME            TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+kubernetes      ClusterIP      10.96.0.1        <none>        443/TCP          41m
+order-service   LoadBalancer   10.103.199.240   localhost     8083:31371/TCP   82s
+```
+**External link <EXTERNAL-IP><PORT> localhost:8083**
+
+### 9.5 Get all all
+`kubectl get all`
