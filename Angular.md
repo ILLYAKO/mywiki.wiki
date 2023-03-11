@@ -1,4 +1,5 @@
 # Angular
+https://angular.io/tutorial/tour-of-heroes
 
 ### 0. Prerequisites:
  - Node.js
@@ -30,5 +31,68 @@ You should see the Welcome Angular page.
 >The page you see is the application shell. The shell is controlled by an Angular component named `AppComponent`.
 _Components_ are the fundamental building blocks of Angular applications. They display data on the screen, listen to user input, and take action based on that input.
 
+#### 4.1. AppComponent
+The `src/app` directory is the starter application.
+
+AppComponent file:
+* app.component.ts   The component class code, written in TypeScript.
+* app.component.html The component template, is written in HTML.
+* app.component.css  The component's private CSS styles.
+
+#### 4.1.1. Change the application title
+##### 4.1.1.1 
+Change `title = 'Tour of Heroes'` in `app.component.ts` (class title property)
+##### 4.1.1.2
+Delete the default template and add `<h1>{{title}}</h1>` in `app.component.html` (template)
+>The double curly braces are Angular's interpolation binding syntax. This interpolation binding presents the component's `title` property value inside the HTML header tag.
+
+##### 4.1.1.3
+Add application-wide styles in `src/styles.css`
+```
+/* Application-wide Styles */
+h1 {
+  color: #369;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 250%;
+}
+h2, h3 {
+  color: #444;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: lighter;
+}
+body {
+  margin: 2em;
+}
+body, input[type="text"], button {
+  color: #333;
+  font-family: Cambria, Georgia, serif;
+}
+button {
+  background-color: #eee;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: black;
+  font-size: 1.2rem;
+  padding: 1rem;
+  margin-right: 1rem;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+}
+button:hover {
+  background-color: black;
+  color: white;
+}
+button:disabled {
+  background-color: #eee;
+  color: #aaa;
+  cursor: auto;
+}
+
+/* everywhere else */
+* {
+  font-family: Arial, Helvetica, sans-serif;
+}
+```
 
 
