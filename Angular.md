@@ -1,4 +1,5 @@
 # Angular
+
 ### 0. Prerequisites:
  - Node.js
  - npm package manager
@@ -8,7 +9,16 @@
 
 `npm install -g @angular/cli`
 
-### Create a workspace and initial application
+### 2. Create a workspace and initial application
 > A collection of Angular projects  (that is, applications and libraries ) powered by the Angular CLI that are typically co-located in a single source-control repository (git).
 
 `ng new my-app`
+
+### 3. Run the application
+#### 3.1 Navigate to the workspace folder, such as my-app
+`cd my-app`
+#### 3.2 Run the "serve" command
+`ng serve --open`
+>The `ng serve` command launches the server, watches your files, and rebuilds the app as you make changes to those files.
+>The `--open` (or just `-o`) option automatically opens your browser to `http://localhost:4200/`.
+
