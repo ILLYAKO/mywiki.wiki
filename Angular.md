@@ -115,6 +115,8 @@ Always `export` the component class so you can import it elsewhere.
 `hero = 'Windstorm';`
 ##### 4.2.2. Show property in the template (heroes.component.html).
 `<h2>{{hero}}</h2>`
+##### 4.2.3. Add a property to the new component (heroes.component.ts).
+`hero = 'Windstorm';`
 
 
 
