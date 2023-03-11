@@ -95,7 +95,8 @@ button:disabled {
 }
 ```
 
-#### 4.2. Create a new component
+#### 4.2. New component
+##### 4.2.1. Create a new component
 >Use `ng generate` to create a new component named 'heroes'.
 
 `ng generate component heroes`
@@ -110,6 +111,10 @@ The `Component` symbol from the Angular core library and annotate the component 
 
 Always `export` the component class so you can import it elsewhere.
 
+##### 4.2.1. Add a property to the new component (heroes.component.ts).
+`hero = 'Windstorm';`
+##### 4.2.2. Show property in the template (heroes.component.html).
+`<h2>{{hero}}</h2>`
 
 
 
