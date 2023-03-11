@@ -28,7 +28,7 @@ https://angular.io/tutorial/tour-of-heroes
 You should see the Welcome Angular page.
 
 ### 4. Angular components
->The page you see is the application shell. The shell is controlled by an Angular component named `AppComponent`.
+>The page you see is the **application shell**. The shell is controlled by an Angular component named `AppComponent`.
 _Components_ are the fundamental building blocks of Angular applications. They display data on the screen, listen to user input, and take action based on that input.
 
 #### 4.1. AppComponent
@@ -94,5 +94,23 @@ button:disabled {
   font-family: Arial, Helvetica, sans-serif;
 }
 ```
+
+#### 4.2. Create a new component
+>Use `ng generate` to create a new component named 'heroes'.
+
+`ng generate component heroes`
+> `ng generate` creates a new directory, `src/app/heroes`, and generates the three files of the `HeroesComponent` along with a test file.
+
+The `Component` symbol from the Angular core library and annotate the component class with `@Component`. `@Component` is a decorator function that specifies the Angular metadata for the component.
+
+`ng generate` created three metadata properties:
+ - `selector` The component's CSS element selector.
+ - `templateUrl` is The location of the component's template file.
+ - `styleUrls` The location of the component's private CSS styles.
+
+Always `export` the component class so you can import it elsewhere.
+
+
+
 
 
