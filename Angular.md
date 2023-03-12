@@ -1,5 +1,6 @@
 # Angular
 https://angular.io/tutorial/tour-of-heroes
+https://angular.io/tutorial/tour-of-heroes/toh-pt2
 
 ### 0. Prerequisites:
  - Node.js
@@ -211,7 +212,24 @@ export class HeroesComponent {
   heroes = HEROES;
 }
 ```
-##### 4.6.3. List heroes with *[ngFor](https://angular.io/api/common/NgFor)
+##### 4.6.3. List heroes with *[ngFor](https://angular.io/api/common/NgFor)(heroes.component.html)
+```
+<h2>My Heroes</h2>
+<ul class="heroes">
+  <li>
+    <button type="button">
+      <span class="badge">{{hero.id}}</span>
+      <span class="name">{{hero.name}}</span>
+    </button>
+  </li>
+</ul>
+```
+##### 4.6.4. Add an *[ngFor](https://angular.io/api/common/NgFor) to the `<li>` to iterate through the list of heroes
+>The [*ngFor](https://angular.io/guide/built-in-directives#ngFor) is Angular's repeater directive. It repeats the host element for each element in a list.
+
+`<li *ngFor="let hero of heroes">`
+
+
 
 
 
