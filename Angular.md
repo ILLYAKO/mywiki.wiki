@@ -119,6 +119,64 @@ Always `export` the component class so you can import it elsewhere.
 To display the new component, it must be added to the template of the shell `AppComponent`<br/>
 `<app-heroes></app-heroes>`
 
+#### 4.2. Create interface 
+##### 4.2.1. Create interface (src/app/hero.ts)
+Create a `Hero` interface in its own file in the `src/app` directory.
+```
+export interface Hero {
+  id: number;
+  name: string;
+}
+```
+##### 4.2.1. Import interface to the class (src/app/heroes/heroes.component.ts)
+Import the `Hero` interface to `HerroesComponent` class.
+Refactor the component's `hero` property to be of type `Hero`. Initialize it with an ``id` of `1` and the name `Windstorm`.
+```
+import { Component } from '@angular/core';
+import { Hero } from '../hero';
+
+@Component({
+  selector: 'app-heroes',
+  templateUrl: './heroes.component.html',
+  styleUrls: ['./heroes.component.css']
+})
+export class HeroesComponent {
+  hero: Hero = {
+    id: 1,
+    name: 'Windstorm'
+  };
+}
+```
+
+#### 4.3. Show the object (heroes.component.html (HeroesComponent template))
+##### 4.3.1. Show the hero object
+Update the binding in the template to announce the hero's name and show both `id` and `name` in a details display
+```
+<h2>{{hero.name}} Details</h2>
+<div><span>id: </span>{{hero.id}}</div>
+<div><span>name: </span>{{hero.name}}</div>
+```
+##### 4.3.1. Format with the UppercasePipe (src/app/heroes/heroes.component.html)
+https://angular.io/guide/pipes
+`<h2>{{hero.name | uppercase}} Details</h2>`
+
+#### 4.4. Input text box (src/app/heroes/heroes.component.html (HeroesComponent's template))
+The text box should display the property and update that property as the user types.<br/>
+To automate that data flow, set up a two-way data binding between the `<input>` form element and the `hero.name` property.
+
+##### 4.4.1 Two-way binding (src/app/heroes/heroes.component.html (HeroesComponent's template))
+The data flows from the component class out to the screen and from the screen back to the class.
+`[(ngModel)]` is Angular's two-way data binding syntax.
+```
+<div>
+  <label for="name">Hero name: </label>
+  <input id="name" [([ngModel](https://angular.io/api/forms/NgModel))]="hero.name" placeholder="name">
+</div>
+```
+
+#### 4.5.  
+
+
 
 
 
