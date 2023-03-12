@@ -183,6 +183,38 @@ Add [FormsModule](https://angular.io/api/forms/FormsModule) to the `imports` arr
   FormsModule
 ],`
 
+#### 4.6. Display a selection list
+##### 4.6.1. Create mock heroes (src/app/mock-heroes.ts)
+Create a file called `mock-heroes.ts` in the `src/app/` directory. Define a HEROES constant as ana array of ten heroes and export it.
+```
+import { Hero } from './hero';
+
+export const HEROES: Hero[] = [
+  { id: 12, name: 'Dr. Nice' },
+  { id: 13, name: 'Bombasto' },
+  { id: 14, name: 'Celeritas' },
+  { id: 15, name: 'Magneta' },
+  { id: 16, name: 'RubberMan' },
+  { id: 17, name: 'Dynama' },
+  { id: 18, name: 'Dr. IQ' },
+  { id: 19, name: 'Magma' },
+  { id: 20, name: 'Tornado' }
+];
+```
+##### 4.6.2. Displaying heroes (src/app/heroes/heroes.component.ts)
+Open the `HeroesComonent` class file and import the mock `HEROES`.
+`import { HEROES } from '../mock-heroes';` <br/>
+Define a component property called `heroes` to expose the `HEROES` array for binding
+```
+export class HeroesComponent {
+
+  heroes = HEROES;
+}
+```
+##### 4.6.3. List heroes with *[ngFor](https://angular.io/api/common/NgFor)
+
+
+
 
 
 
