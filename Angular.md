@@ -174,8 +174,14 @@ The data flows from the component class out to the screen and from the screen ba
 </div>
 ```
 
-#### 4.5.  
-
+#### 4.5. Import FormsModule (app.module.ts)
+Open `app.module.ts` and import the [FormsModule](https://angular.io/api/forms/FormsModule) symbol from the `@angular/forms library`.<br/>
+`import { FormsModule } from '@angular/forms'; // <-- NgModel lives here`<br/>
+Add [FormsModule](https://angular.io/api/forms/FormsModule) to the `imports` array in @[NgModule](https://angular.io/api/core/NgModule). The `imports` array contains the list of external modules that the application needs.<br/>
+`imports: [
+  BrowserModule,
+  FormsModule
+],`
 
 
 
