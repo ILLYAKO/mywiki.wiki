@@ -229,6 +229,8 @@ export class HeroesComponent {
 
 `<li *ngFor="let hero of heroes">`
 
+#### 4.7. Define private styles for a specific component
+
 
 
 
