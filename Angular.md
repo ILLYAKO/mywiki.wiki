@@ -1,5 +1,5 @@
 # Angular
-https://angular.io/tutorial/tour-of-heroes
+https://angular.io/tutorial/tour-of-heroes <br/>
 https://angular.io/tutorial/tour-of-heroes/toh-pt2
 
 ### 0. Prerequisites:
@@ -225,7 +225,7 @@ export class HeroesComponent {
 </ul>
 ```
 ##### 4.6.4. Add an *[ngFor](https://angular.io/api/common/NgFor) to the `<li>` to iterate through the list of heroes
->The [*ngFor](https://angular.io/guide/built-in-directives#ngFor) is Angular's repeater directive. It repeats the host element for each element in a list.
+>The [*ngFor](https://angular.io/guide/built-in-directives#ngFor) is Angular's repeater directive. It repeats the host element for each element in a list. Don't forget to put the asterisk * in front of [ngFor](https://angular.io/api/common/NgFor). It's a critical part of the syntax.
 
 `<li *ngFor="let hero of heroes">`
 
