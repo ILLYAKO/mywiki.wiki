@@ -30,7 +30,8 @@ You should see the Welcome Angular page.
 
 ### 4. Angular components
 >The page you see is the **application shell**. The shell is controlled by an Angular component named `AppComponent`.
-_Components_ are the fundamental building blocks of Angular applications. They display data on the screen, listen to user input, and take action based on that input.
+_Components_ are the fundamental building blocks of Angular applications. They display data on the screen, listen to user input, and take action based on that input.<br/>
+>Components should focus on presenting data and delegating data access to a service.
 
 #### 4.1. AppComponent
 The `src/app` directory is the starter application.
@@ -309,7 +310,25 @@ The two components have a parent/child relationship. The parent, `HeroesComponen
 `[hero]="selectedHero"` is an Angular [property binding](https://angular.io/guide/property-binding).<br/>
 `<app-hero-detail [hero]="selectedHero"></app-hero-detail>`
 
+### 5. Angular services
+>Services are a great way to share information among classes that don't know each other.
+#### 5.1. New Services
+##### 5.1.1. Create the HeroService
+`ng generate service hero`
+>The new service imports the Angular [Injectable](https://angular.io/api/core/Injectable) symbol and annotates the class with the @[Injectable](https://angular.io/api/core/Injectable)() decorator. This marks the class as one that participates in the dependency injection system. The `HeroService` class is going to provide an injectable service, and it can also have its own injected dependencies.
 
+##### 5.1.2. Get data (src/app/hero.service.ts)
+> The HeroService could get hero data from anywhere such as a web service, local storage, or a mock data source.
+
+###### 5.1.2.1. Import the `Hero` and `HEROS`
+`import { Hero } from './hero';
+import { HEROES } from './mock-heroes';`
+###### 5.1.2.2. Add a ` getHeroes` method to return the mock heroes.
+```
+getHeroes(): Hero[] {
+  return HEROES;
+}
+```
 
 
 
