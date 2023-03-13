@@ -229,7 +229,50 @@ export class HeroesComponent {
 
 `<li *ngFor="let hero of heroes">`
 
-#### 4.7. Define private styles for a specific component
+#### 4.7. Define private styles for a specific component (src/app/heroes/heroes.component.ts (@Component))
+You define private styles either inline in the @[Component.styles](https://angular.io/api/core/Component#styles) array or as style sheet files identified in the @[Component.styleUrls](https://angular.io/api/core/Component#styleUrls) array.
+```
+@Component({
+  selector: 'app-heroes',
+  templateUrl: './heroes.component.html',
+  styleUrls: ['./heroes.component.css']
+})
+```
+>Styles and style sheets identified in @[Component](https://angular.io/api/core/Component) metadata are scoped to that specific component. The heroes.component.css styles apply only to the HeroesComponent and don't affect the outer HTML or the HTML in any other component.
+
+#### 4.8. Viewing details 
+##### 4.8.1. Add a click event binding (heroes.component.html (template excerpt))
+```
+<li *ngFor="let hero of heroes">
+  <button type="button" (click)="onSelect(hero)">
+  <!-- ... -->
+```
+##### 4.8.2. Add the click event handler. (src/app/heroes/heroes.component.ts (onSelect))
+Rename the component's `hero` property to `SelectHero` but don't assign any value to it since there is no _selected hero_ when the application starts.
+Add the following `onSelect()` method, which assigns the clicked hero from the template to the component's `selectHero`.
+```
+selectedHero?: Hero;
+onSelect(hero: Hero): void {
+  this.selectedHero = hero;
+}
+```
+
+##### 4.8.3. Add a details section
+```
+<div *ngIf="selectedHero">
+  <h2>{{selectedHero.name | uppercase}} Details</h2>
+  <div>id: {{selectedHero.id}}</div>
+  <div>
+    <label for="hero-name">Hero name: </label>
+    <input id="hero-name" [(ngModel)]="selectedHero.name" placeholder="name">
+  </div>
+</div>
+```
+> Add the *[ngIf](https://angular.io/api/common/NgIf) directive to the `<div>` that wraps the hero details. This directive tells Angular to render the section only when the `selectedHero` is defined after it has been selected by clicking on a hero.
+
+
+
+
 
 
 
