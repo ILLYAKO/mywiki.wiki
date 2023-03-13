@@ -1,6 +1,6 @@
 # Angular
 https://angular.io/tutorial/tour-of-heroes <br/>
-https://angular.io/tutorial/tour-of-heroes/toh-pt3
+https://angular.io/tutorial/tour-of-heroes/toh-pt4
 
 ### 0. Prerequisites:
  - Node.js
@@ -276,6 +276,40 @@ onSelect(hero: Hero): void {
 ```
 [class.selected]="hero === selectedHero"
 ```
+
+#### 4.9. Create Detail Component
+##### 4.9.1. Make the HeroDetailComponent
+> Use this `ng generate` command to create a new component named `hero-detail`.
+`ng generate component hero-detail`
+##### 4.9.2. Write the template
+Remove the hero detail from the `HeroComponent` and add it to the `HeroDetailComponent` template.
+```
+<div *ngIf="hero">
+
+  <h2>{{hero.name | uppercase}} Details</h2>
+  <div><span>id: </span>{{hero.id}}</div>
+  <div>
+    <label for="hero-name">Hero name: </label>
+    <input id="hero-name" [(ngModel)]="hero.name" placeholder="name">
+  </div>
+
+</div>
+```
+##### 4.9.3. Add the @[Input](https://angular.io/api/core/Input)() hero property (src/app/hero-detail/hero-detail.component.ts)
+
+###### 4.9.3.1. Import `Hero` to `HeroDetatilComponent`
+`import { Hero } from '../hero';`
+###### 4.9.3.2 Amend the @angular/core import statement to include the [Input](https://angular.io/api/core/Input) symbol.
+`import { Component, Input } from '@angular/core';`
+###### 4.9.3.3 Add a hero property, preceded by the @[Input](https://angular.io/api/core/Input)() decorator.
+`@Input() hero?: Hero;`
+
+###### 4.9.3.4. Show the HeroDetailComponent (heroes.component.html (HeroDetail binding))
+The two components have a parent/child relationship. The parent, `HeroesComponent`, controls the child, `HeroDetailComponent` by sending it a new hero to display whenever the user selects a hero from the list.<br/>
+`[hero]="selectedHero"` is an Angular [property binding](https://angular.io/guide/property-binding).<br/>
+`<app-hero-detail [hero]="selectedHero"></app-hero-detail>`
+
+
 
 
 
