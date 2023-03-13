@@ -1,6 +1,6 @@
 # Angular
 https://angular.io/tutorial/tour-of-heroes <br/>
-https://angular.io/tutorial/tour-of-heroes/toh-pt2
+https://angular.io/tutorial/tour-of-heroes/toh-pt3
 
 ### 0. Prerequisites:
  - Node.js
@@ -269,6 +269,14 @@ onSelect(hero: Hero): void {
 </div>
 ```
 > Add the *[ngIf](https://angular.io/api/common/NgIf) directive to the `<div>` that wraps the hero details. This directive tells Angular to render the section only when the `selectedHero` is defined after it has been selected by clicking on a hero.
+
+##### 4.8.4. Style the selected hero (heroes.component.html (toggle the 'selected' CSS class))
+>Angular's [class binding](https://angular.io/guide/class-binding) can add and remove a CSS class conditionally.
+
+```
+[class.selected]="hero === selectedHero"
+```
+
 
 
 
