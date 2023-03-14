@@ -356,7 +356,14 @@ getHeroes(): void {
 Call `getHeroes()` indide the [ngOnInit lifecycle hook](https://angular.io/guide/lifecycle-hooks) and let Angular call `ngOnInit()` at an appropriate time after constructing a `HeroesComponent` instance.<br/>
 Reserve the constructor for minimal initialization such as wiring constructor parameters to properties. The constructor shouldn't do anything. It certainly should call a function that makes HTTP requests to a remote server as real data service would.
 ```
+ngOnInit(): void {
+  this.getHeroes();
+}
 ```
+
+##### 5.1.2. Observable data
+HeroService.getHeroes() must have an asynchronous signature of some kind.<br/>
+In this tutorial, HeroService.getHeroes() returns an Observable so that it can use the Angular HttpClient.get method to fetch the heroes and have [HttpClient.get()](https://angular.io/guide/http) return an Observable.
 
 
 
