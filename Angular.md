@@ -490,11 +490,54 @@ export class HeroesComponent implements OnInit {
 #### 7.1. New router
 In Agular, the best practice is to load and configure the router in a separate, top-level module. The router is dedicated to routing and imported by the root `AppModule`.<br/>
 By convention, the module class name is `AppRoutingModule` and it belongs in the `app-routing.module.ts` in the `src/app` directory.
-##### 7.1.1. Create application routing module
+##### 7.1.1. Create an application routing module
 `ng generate module app-routing --flat --module=app`<br/>
 `--flat`  Puts the file in `src/app` instead of its own directory<br/>
 `--module=app` Tells `ng generate` to register it in the `imports` array of the `AppModule`.<br/>
+##### 7.1.2. Replace with 
+```
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { HeroesComponent } from './heroes/heroes.component';
 
+const routes: Routes = [
+  { path: 'heroes', component: HeroesComponent }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+```
+###### 7.1.2.1. Routes (src/app/app-routing.module.ts)
+```
+const routes: Routes = [
+  { path: 'heroes', component: HeroesComponent }
+];
+```
+`path`       String that matches the URL in the browser address bar.<br/>
+`component`  Component that the router should create when navigating to this route.<br/>
+###### 7.1.2.2. RouterModule.forRoot() (src/app/app-routing.module.ts)
+The @[NgModule](https://angular.io/api/core/NgModule) metadata initializes the router and starts it listening for browser location changes.<br/>
+The following line adds the [RouterModule](https://angular.io/api/router/RouterModule) to the `AppRoutingModule` `imports` array and configures it with the `routes` in one step by calling [RouterModule.forRoot()](https://angular.io/api/router/RouterModule#forRoot):<br/>
+`imports: [ RouterModule.forRoot(routes) ],`<br/>
+> The method is called `forRoot()` because you configure the router at the application's root level. The `forRoot()` method supplies the service providers and directives needed for routing and performs the initial navigation based on the current browser URL.
+###### 7.1.2.3. Export RouterModule
+`AppRoutingModule` exports [RouterModule](https://angular.io/api/router/RouterModule) to be avilable throughout the application.
+`exports: [ RouterModule ]`
+
+#### 7.2. [RouterOutlet](https://angular.io/api/router/RouterOutlet)
+##### 7.2.1. Add RouterOutlet (src/app/app.component.html (router-outlet))
+Open the `AppComponent` template and replace the `<app-heroes>` element with a <[router-outlet](https://angular.io/api/router/RouterOutlet)> element.
+```
+<h1>{{title}}</h1>
+<router-outlet></router-outlet>
+<app-messages></app-messages>
+```
+
+
+ 
 
 
 
