@@ -321,13 +321,41 @@ The two components have a parent/child relationship. The parent, `HeroesComponen
 > The HeroService could get hero data from anywhere such as a web service, local storage, or a mock data source.
 
 ###### 5.1.2.1. Import the `Hero` and `HEROS`
-`import { Hero } from './hero';
-import { HEROES } from './mock-heroes';`
+```
+import { Hero } from './hero';
+import { HEROES } from './mock-heroes';
+```
 ###### 5.1.2.2. Add a ` getHeroes` method to return the mock heroes.
 ```
 getHeroes(): Hero[] {
   return HEROES;
 }
+```
+
+###### 5.1.2.3. Provide the HeroService
+The `HeroService` should be available to the dependency injection system before Angular can _inject_ into the `HeroComponent` by registering a _provider_. A provider is something that can create or deliver a service. In  this case, it instantiates the `HeroService` class to provide the service.<br/>To make sure that the `HeroService` can provide this service, register it with the _injector_. The _injector_ is the object that chooses and injects the provider where the application requires it.<br/>
+By default, `ng generate service` registers a provider with the _root injector_ for your service by including provider metadata, that's `provideIn: 'root'` in the @[Injectable](https://angular.io/api/core/Injectable)() decorator.
+```
+@Injectable({
+  providedIn: 'root',
+})
+```
+
+###### 5.1.2.4. Update HeroComponent (src/app/heroes/heroes.component.ts (import HeroService))
+`import { HeroService } from '../hero.service';`<br/>
+`heroes: Hero[] = [];`<br/>
+###### 5.1.2.5. Inject the HeroService (src/app/heroes/heroes.component.ts)
+`constructor(private heroService: HeroService) {}`
+###### 5.1.2.6. Create a method to retrieve the heroes from the service. (src/app/heroes/heroes.component.ts)
+```
+getHeroes(): void {
+  this.heroes = this.heroService.getHeroes();
+}
+```
+###### 5.1.2.7. Call getHeroes() in ngOnInit()
+Call `getHeroes()` indide the [ngOnInit lifecycle hook](https://angular.io/guide/lifecycle-hooks) and let Angular call `ngOnInit()` at an appropriate time after constructing a `HeroesComponent` instance.<br/>
+Reserve the constructor for minimal initialization such as wiring constructor parameters to properties. The constructor shouldn't do anything. It certainly should call a function that makes HTTP requests to a remote server as real data service would.
+```
 ```
 
 
