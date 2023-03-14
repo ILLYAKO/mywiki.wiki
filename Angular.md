@@ -1,6 +1,6 @@
 # Angular
 https://angular.io/tutorial/tour-of-heroes <br/>
-https://angular.io/tutorial/tour-of-heroes/toh-pt4
+https://angular.io/tutorial/tour-of-heroes/toh-pt5
 
 ### 0. Prerequisites:
  - Node.js
@@ -486,7 +486,14 @@ export class HeroesComponent implements OnInit {
   }
 }
 ```
-
+### 7. Add navigation with routing.
+#### 7.1. New router
+In Agular, the best practice is to load and configure the router in a separate, top-level module. The router is dedicated to routing and imported by the root `AppModule`.<br/>
+By convention, the module class name is `AppRoutingModule` and it belongs in the `app-routing.module.ts` in the `src/app` directory.
+##### 7.1.1. Create application routing module
+`ng generate module app-routing --flat --module=app`<br/>
+`--flat`  Puts the file in `src/app` instead of its own directory<br/>
+`--module=app` Tells `ng generate` to register it in the `imports` array of the `AppModule`.<br/>
 
 
 
