@@ -361,9 +361,131 @@ ngOnInit(): void {
 }
 ```
 
-##### 5.1.2. Observable data
-HeroService.getHeroes() must have an asynchronous signature of some kind.<br/>
+##### 5.1.2. Observable data (src/app/heroes/heroes.component.ts)
+>Observable is one of the key classes in the [RxJS library](https://rxjs.dev/)
+
+HeroService.getHeroes() must have an asynchronous signature.<br/>
 In this tutorial, HeroService.getHeroes() returns an Observable so that it can use the Angular HttpClient.get method to fetch the heroes and have [HttpClient.get()](https://angular.io/guide/http) return an Observable.
+
+###### 5.1.2.1. Import `Observabele` (src/app/hero.service.ts (Observable imports))
+`import { Observable, of } from 'rxjs';`
+
+###### 5.1.2.2. Replace the getHeroes() (src/app/hero.service.ts)
+```
+getHeroes(): Observable<Hero[]> {
+  const heroes = of(HEROES);
+  return heroes;
+}
+```
+of(HEROES) returns an Observable<Hero[]> that emits a single value, the array of mock heroes.
+
+###### 5.1.2.3. Subscribe in HeroesComponent (heroes.component.ts (Observable))
+The new version waits for the `Observable` to emit the array of heroes, which could happen now or several minutes from now. The `subscribe()` method passes the emitted array to the callback, which sets the component's `heroes` property.<br/>
+This asynchronous approach works when the HeroService requests heroes from the server.<br/>
+```
+getHeroes(): void {
+  this.heroService.getHeroes()
+      .subscribe(heroes => this.heroes = heroes);
+}
+```
+
+### 6. Show message component
+#### 6.1. New Messages Component and Service
+##### 6.1.1. Create the MessagesComoponent
+`ng generate component messages`
+##### 6.1.2. Edit `AppComponet` template to display the `MessagesComponent`.
+```
+<h1>{{title}}</h1>
+<app-heroes></app-heroes>
+<app-messages></app-messages>
+```
+##### 6.2.1. Create the MessagesService
+`ng generate service message`
+##### 6.2.2. Replace the MessagesServise content. (src/app/message.service.ts)
+```
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class MessageService {
+  messages: string[] = [];
+
+  add(message: string) {
+    this.messages.push(message);
+  }
+
+  clear() {
+    this.messages = [];
+  }
+}
+```
+##### 6.3.1. Inject `MessageService` into the `HeroService`
+###### 6.3.1.1. Import the `MessageService` into the `HeroService` (src/app/hero.service.ts (import MessageService))
+`import { MessageService } from './message.service';`
+###### 6.3.1.2. Add `MessageService` into the `HeroService` `constructor` (src/app/hero.service.ts)
+`constructor(private messageService: MessageService) { }`
+###### 6.3.1.3. Send a message from `HeroService` (src/app/hero.service.ts)
+```
+getHeroes(): Observable<Hero[]> {
+  const heroes = of(HEROES);
+  this.messageService.add('HeroService: fetched heroes');
+  return heroes;
+}
+```
+##### 6.3.2. Display the message from `HeroService`
+###### 6.3.2.1. Import `MessageService` into `MessagesComponent`(src/app/messages/messages.component.ts (import MessageService))
+`import { MessageService } from '../message.service';`
+###### 6.3.2.2. Add `MessageService` to `MessagesComponent` `constructor`.
+`constructor(public messageService: MessageService) {}`<br/>
+The `messageService` property must be public because you're going to bind to it in the template.
+###### 6.3.2.3. Bind to the `MessageService`(src/app/messages/messages.component.html)
+```
+<div *ngIf="messageService.messages.length">
+
+  <h2>Messages</h2>
+  <button type="button" class="clear"
+          (click)="messageService.clear()">Clear messages</button>
+  <div *ngFor='let message of messageService.messages'> {{message}} </div>
+
+</div>
+```
+##### 6.4.2. Add MessageService to HeroedComponent (src/app/heroes/heroes.component.ts)
+```
+import { Component, OnInit } from '@angular/core';
+
+import { Hero } from '../hero';
+import { HeroService } from '../hero.service';
+import { MessageService } from '../message.service';
+
+@Component({
+  selector: 'app-heroes',
+  templateUrl: './heroes.component.html',
+  styleUrls: ['./heroes.component.css']
+})
+export class HeroesComponent implements OnInit {
+
+  selectedHero?: Hero;
+
+  heroes: Hero[] = [];
+
+  constructor(private heroService: HeroService, private messageService: MessageService) { }
+
+  ngOnInit(): void {
+    this.getHeroes();
+  }
+
+  onSelect(hero: Hero): void {
+    this.selectedHero = hero;
+    this.messageService.add(`HeroesComponent: Selected hero id=${hero.id}`);
+  }
+
+  getHeroes(): void {
+    this.heroService.getHeroes()
+        .subscribe(heroes => this.heroes = heroes);
+  }
+}
+```
 
 
 
