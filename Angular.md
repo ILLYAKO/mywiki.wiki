@@ -1,6 +1,7 @@
 # Angular
 https://angular.io/tutorial/tour-of-heroes <br/>
 https://angular.io/tutorial/tour-of-heroes/toh-pt5
+https://angular.io/tutorial/tour-of-heroes/toh-pt5#routable-herodetailcomponent
 
 ### 0. Prerequisites:
  - Node.js
@@ -536,6 +537,177 @@ Open the `AppComponent` template and replace the `<app-heroes>` element with a <
 <app-messages></app-messages>
 ```
 
+### 8. Dashboard view
+#### 8.1. Add a dashboard view
+##### 8.1.1. Generate `DashboardComponent`
+`ng generate component dashboard`
+##### 8.1.2. Replace default content with (src/app/dashboard/dashboard.component.html)
+```
+<h2>Top Heroes</h2>
+<div class="heroes-menu">
+  <a *ngFor="let hero of heroes">
+    {{hero.name}}
+  </a>
+</div>
+```
+##### 8.1.3. Replace default content with (src/app/dashboard/dashboard.component.ts)
+```
+import { Component, OnInit } from '@angular/core';
+import { Hero } from '../hero';
+import { HeroService } from '../hero.service';
+
+@Component({
+  selector: 'app-dashboard',
+  templateUrl: './dashboard.component.html',
+  styleUrls: [ './dashboard.component.css' ]
+})
+export class DashboardComponent implements OnInit {
+  heroes: Hero[] = [];
+
+  constructor(private heroService: HeroService) { }
+
+  ngOnInit(): void {
+    this.getHeroes();
+  }
+
+  getHeroes(): void {
+    this.heroService.getHeroes()
+      .subscribe(heroes => this.heroes = heroes.slice(1, 5));
+  }
+}
+```
+##### 8.1.4. Replace default content with (src/app/dashboard/dashboard.component.css)
+```
+/* DashboardComponent's private CSS styles */
+
+h2 {
+  text-align: center;
+}
+
+.heroes-menu {
+  padding: 0;
+  margin: auto;
+  max-width: 1000px;
+
+  /* flexbox */
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-content: flex-start;
+  align-items: flex-start;
+}
+
+a {
+  background-color: #3f525c;
+  border-radius: 2px;
+  padding: 1rem;
+  font-size: 1.2rem;
+  text-decoration: none;
+  display: inline-block;
+  color: #fff;
+  text-align: center;
+  width: 100%;
+  min-width: 70px;
+  margin: .5rem auto;
+  box-sizing: border-box;
+
+  /* flexbox */
+  order: 0;
+  flex: 0 1 auto;
+  align-self: auto;
+}
+
+@media (min-width: 600px) {
+  a {
+    width: 18%;
+    box-sizing: content-box;
+  }
+}
+
+a:hover {
+  background-color: #000;
+}
+```
+##### 8.1.5. Add the dashboard route (src/app/app-routing.module.ts (import DashboardComponent))
+```
+import { DashboardComponent } from './dashboard/dashboard.component';
+...
+{ path: 'dashboard', component: DashboardComponent },
+```
+##### 8.1.6. Add a default route (src/app/app-routing.module.ts)
+`{ path: '', redirectTo: '/dashboard', pathMatch: 'full' },`
+##### 8.1.7. Add a dashboard link to the shell (src/app/app.component.html)
+```
+<h1>{{title}}</h1>
+<nav>
+  <a routerLink="/dashboard">Dashboard</a>
+  <a routerLink="/heroes">Heroes</a>
+</nav>
+<router-outlet></router-outlet>
+<app-messages></app-messages>
+```
+
+### 9. Navigating to hero details
+#### 9.1. Add a hero detail route (src/app/app-routing.module.ts)
+```
+import { HeroDetailComponent } from './hero-detail/hero-detail.component';
+...
+{ path: 'detail/:id', component: HeroDetailComponent },
+```
+The colon `:` character in the `path` indicates that `:id` is a placeholder for a specific hero `id`.
+#### 9.2. Fix the dashboard hero links to navigate using the parameterized dashboard route. (src/app/dashboard/dashboard.component.html (hero links))
+```
+<a *ngFor="let hero of heroes"
+  routerLink="/detail/{{hero.id}}">
+  {{hero.name}}
+</a>
+```
+There are Angular [interpolation binding](https://angular.io/guide/interpolation) within the *[ngFor](https://angular.io/api/common/NgFor) repeater to insert the current iteration's hero.id into each [routerLink](https://angular.io/tutorial/tour-of-heroes/toh-pt5#routerlink).
+
+#### 9.3. HerosComponent hero links (src/app/heroes/heroes.component.html (list with onSelect))
+Remove the inner HTML of <li>. Wrap the badge and name in an anchor <a> element. Add a [routerLink](https://angular.io/api/router/RouterLink) attribute to the anchor that's the same as in the dashboard template.
+```
+<ul class="heroes">
+  <li *ngFor="let hero of heroes">
+    <a routerLink="/detail/{{hero.id}}">
+      <span class="badge">{{hero.id}}</span> {{hero.name}}
+    </a>
+  </li>
+</ul>
+```
+#### 9.4. Remove dead code (src/app/heroes/heroes.component.ts (cleaned up))
+```
+export class HeroesComponent implements OnInit {
+  heroes: Hero[] = [];
+
+  constructor(private heroService: HeroService) { }
+
+  ngOnInit(): void {
+    this.getHeroes();
+  }
+
+  getHeroes(): void {
+    this.heroService.getHeroes()
+    .subscribe(heroes => this.heroes = heroes);
+  }
+}
+```
+#### 9.5. Routable HeroDetailComponent
+##### 9.5.1. Add to import (src/app/hero-detail/hero-detail.component.ts)
+```
+import { ActivatedRoute } from '@angular/router';
+import { Location } from '@angular/common';
+import { HeroService } from '../hero.service';
+```
+##### 9.5.2. Inject the [ActivatedRoute](https://angular.io/api/router/ActivatedRoute), HeroService, and [Location](https://angular.io/api/common/Location) services into the constructor
+```
+constructor(
+  private route: ActivatedRoute,
+  private heroService: HeroService,
+  private location: Location
+) {}
+```
 
  
 
