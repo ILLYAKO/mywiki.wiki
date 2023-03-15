@@ -708,6 +708,47 @@ constructor(
   private location: Location
 ) {}
 ```
+The [ActivatedRoute](https://angular.io/api/router/ActivatedRoute) holds information about the route to this instance of the HeroDetailComponent. This component is interested in the route's parameters extracted from the URL. The "id" parameter is the id of the hero to display.<br/>
+The [HeroService](https://angular.io/tutorial/tour-of-heroes/toh-pt4) gets hero data from the remote server and this component uses it to get the hero-to-display.<br/>
+The [location](https://angular.io/api/common/Location) is an Angular service for interacting with the browser. This service lets you navigate back to the previous view.<br/>
+
+##### 9.5.3. Extract the id route parameter (src/app/hero-detail/hero-detail.component.ts)
+```
+ngOnInit(): void {
+  this.getHero();
+}
+
+getHero(): void {
+  const id = Number(this.route.snapshot.paramMap.get('id'));
+  this.heroService.getHero(id)
+    .subscribe(hero => this.hero = hero);
+}
+```
+The `route.snapshot` is a static image of the route information shortly after the component was created.<br/>
+The `paramMap` is a dictionary of route parameter value extracted from the URL. The `"id"` key returns the `id` of the hero to fetch.<br/>
+Route parameters are always strings.The JavaScript `Number` function converts the string to a number, which is what a hero `id` should be.<br/>
+
+##### 9.5.3. Add HeroService.getHero() (src/app/hero.service.ts (getHero))
+```
+getHero(id: number): Observable<Hero> {
+  // For now, assume that a hero with the specified `id` always exists.
+  // Error handling will be added in the next step of the tutorial.
+  const hero = HEROES.find(h => h.id === id)!;
+  this.messageService.add(`HeroService: fetched hero id=${id}`);
+  return of(hero);
+}
+```
+##### 9.5.3. Add "go back" button on the `HeroDetatil` view
+###### 9.5.3.1. Add "go back" button to the component template (src/app/hero-detail/hero-detail.component.html (back button))
+```
+<button type="button" (click)="goBack()">go back</button>
+```
+###### 9.5.3.2. Add `goBack()` method (src/app/hero-detail/hero-detail.component.ts (goBack))
+```
+goBack(): void {
+  this.location.back();
+}
+```
 
 
 
