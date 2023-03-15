@@ -1,7 +1,6 @@
 # Angular
 https://angular.io/tutorial/tour-of-heroes <br/>
-[https://angular.io/tutorial/tour-of-heroes/toh-pt5
-https://angular.io/tutorial/tour-of-heroes/toh-pt5#routable-herodetailcomponent](https://angular.io/tutorial/tour-of-heroes/toh-pt6)
+https://angular.io/tutorial/tour-of-heroes/toh-pt6<br/>
 
 ### 0. Prerequisites:
  - Node.js
