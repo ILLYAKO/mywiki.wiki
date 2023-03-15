@@ -694,7 +694,7 @@ export class HeroesComponent implements OnInit {
 }
 ```
 #### 9.5. Routable HeroDetailComponent
-##### 9.5.1. Add to import (src/app/hero-detail/hero-detail.component.ts)
+##### 9.5.1. Add imports to file (src/app/hero-detail/hero-detail.component.ts)
 ```
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
@@ -708,17 +708,6 @@ constructor(
   private location: Location
 ) {}
 ```
-
- 
-
-
-
-
-
-
-
-
-
 
 
 
