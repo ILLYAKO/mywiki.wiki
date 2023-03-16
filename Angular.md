@@ -749,5 +749,48 @@ goBack(): void {
 }
 ```
 
+### 10. Get data from a server
+Angular's [HttpClient](https://angular.io/api/common/http/HttpClient) features:
+- The `HeroService` gets hero data with HTTP requests
+- Add, Edit, and Delete heroes and save these changes over HTTP
+- Search for heroes by name
+#### 10.1. Enable HTTP service (src/app/app.module.ts)
+> `HttpClient` is Angular's mechanism for communicating with a remote server over HTTP.
+`import { HttpClientModule } from '@angular/common/http';`<br/>
+```
+@NgModule({
+  imports: [
+...
+    HttpClientModule,
+  ],
+})
+```
+#### 10.2. Simulate a data server
+> The sample mimics communication with a remote data server by using [In-memory Web API](https://github.com/angular/angular/tree/main/packages/misc/angular-in-memory-web-api) module. After installing the module, the application makes requests to and receives responses from the [HttpClient](https://angular.io/api/common/http/HttpClient). The application doesn't know that the _In-memory Web API_ is intercepting those requests, applying them to an in-memory data store, and returning simulated responses.
+
+##### 10.2.1. Install the In-memory Web API package from npm
+`npm install angular-in-memory-web-api --save`
+
+##### 10.2.2. `HttpClientInMemoryWebApiModule` and the `InMemoryDataService` (src/app/app.module.ts)
+Add classes imports
+```
+import { HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
+import { InMemoryDataService } from './in-memory-data.service';
+```
+##### 10.2.3. After the [HttpClientModule](https://angular.io/api/common/http/HttpClientModule), add the HttpClientInMemoryWebApiModule to the AppModule imports array and configure it with the InMemoryDataService. (src/app/app.module.ts)
+```
+HttpClientModule,
+
+// The HttpClientInMemoryWebApiModule module intercepts HTTP requests
+// and returns simulated server responses.
+// Remove it when a real server is ready to receive requests.
+HttpClientInMemoryWebApiModule.forRoot(
+  InMemoryDataService, { dataEncapsulation: false }
+)
+```
+
+
+
+
 
 
