@@ -825,7 +825,21 @@ export class InMemoryDataService implements InMemoryDbService {
   }
 }
 ```
- 
+#### 10.3. Heroes and HTTP
+##### 10.3.1. Import `HttpClient` and `HttpHeader` (src/app/hero.service.ts)
+`import { HttpClient, HttpHeaders } from '@angular/common/http';`<br/>
+```
+constructor(
+  private http: HttpClient,
+  private messageService: MessageService) { }
+```
+##### 10.3.2. Add private `log()` (src/app/hero.service.ts)
+```
+/** Log a HeroService message with the MessageService */
+private log(message: string) {
+  this.messageService.add(`HeroService: ${message}`);
+}
+```
 
 
 
