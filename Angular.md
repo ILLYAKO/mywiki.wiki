@@ -840,9 +840,262 @@ private log(message: string) {
   this.messageService.add(`HeroService: ${message}`);
 }
 ```
+##### 10.3.3. Define the`heroUrl` (src/app/hero.service.ts)
+`private heroesUrl = 'api/heroes';  // URL to web api`
 
+##### 10.3.4. Convert that method to use [HttpClient](https://angular.io/api/common/http/HttpClient) as follows (src/app/hero.service.ts)
+```
+/** GET heroes from the server */
+getHeroes(): Observable<Hero[]> {
+...
+  return this.http.get<Hero[]>(this.heroesUrl)
+...
+}
+```
+##### 10.3.4.1. [HttpClient](https://angular.io/api/common/http/HttpClient) methods return one value
+> All [HttpClient](https://angular.io/api/common/http/HttpClient) methods return an RxJS Observable of something.
+##### 10.3.4.2. [HttpClient.get()](https://angular.io/api/common/http/HttpClient#get) returns response data.
+[HttpClient.get()](https://angular.io/api/common/http/HttpClient#get) returns the body of the response as an untyped JSON object by default. Applying the optional type specifier, <Hero[]> , adds TypeScript capabilities, which reduce errors during compile time.
 
+#### 10.4. Error handling
+##### 10.4.1. Import the catchError symbol from rxjs/operators (src/app/hero.service.ts)
+The catchError() operator intercepts an Observable that failed. The operator then passes the error to the error handling function.
+```
+import { catchError, map, tap } from 'rxjs/operators';
+...
+getHeroes(): Observable<Hero[]> {
+  return this.http.get<Hero[]>(this.heroesUrl)
+    .pipe(
+      catchError(this.handleError<Hero[]>('getHeroes', []))
+    );
+}
+...
+```
+##### 10.4.2. handleError
+The following handleError() can be shared by many HeroService methods so it's generalized to meet their different needs.<br/>
+Instead of handling the error directly, it returns an error handler function to catchError. This function is configured with both the name of the operation that failed and a safe return value.
+```
+/**
+ * Handle Http operation that failed.
+ * Let the app continue.
+ *
+ * @param operation - name of the operation that failed
+ * @param result - optional value to return as the observable result
+ */
+private handleError<T>(operation = 'operation', result?: T) {
+  return (error: any): Observable<T> => {
 
+    // TODO: send the error to remote logging infrastructure
+    console.error(error); // log to console instead
 
+    // TODO: better job of transforming error for user consumption
+    this.log(`${operation} failed: ${error.message}`);
 
+    // Let the app keep running by returning an empty result.
+    return of(result as T);
+  };
+}
+```
+##### 10.4.3. Tap into the Observable (src/app/hero.service.ts)
+The HeroService methods taps into the flow of observable values and send a message, using the log() method, to the message area at the bottom of the page.<br/>
+The RxJS tap() operator enables this ability by looking at the observable values, doing something with those values, and passing them along. The tap() call back doesn't access the values themselves.<br/>
+```
+/** GET heroes from the server */
+getHeroes(): Observable<Hero[]> {
+  return this.http.get<Hero[]>(this.heroesUrl)
+    .pipe(
+      tap(_ => this.log('fetched heroes')),
+      catchError(this.handleError<Hero[]>('getHeroes', []))
+    );
+}
 
+```
+#### 10.5. Get hero by id
+Most web APIs support a get by id request in the form :baseURL/:id.
+```
+/** GET hero by id. Will 404 if id not found */
+getHero(id: number): Observable<Hero> {
+  const url = `${this.heroesUrl}/${id}`;
+  return this.http.get<Hero>(url).pipe(
+    tap(_ => this.log(`fetched hero id=${id}`)),
+    catchError(this.handleError<Hero>(`getHero id=${id}`))
+  );
+}
+```
+#### 10.6. Update heroes
+##### 10.6.1. Add button save (src/app/hero-detail/hero-detail.component.html (save))
+`<button type="button" (click)="save()">save</button>`
+##### 10.6.2. Add  save() method src/app/hero-detail/hero-detail.component.ts (save)
+```
+save(): void {
+  if (this.hero) {
+    this.heroService.updateHero(this.hero)
+      .subscribe(() => this.goBack());
+  }
+}
+```
+##### 10.6.3. Add HeroService.updateHero() (src/app/hero.service.ts (update))
+```
+/** PUT: update the hero on the server */
+updateHero(hero: Hero): Observable<any> {
+  return this.http.put(this.heroesUrl, hero, this.httpOptions).pipe(
+    tap(_ => this.log(`updated hero id=${hero.id}`)),
+    catchError(this.handleError<any>('updateHero'))
+  );
+}
+```
+##### 10.6.4. `httpOptions ` (src/app/hero.service.ts)
+The heroes web API expects a special header in HTTP save requests. That header is in the httpOptions constant defined in the HeroService. Add the following to the HeroService class.
+```
+httpOptions = {
+  headers: new HttpHeaders({ 'Content-Type': 'application/json' })
+};
+```
+#### 10.7. Add a new hero
+##### 10.7.1. Add an <input> element (src/app/heroes/heroes.component.html)
+```
+<div>
+  <label for="new-hero">Hero name: </label>
+  <input id="new-hero" #heroName />
+
+  <!-- (click) passes input value to add() and then clears the input -->
+  <button type="button" class="add-button" (click)="add(heroName.value); heroName.value=''">
+    Add hero
+  </button>
+</div>
+```
+##### 10.7.2. Add `add()` to component (src/app/heroes/heroes.component.ts (add))
+```
+add(name: string): void {
+  name = name.trim();
+  if (!name) { return; }
+  this.heroService.addHero({ name } as Hero)
+    .subscribe(hero => {
+      this.heroes.push(hero);
+    });
+}
+```
+##### 10.7.3. Add the addHero() method to the HeroService (src/app/hero.service.ts (addHero))
+```
+/** POST: add a new hero to the server */
+addHero(hero: Hero): Observable<Hero> {
+  return this.http.post<Hero>(this.heroesUrl, hero, this.httpOptions).pipe(
+    tap((newHero: Hero) => this.log(`added hero w/ id=${newHero.id}`)),
+    catchError(this.handleError<Hero>('addHero'))
+  );
+}
+```
+#### 10.8. Delete a hero
+##### 10.8.1. Add delete button (src/app/heroes/heroes.component.html)
+```
+<button type="button" class="delete" title="delete hero"
+  (click)="delete(hero)">x</button>
+```
+##### 10.8.2. Add the delete() handler to the component class. (src/app/heroes/heroes.component.ts (delete))
+```
+delete(hero: Hero): void {
+  this.heroes = this.heroes.filter(h => h !== hero);
+  this.heroService.deleteHero(hero.id).subscribe();
+}
+```
+##### 10.8.3. Add a deleteHero() method to HeroService (src/app/hero.service.ts (delete))
+```
+/** DELETE: delete the hero from the server */
+deleteHero(id: number): Observable<Hero> {
+  const url = `${this.heroesUrl}/${id}`;
+
+  return this.http.delete<Hero>(url, this.httpOptions).pipe(
+    tap(_ => this.log(`deleted hero id=${id}`)),
+    catchError(this.handleError<Hero>('deleteHero'))
+  );
+}
+```
+#### 10.9. Search by name
+##### 10.9.1.  Add a searchHeroes() method to the HeroService (src/app/hero.service.ts)
+```
+/* GET heroes whose name contains search term */
+searchHeroes(term: string): Observable<Hero[]> {
+  if (!term.trim()) {
+    // if not search term, return empty hero array.
+    return of([]);
+  }
+  return this.http.get<Hero[]>(`${this.heroesUrl}/?name=${term}`).pipe(
+    tap(x => x.length ?
+       this.log(`found heroes matching "${term}"`) :
+       this.log(`no heroes matching "${term}"`)),
+    catchError(this.handleError<Hero[]>('searchHeroes', []))
+  );
+}
+```
+##### 10.9.2.  Add a heroes search feature to the Dashboard (src/app/dashboard/dashboard.component.html)
+```
+<h2>Top Heroes</h2>
+<div class="heroes-menu">
+  <a *ngFor="let hero of heroes"
+      routerLink="/detail/{{hero.id}}">
+      {{hero.name}}
+  </a>
+</div>
+
+<app-hero-search></app-hero-search>
+```
+##### 10.9.3. Create HeroSearchComponent
+`ng generate component hero-search`
+##### 10.9.4. Replace the HeroSearchComponent template with an `<input>` (src/app/hero-search/hero-search.component.html)
+```
+<div id="search-component">
+  <label for="search-box">Hero Search</label>
+  <input #searchBox id="search-box" (input)="search(searchBox.value)" />
+
+  <ul class="search-result">
+    <li *ngFor="let hero of heroes$ | async" >
+      <a routerLink="/detail/{{hero.id}}">
+        {{hero.name}}
+      </a>
+    </li>
+  </ul>
+</div>
+```
+##### 10.9.5. Edit the HeroSearchComponent class
+```
+import { Component, OnInit } from '@angular/core';
+
+import { Observable, Subject } from 'rxjs';
+
+import {
+   debounceTime, distinctUntilChanged, switchMap
+ } from 'rxjs/operators';
+
+import { Hero } from '../hero';
+import { HeroService } from '../hero.service';
+
+@Component({
+  selector: 'app-hero-search',
+  templateUrl: './hero-search.component.html',
+  styleUrls: [ './hero-search.component.css' ]
+})
+export class HeroSearchComponent implements OnInit {
+  heroes$!: Observable<Hero[]>;
+  private searchTerms = new Subject<string>();
+
+  constructor(private heroService: HeroService) {}
+
+  // Push a search term into the observable stream.
+  search(term: string): void {
+    this.searchTerms.next(term);
+  }
+
+  ngOnInit(): void {
+    this.heroes$ = this.searchTerms.pipe(
+      // wait 300ms after each keystroke before considering the term
+      debounceTime(300),
+
+      // ignore new term if same as previous term
+      distinctUntilChanged(),
+
+      // switch to new search observable each time the term changes
+      switchMap((term: string) => this.heroService.searchHeroes(term)),
+    );
+  }
+}
+```
