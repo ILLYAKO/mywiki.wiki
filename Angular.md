@@ -1,7 +1,7 @@
 # Angular
 https://github.com/ILLYAKO/angular-tour-of-heroes<br/>
 https://angular.io/tutorial/tour-of-heroes <br/>
-https://angular.io/tutorial/tour-of-heroes/toh-pt6<br/>
+https://angular.io/guide/forms<br/>
 
 ### 0. Prerequisites:
  - Node.js
