@@ -1103,5 +1103,8 @@ export class HeroSearchComponent implements OnInit {
 ```
 
 ### 11. Building a template-driven form.
-#### 11.1. 
+FormsModule:
+- NgModel Reconciles value changes in the attached form element with changes in the data model, allowing you to respond to user input with input validation and error handling
+- NgForm Creates a top-level FormGroup instance and binds it to a `<form>` element to track aggregated form value and validation status. As soon as you import `FormsModule`, this directive becomes active by default on all `<form>` tags. You don't need to add a special selector.
+- NgModelGroup Creates and binds a `FormGroup` instance to a DOM element.
 
