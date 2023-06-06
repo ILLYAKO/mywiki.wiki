@@ -5,5 +5,11 @@ React (also known as React.js or ReactJS) is a free and open-source front-end Ja
 
 ### 0.1. Installing Node.js
 Download and install Node.js from https://nodejs.org/en
-### 0.1.1 Checking the Node Version
+#### 0.1.1. Checking the Node Version in CMD
 `node -v`
+#### 0.1.2. Checking NPM in CMD
+`npm -v`
+#### 0.1.3. Installing the create-react-app Package(Optional)
+`npm install --global create-react-app`
+### 0.2. Installing Git from https://git-scm.com/downloads
+
