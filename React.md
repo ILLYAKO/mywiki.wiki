@@ -11,5 +11,6 @@ Download and install Node.js from https://nodejs.org/en
 `npm -v`
 #### 0.1.3. Installing the create-react-app Package(Optional)
 `npm install --global create-react-app`
-### 0.2. Installing Git from https://git-scm.com/downloads
+### 0.2. Installing Git
+Download and install from https://git-scm.com/downloads
 
