@@ -27,5 +27,12 @@ Download and install from https://git-scm.com/downloads
 - Chrome, react-devtools extension
 - Firefox, react-devtools extension
 
+## 1. Creating the Project
+#### 1.0.1. Creating the Project
+`npx create-react-app myprojectname`
+
+┗╸ myproject
+    ┗╸
+
 
 
