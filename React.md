@@ -34,6 +34,7 @@ Download and install from https://git-scm.com/downloads
 #### 1.0.2. Project Structure
 ```
 myproject
+    ┗╸.git
     ┗╸node_module
     ┗╸public
          favicon.ico
@@ -62,7 +63,7 @@ myproject
 
 #### 1.0.3. Adding the Bootstrap CSS Framework
 ##### 1.0.3.1 Installing Bootstrap
-`cd myproject`
+`cd myproject`<br/>
 `npm install bootstrap`
 ##### 1.0.3.2 Including Bootstrap in the _index.js_ file in the _src_ folder
 ```
@@ -70,7 +71,27 @@ myproject
 import 'bootstrap/dist/css/bootstrap.css';
 ...
 ````
-
+#### 1.0.4. Starting Development Tools
+`npm start`
+#### 1.0.5. Running React App example in the browser
+`http://localhost:3000`
+#### 1.0.6. Replacing the Placeholder Content in App.js
+```
+import "./App.css";
+function App() {
+    return (
+        <div>
+            <h4 className="bg-primary text-white text-center p-2">
+                To-Do List
+            </h4>
+        </div>
+    );
+}
+export default App;
+```
+The App.js file contains a React _component_, which is named App. Components are the main building block for React applications, and they are written using JSX, which is a superset of JavaScript that allows HTML to be included in code files without requiring any special quoting.
+#### 1.0.7. Displaying Dynamic Content
+All web applications need to display dynamic content to the user, and React makes this easy by supporting the _expressions_ feature. An expression is a fragment of JavaScript that is evaluated when a component's render method is called and provides the means to display data to the user. Many expressions are used to display data values defined by the component to keep track of the state of the application, known as _state data_.
 
 
 
