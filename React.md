@@ -92,6 +92,29 @@ export default App;
 The App.js file contains a React _component_, which is named App. Components are the main building block for React applications, and they are written using JSX, which is a superset of JavaScript that allows HTML to be included in code files without requiring any special quoting.
 #### 1.0.7. Displaying Dynamic Content
 All web applications need to display dynamic content to the user, and React makes this easy by supporting the _expressions_ feature. An expression is a fragment of JavaScript that is evaluated when a component's render method is called and provides the means to display data to the user. Many expressions are used to display data values defined by the component to keep track of the state of the application, known as _state data_.
+##### 1.0.7.1. Adding State Data and Data Bindings in the src/App.js
+```
+import React, { Component } from "react";
+export default class App extends Component {
+    constructor(props) {
+        super(props);
+        this.state = {
+            userName: "Adam",
+        };
+    }
+    render() {
+        return (
+            <div>
+                <h4 className="bg-primary text-white text-center p-2">
+                    {this.state.userName}'s To-Do List.
+                </h4>
+            </div>
+        );
+    }
+}
+
+```
+The **constructor**
 
 
 
