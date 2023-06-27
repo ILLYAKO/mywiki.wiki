@@ -52,6 +52,14 @@ myproject
     package-lock.json
     README.md
 ```
+##### 1.0.2.1. Important Files in the Project
+- public/index.html 
+This is the HTML file that is loaded by the browser. It contains an element in which the application is displayed and a _script_ element that loads the application's JavaScript files.
+- src/index.js
+This is the JavaScript file that is responsible for configuring and starting the React application. The file is used to add the Bootstrap CSS framework to the application in the next section.
+- src/App.js
+This is the React component, which contains the HTML content that will be displayed to the user and the JavaSctipt code required by the HTML. Components are the main building blocks in a React application, and you will see them used throughout this book.
+
 
 
 
