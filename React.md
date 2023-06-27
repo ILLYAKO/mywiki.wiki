@@ -13,4 +13,19 @@ Download and install Node.js from https://nodejs.org/en
 `npm install --global create-react-app`
 ### 0.2. Installing Git
 Download and install from https://git-scm.com/downloads
+#### 0.2.1. Installing Git on Linux
+`sudo apt-get install git`
+#### 0.2.2. Checking Git version
+`git -v`
+### 0.3. Choosing editor
+- Sublime Text
+- Atom
+- Brackets
+- Visual Studio Code
+- Visual Studio
+### 0.4. Choosing browser
+- Chrome, react-devtools extension
+- Firefox, react-devtools extension
+
+
 
