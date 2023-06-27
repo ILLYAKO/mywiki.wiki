@@ -114,7 +114,62 @@ export default class App extends Component {
 }
 
 ```
-The **constructor**
+The **constructor** is a special method that is invoked when the component is initialized, and calling the super method within the constructor is required to ensure that the component is set up properly.<br/>
+The **props** parameter defined by the constructor is important in React development because it allows one component to configure another. The term _props_ is short for _properties_, and it reflects the way React creates the HTML content that is displayed in the browser.<br/>
+React components have a special property named **state**, which is used to define state date:
+```
+...
+this.data = {
+   userName: "Adam"
+}
+...
+```
+The **this** keyword refers to the current object and is used to access its properties and methods.<br/>
+```
+...
+<h4 className="bg-primary text-white text-center p-2">
+    {this.state.userName}'s To-Do List.
+</h4>
+...
+```
+Expressions are denoted with curl braces { }. When _render_ method is invoked, the expression is evaluated, and its result is included in the content presented to the user. The expression reads the value of the _userName_ state data property, producing the result.
+##### 1.0.7.2. Understanding State Data Changes
+The dynamic nature of a React application is based on **changes to state data**, which React respond to by invoking the component's _render_ method again, which causes the expressions to be re-evaluated using the new state data value.
+```
+import React, { Component } from "react";
+export default class App extends Component {
+    constructor(props) {
+        super(props);
+        this.state = {
+            userName: "Adam",
+        };
+    }
+
+    changeStateData = () => {
+        this.setState({
+            userName: this.state.userName === "Adam" ? "Bob" : "Adam",
+        });
+    };
+
+    render() {
+        return (
+            <div>
+                <h4 className="bg-primary text-white text-center p-2">
+                    {this.state.userName}'s To-Do List.
+                </h4>
+                <button
+                    className="btn btn-primary m-2"
+                    onClick={this.changeStateData}
+                >
+                    Change
+                </button>
+            </div>
+        );
+    }
+}
+```
+The _onClick_ attribute is assigned an expression that React evaluates when the button is clicked. Clicking a button triggers an **event**, and _onClick_ is an example of an event-handler prop. The function or method that is specified by onClick will be invoked each time the button is clicked. The expression specifies the changeStateData method, which is defined using the fat arrow syntax, which allows functions to be expressed concisely.<br/>
+_this.setState()_ set a new value for the variable and React invokes the _render_ method to update the component.
 
 
 
