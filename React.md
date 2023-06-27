@@ -31,8 +31,24 @@ Download and install from https://git-scm.com/downloads
 #### 1.0.1. Creating the Project
 `npx create-react-app myprojectname`
 ```
-┗╸ myproject
-    ┗╸
+myproject
+    ┗╸node_module
+    ┗╸public
+         favicon.ico
+         index.html
+         manifest.json
+    ┗╸src
+         App.css
+         App.js
+         App.test.js
+         index.css
+         index.js
+         logo.svg
+         registerServiceWorker.js
+    .gitignore
+    package.json
+    package-lock.json
+    README.md
 ```
 
 
