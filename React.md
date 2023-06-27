@@ -54,7 +54,7 @@ myproject
 ```
 ##### 1.0.2.1. Important Files in the Project
 - public/index.html 
-</br>This is the HTML file that is loaded by the browser. It contains an element in which the application is displayed and a _script_ element that loads the application's JavaScript files.
+<br/>This is the HTML file that is loaded by the browser. It contains an element in which the application is displayed and a _script_ element that loads the application's JavaScript files.
 - src/index.js
 This is the JavaScript file that is responsible for configuring and starting the React application. The file is used to add the Bootstrap CSS framework to the application in the next section.
 - src/App.js
