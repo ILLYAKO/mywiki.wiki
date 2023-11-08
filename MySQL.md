@@ -217,3 +217,99 @@ VALUES (104, "straw"),
        (105, "napkin"),
        (106, "fork");
 ```
+
+The primary key applies to the column which is NOT NULL and UNIQUE
+and used as indistinction. The table has only one PK.
+```
+CREATE TABLE transactions(
+    transaction_id INT PRIMARY KEY,
+    amount DECIMAL(5, 2));
+```
+```
+ALTER TABLE transactions
+ADD CONSTRAINT PRIMARY KEY(transaction_id);
+```
+
+AUTO_INCREMENT constraint, apply to the column as the key.
+```
+CREATE TABLE transactions (
+   transaction_id INT PRIMARY KEY AUTO_INCREMENT,
+   amount DECIMAL(5, 2)
+);
+INSERT INTO transactions (amount)
+VALUES (4.99);
+```
+```
+ALTER TABLE transactions
+AUTO_INCREMENT = 1000;
+```
+
+FOREIGN KEYS as primary key from one table that can be found within a  different table. we establish a link between two tables. it is preventing from destroying the links.
+```
+DROP TABLE IF EXISTS customers;
+CREATE TABLE customers(
+    customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50)
+);
+INSERT INTO customers (first_name, last_name)
+VALUES ("Fred", "Fish"),
+       ("Larry", "Lobster"),
+       ("Bubble", "Bass");
+DROP TABLE IF EXISTS transactions;
+CREATE TABLE transactions(
+    transaction_id INT PRIMARY KEY AUTO_INCREMENT,
+    amount DECIMAL(5, 2),
+    customer_id INT,
+    FOREIGN KEY(customer_id) REFERENCES customers(customer_id)
+);
+INSERT INTO transactions (amount, customer_id)
+VALUES (4.99, 3),
+       (2.89, 2),
+       (3.38, 3),
+       (4.99, 1);
+```
+Delete Foreign keys:<br/>
+`ALTER TABLE transactions DROP FOREIGN KEY transactions_ibfk_1;`
+
+Add a name to the foreign key
+```
+ALTER TABLE transactions
+ADD CONSTRAINT fk_customer_id
+FOREIGN KEY(customer_id) REFERENCES customers(customer_id);
+```
+
+JOINS (inner, left, right)
+```
+INSERT INTO transactions (amount, customer_id)
+VALUES (1.00, NULL);
+INSERT INTO customers (first_name, last_name)
+VALUES ('Poppy', 'Puff');
+```
+Inner Join
+```
+SELECT *
+FROM transactions INNER JOIN customers
+ON transactions.customer_id = customers.customer_id;
+```
+Left Join
+```
+SELECT *
+FROM transactions LEFT JOIN customers
+ON transactions.customer_id = customers.customer_id;
+```
+Right Join
+```
+SELECT *
+FROM transactions RIGHT JOIN customers
+ON transactions.customer_id = customers.customer_id;
+```
+
+
+
+
+
+
+
+
+
