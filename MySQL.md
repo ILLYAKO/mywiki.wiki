@@ -56,4 +56,29 @@ ALTER TABLE employees
 MODIFY email VARCHAR(100)
 AFTER last_name;
 ```
-https://youtu.be/5OdVJbNCSso?si=XQ2G6UcJ80l6yG9j 21:34
+Put the column in the first position
+```
+ALTER TABLE employees
+MODIFY email VARCHAR(100)
+FIRST;
+```
+Delete the column
+```
+ALTER TABLE employees
+DROP COLUMN email;
+```
+Add one row in the table
+```
+INSERT INTO employees
+VALUES (1, 'Eugene', 'Krabs', 25.50, '2023-01-02');
+```
+Add many rows in the table
+```
+INSERT INTO employees
+VALUES (2, 'Squidward', 'Tentacles', 15.00, '2023-01-03'),
+       (3, 'Spongebob', 'Squarepants', 12.50, '2023-01-04'),
+       (4, 'Pataric', 'Star', 12.5, '2023-01-05'),
+       (5, 'Sandy', 'Cheeks', 17.25, '2023-01-06');
+```
+
+
