@@ -14,7 +14,7 @@ Read-only mode:<br/>
 Diable Read-only mode:<br/>
 `ALTER DATABASE myDB READ ONLY = 0;`
 
-Create new table:
+Create a new table:
 ```
 CREATE TABLE employees (
     employee_id INT,
@@ -91,7 +91,7 @@ Select data<br/>
 Select all data:<br/>
 `SELECT * FROM employees;`
 
-Select certain data from table:<br/>
+Select certain data from the table:<br/>
 `SELECT first_name, last_name FROM employees;`
 
 Select data with conditions:<br/>
@@ -104,7 +104,7 @@ SELECT * FROM employees WHERE hire_date IS NULL;
 SELECT * FROM employees WHERE hire_date IS NOT NULL;
 ```
 
-Update data table
+Update data in the table
 ```
 UPDATE employees
 SET hourly_pay = 10.50,
@@ -114,5 +114,106 @@ WHERE employee_id = 6;
 Update to NULL: <br/>
 `UPDATE employees SET hire_date = NULL WHERE employee_id = 6;`
 
+Update all info in the column:<br/>
+`UPDATE employees SET hourly_pay = 10.25;`
 
+Delete row:<br/>
+`DELETE FROM employees WHERE employee_id = 6;`
 
+Autocommit, commit, rollback<br/>
+Default Autocomit is "ON".<br/>
+Disable auto-commit (transaction will not be saved automatically):<br/>
+`SET AUTOCOMMIT = OFF;`
+If we don't want the last transaction, we can rollback last actions:<br/>
+`DELETE FROM employees;`<br/>
+`ROLLBACK;`<br/>
+We should save each transaction manually with:<br/>
+`DELETE FROM employees;`<br/>
+`COMMIT;`<br/>
+
+Date and time:<br/>
+```
+CREATE TABLE test(
+    my_date DATE,
+    my_time TIME,
+    my_datetime DATETIME
+);
+INSERT INTO test
+VALUES(CURRENT_DATE(), CURRENT_TIME(), NOW());
+```
+
+Data in the column is unique
+```
+CREATE TABLE products(
+    product_id INT,
+    product_name VARCHAR(25) UNIQUE,
+    price DECIMAL(4, 2)
+);
+```
+Add UNIQUE constraint in the existing table
+```
+ALTER TABLE products
+ADD CONSTRAINT
+UNIQUE(product_name);
+```
+```
+INSERT INTO products
+VALUES (1, 'hamburger', 3.99),
+       (2, 'fries', 1.89),
+       (3, 'soda', 1.00),
+       (4, 'ice cream', 1.75),
+       (5, 'fries', 1.89);
+```
+
+NOT NULL constraint
+```
+CREATE TABLE products(
+    product_id INT,
+    product_name VARCHAR(25) UNIQUE,
+    price DECIMAL(4, 2) NOT NULL
+);
+```
+Modify exist table
+```
+ALTER TABLE products
+MODIFY price DECIMAL(4, 2) NOT NULL;
+```
+
+CHECK constraint is used to limit what values can be placed in the column
+```
+CREATE TABLE employees (
+    employee_id INT,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    hourly_pay DECIMAL(5, 2),
+    hire_date DATE,
+    CONSTRAINT chk_hourly_pay CHECK(hourly_pay >= 10.00) 
+);
+```
+```
+ALTER TABLE employees
+ADD CONSTRAINT chk_hourly_pay CHECK(hourly_pay >= 10.00);
+```
+Delete constraint
+```
+ALTER TABLE employees
+DROP CHECK chk_hourly_pay;
+```
+Default constraint
+```
+CREATE TABLE products(
+    product_id INT,
+    product_name VARCHAR(25),
+    price DECIMAL(4, 2) DEFAULT 0
+);
+```
+```
+ALTER TABLE products
+ALTER price SET DEFAULT 0;
+```
+```
+INSERT INTO products (product_id, product_name)
+VALUES (104, "straw"),
+       (105, "napkin"),
+       (106, "fork");
+```
