@@ -305,7 +305,14 @@ FROM transactions RIGHT JOIN customers
 ON transactions.customer_id = customers.customer_id;
 ```
 
-
+functions:<br/>
+`SELECT COUNT(amount) AS count FROM transactions;`<br/>
+`SELECT MAX(amount) AS maximum FROM transactions;`<br/>
+`SELECT MIN(amount) AS minimum FROM transactions;`<br/>
+`SELECT AVG(amount) AS avarege FROM transactions;`<br/>
+`SELECT SUM(amount) AS sumFROM transactions;`<br/>
+`SELECT CONCAT(first_name, ' ', last_name) as full_name FROM employees;`<br/>
+1:28:41
 
 
 
