@@ -1,5 +1,7 @@
 MySQL
 
+`SHOW DATABASES;`
+
 `CREATE DATABASE myDB;`
 
 `USE myDB;`
@@ -20,7 +22,7 @@ CREATE TABLE employees (
     last_name VARCHAR(50),
     hourly_pay DECIMAL(5, 2),
     hire_date DATE
-)
+);
 ```
 
 Select the table:<br/>
@@ -30,7 +32,7 @@ Rename the table:<br/>
 `RENAME TABLE employees TO workers;`
 
 Delete the table:<br/>
-`DROP TABLE yemployees;`
+`DROP TABLE workers;`
 
 Change the table (add):<br/>
 ```
@@ -67,12 +69,12 @@ Delete the column
 ALTER TABLE employees
 DROP COLUMN email;
 ```
-Add one row in the table
+Add one row to the table
 ```
 INSERT INTO employees
 VALUES (1, 'Eugene', 'Krabs', 25.50, '2023-01-02');
 ```
-Add many rows in the table
+Add many rows to the table
 ```
 INSERT INTO employees
 VALUES (2, 'Squidward', 'Tentacles', 15.00, '2023-01-03'),
