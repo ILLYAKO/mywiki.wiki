@@ -69,12 +69,12 @@ Delete the column
 ALTER TABLE employees
 DROP COLUMN email;
 ```
-Add one row to the table
+Add one row with all columns to the table
 ```
 INSERT INTO employees
 VALUES (1, 'Eugene', 'Krabs', 25.50, '2023-01-02');
 ```
-Add many rows to the table
+Add many rows with all columns to the table
 ```
 INSERT INTO employees
 VALUES (2, 'Squidward', 'Tentacles', 15.00, '2023-01-03'),
@@ -82,5 +82,37 @@ VALUES (2, 'Squidward', 'Tentacles', 15.00, '2023-01-03'),
        (4, 'Pataric', 'Star', 12.5, '2023-01-05'),
        (5, 'Sandy', 'Cheeks', 17.25, '2023-01-06');
 ```
+Add one row with limited columns
+```
+INSERT INTO employees (employee_id, first_name, last_name)
+VALUES (6, 'Sheldon', 'Plankton');
+```
+Select data<br/>
+Select all data:<br/>
+`SELECT * FROM employees;`
+
+Select certain data from table:<br/>
+`SELECT first_name, last_name FROM employees;`
+
+Select data with conditions:<br/>
+```
+SELECT * FROM employees WHERE employee_id = 1;
+SELECT * FROM employees WHERE hourly_pay >= 15;
+SELECT * FROM employees WHERE hire_date <= '2023-01-03';
+SELECT * FROM employees WHERE employee_id != 1;
+SELECT * FROM employees WHERE hire_date IS NULL;
+SELECT * FROM employees WHERE hire_date IS NOT NULL;
+```
+
+Update data table
+```
+UPDATE employees
+SET hourly_pay = 10.50,
+    hire_date = '2023-01-07'
+WHERE employee_id = 6;
+```
+Update to NULL: <br/>
+`UPDATE employees SET hire_date = NULL WHERE employee_id = 6;`
+
 
 
