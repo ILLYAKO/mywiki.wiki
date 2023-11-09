@@ -156,7 +156,21 @@ CREATE TABLE test(
 INSERT INTO test
 VALUES(CURRENT_DATE(), CURRENT_TIME(), NOW());
 ```
-
+#### Transaction
+- A Collection of queries.
+- One unit of work.
+ROLLBACK - restore data after trying
+```mysql
+START TRANSACTION;
+    DELETE FROM customers WHERE customer_id > 3;
+ROLLBACK;
+```
+COMMIT - it will be done
+```mysql
+START TRANSACTION;
+    DELETE FROM customers WHERE customer_id > 3;
+COMMIT;
+```
 ##### UNIQUE Data in the column
 ```mysql
 CREATE TABLE products(
