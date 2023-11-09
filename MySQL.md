@@ -1,4 +1,3 @@
-## MySQL
 #### Show the database list:
 ```sql
 SHOW DATABASES;
