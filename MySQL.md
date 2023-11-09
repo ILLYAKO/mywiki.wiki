@@ -22,7 +22,6 @@ ALTER DATABASE myDB READ ONLY = 1;
 ```sql
 ALTER DATABASE myDB READ ONLY = 0;
 ```
-
 #### Create a new table:
 ```sql
 CREATE TABLE employees (
@@ -33,78 +32,78 @@ CREATE TABLE employees (
     hire_date DATE
 );
 ```
-
-Select the table:<br/>
-`SELECT * FROM employees;`
-
-Rename the table:<br/>
-`RENAME TABLE employees TO workers;`
-
-Delete the table:<br/>
-`DROP TABLE workers;`
-
-Change the table (add):<br/>
+#### Select the table:
+```sql
+SELECT * FROM employees;
 ```
+#### Rename the table:
+```sql
+RENAME TABLE employees TO workers;
+```
+#### Delete the table:
+```sql 
+DROP TABLE workers;
+```
+#### Change the table (add):
+```sql
 ALTER TABLE employees
 ADD phone_number VARCHAR(15);
 ```
-
-Change the table (change column name):<br/>
-```
+#### Change the table (change column name):
+```sql
 ALTER TABLE employees
 RENAME COLUMN phone_number TO email;
 ```
-
-Change the table (change column description):<br/>
-```
+#### Change the table (change column description):
+```sql
 ALTER TABLE employees
 MODIFY COLUMN email VARCHAR(100);
 ```
-
-Change the table (change column position):<br/>
-```
+#### Change the table (change column position):
+```sql
 ALTER TABLE employees
 MODIFY email VARCHAR(100)
 AFTER last_name;
 ```
-Put the column in the first position
-```
+#### Put the column in the first position
+```sql
 ALTER TABLE employees
 MODIFY email VARCHAR(100)
 FIRST;
 ```
-Delete the column
-```
+#### Delete the column
+```sql
 ALTER TABLE employees
 DROP COLUMN email;
 ```
-Add one row with all columns to the table
-```
+#### Add one row with all columns to the table
+```sql
 INSERT INTO employees
 VALUES (1, 'Eugene', 'Krabs', 25.50, '2023-01-02');
 ```
-Add many rows with all columns to the table
-```
+#### Add many rows with all columns to the table
+```sql
 INSERT INTO employees
 VALUES (2, 'Squidward', 'Tentacles', 15.00, '2023-01-03'),
        (3, 'Spongebob', 'Squarepants', 12.50, '2023-01-04'),
        (4, 'Pataric', 'Star', 12.5, '2023-01-05'),
        (5, 'Sandy', 'Cheeks', 17.25, '2023-01-06');
 ```
-Add one row with limited columns
-```
+#### Add one row with limited columns
+```sql
 INSERT INTO employees (employee_id, first_name, last_name)
 VALUES (6, 'Sheldon', 'Plankton');
 ```
-Select data<br/>
-Select all data:<br/>
-`SELECT * FROM employees;`
-
-Select certain data from the table:<br/>
-`SELECT first_name, last_name FROM employees;`
-
-Select data with conditions:<br/>
+#### Select all data:
+```sql
+SELECT * FROM employees;
 ```
+#### Select certain data from the table:
+```sql
+SELECT first_name, last_name FROM employees;
+```
+#### Select data with conditions:
+```sql
 SELECT * FROM employees WHERE employee_id = 1;
 SELECT * FROM employees WHERE hourly_pay >= 15;
 SELECT * FROM employees WHERE hire_date <= '2023-01-03';
@@ -112,36 +111,44 @@ SELECT * FROM employees WHERE employee_id != 1;
 SELECT * FROM employees WHERE hire_date IS NULL;
 SELECT * FROM employees WHERE hire_date IS NOT NULL;
 ```
-
-Update data in the table
-```
+#### Update data in the table
+```sql
 UPDATE employees
 SET hourly_pay = 10.50,
     hire_date = '2023-01-07'
 WHERE employee_id = 6;
 ```
-Update to NULL: <br/>
-`UPDATE employees SET hire_date = NULL WHERE employee_id = 6;`
-
-Update all info in the column:<br/>
-`UPDATE employees SET hourly_pay = 10.25;`
-
-Delete row:<br/>
-`DELETE FROM employees WHERE employee_id = 6;`
-
-Autocommit, commit, rollback<br/>
+#### Update to NULL:
+```sql
+UPDATE employees SET hire_date = NULL WHERE employee_id = 6;
+```
+#### Update all info in the column:
+```sql
+UPDATE employees SET hourly_pay = 10.25;
+```
+#### Delete row:
+```sql
+DELETE FROM employees WHERE employee_id = 6;
+```
+#### Autocommit, commit, rollback<br/>
 Default Autocomit is "ON".<br/>
 Disable auto-commit (transaction will not be saved automatically):<br/>
-`SET AUTOCOMMIT = OFF;`
-If we don't want the last transaction, we can rollback last actions:<br/>
-`DELETE FROM employees;`<br/>
-`ROLLBACK;`<br/>
-We should save each transaction manually with:<br/>
-`DELETE FROM employees;`<br/>
-`COMMIT;`<br/>
-
-Date and time:<br/>
+```sql
+SET AUTOCOMMIT = OFF;
 ```
+If we don't want the last transaction, we can rollback last actions:<br/>
+```sql
+DELETE FROM employees;
+ROLLBACK;
+```
+We should save each transaction manually with:
+```sql
+DELETE FROM employees;
+COMMIT;
+```
+
+#### Date and time:
+```sql
 CREATE TABLE test(
     my_date DATE,
     my_time TIME,
