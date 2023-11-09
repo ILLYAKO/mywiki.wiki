@@ -314,7 +314,7 @@ functions:<br/>
 `SELECT CONCAT(first_name, ' ', last_name) as full_name FROM employees;`<br/>
 
 
-AND, OR, NOT, BETWEEN check more than one condition
+AND, OR, NOT, BETWEEN,  logical operator check more than one condition
 ```
 SELECT * FROM employees
 WHERE hire_date < '2023-01-05' AND job = 'cook';
@@ -324,6 +324,93 @@ SELECT * FROM employees
 WHERE NOT job = 'manager' AND NOT job = 'asst. manager';
 SELECT * FROM employees
 WHERE hire_date BETWEEN '2023-01-04' AND '2023-01-07';
+SELECT * FROM employees
+WHERE job IN ('cook', 'cashier', 'janitor');
+```
+
+Wildcard characters: %(many) _(one) used to substitute characters.
+```
+SELECT * FROM employees
+WHERE first_name LIKE 's%';
+SELECT * FROM employees
+WHERE first_name LIKE '_ook'; -- return cook
+SELECT * FROM employees
+WHERE first_name LIKE '_a%'; -- second character is a
+```
+
+ORDER BY clause sorts the results of a query in either ascending(ASC) or descending(DESC) order (ASC is default)
+```
+SELECT * FROM employees
+ORDER BY last_name DESC;
+SELECT * FROM transactions
+ORDER BY amount ASC, customer_id DESC; -- ordered by two columns
+```
+
+LIMIT clause is used to limit the number of records. Can be used in pagination.
+```
+SELECT * FROM customers
+LIMIT 3; -- return first 3 rows
+SELECT * FROM customers
+LIMIT 5, 3; -- return 3 rows with offset 5 rows (useful for pagination)
+```
+
+UNION combines the results of two or more SELECT statements (should have the same amount of columns)
+```
+SELECT * FROM income
+UNION                                   -- does not allow duplicates
+SELECT * FRom expenses;
+SELECT first_name, last_name FROM employees
+UNION ALL                                   -- includes duplicates
+SELECT first_name, last_name FRom customers;
+```
+
+SELF JOIN Join another copy of a table to itself, used to compare rows of the same table. helps to display a hierarchy of data.
+```
+SELECT a.customer_id, a.first_name, a.last_name,
+       CONCAT(b.first_name, ' ', b.last_name) AS 'referred_by'
+FROM customers AS a
+INNER JOIN customers AS b
+ON a.referral_id = b.customer_id;
+SELECT a.first_name, a.last_name,
+       CONCAT(b.first_name, ' ', b.last_name) AS 'reports to'
+FROM employees AS a
+LEFT JOIN employees AS b
+ON a.supervisor_id = b.employee_id;
+```
+-- VIEWS
+-- a virtual table based on the result set of an SQL statement
+-- updated automatically
+-- The fields in a view are fields from one or more real tables in the database
+-- They're not real tables but can be interacted with as if they were
+```
+CREATE VIEW employee_attendance AS
+SELECT first_name, last_name
+FROM employees;
+SELECT * FROM employee_attendance;
+DROP VIEW employee_attendance;
+```
+
+INDEX (BTree data structure)
+-- Indexes are used to find values within a specific column more quickly
+-- MySQL mormally searches sequentially through a column
+-- The longer the column, the more expensive the operation is
+-- UPDATE takes more time, SELECT takes less time
+```
+SHOW INDEXES FROM customers;
+CREATE INDEX last_name_idx ON customers(last_name);
+```
+Multy Column INDEX (leftmost prefix)
+```
+CREATE INDEX last_name_first_name_idx
+ON customers(last_name, first_name);
+
+ALTER TABLE customers
+DROP INDEX last_name_idx;
+```
+2:11:07
+
+
+
 
 
 
