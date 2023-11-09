@@ -1,29 +1,29 @@
 #### Show the database list:
-```sql
+```mysql
 SHOW DATABASES;
 ```
 #### Create a new database:
-```sql
+```mysql
 CREATE DATABASE myDB;
 ```
 #### Activate a database:
-```sql
+```mysql
 USE myDB;
 ```
 #### Delete the database:
-```sql
+```mysql
 DROP DATABASE myDB;
 ```
 #### Change the database to a read-only mode:
-```sql
+```mysql
 ALTER DATABASE myDB READ ONLY = 1;
 ```
 #### Disable the read-only mode:
-```sql
+```mysql
 ALTER DATABASE myDB READ ONLY = 0;
 ```
 #### Create a new table:
-```sql
+```mysql
 CREATE TABLE employees (
     employee_id INT,
     first_name VARCHAR(50),
@@ -33,56 +33,56 @@ CREATE TABLE employees (
 );
 ```
 #### Select the table:
-```sql
+```mysql
 SELECT * FROM employees;
 ```
 #### Rename the table:
-```sql
+```mysql
 RENAME TABLE employees TO workers;
 ```
 #### Delete the table:
-```sql 
+```mysql
 DROP TABLE workers;
 ```
 #### Change the table (add):
-```sql
+```mysql
 ALTER TABLE employees
 ADD phone_number VARCHAR(15);
 ```
 #### Change the table (change column name):
-```sql
+```mysql
 ALTER TABLE employees
 RENAME COLUMN phone_number TO email;
 ```
 #### Change the table (change column description):
-```sql
+```mysql
 ALTER TABLE employees
 MODIFY COLUMN email VARCHAR(100);
 ```
 #### Change the table (change column position):
-```sql
+```mysql
 ALTER TABLE employees
 MODIFY email VARCHAR(100)
 AFTER last_name;
 ```
 #### Put the column in the first position
-```sql
+```mysql
 ALTER TABLE employees
 MODIFY email VARCHAR(100)
 FIRST;
 ```
 #### Delete the column
-```sql
+```mysql
 ALTER TABLE employees
 DROP COLUMN email;
 ```
 #### Add one row with all columns to the table
-```sql
+```mysql
 INSERT INTO employees
 VALUES (1, 'Eugene', 'Krabs', 25.50, '2023-01-02');
 ```
 #### Add many rows with all columns to the table
-```sql
+```mysql
 INSERT INTO employees
 VALUES (2, 'Squidward', 'Tentacles', 15.00, '2023-01-03'),
        (3, 'Spongebob', 'Squarepants', 12.50, '2023-01-04'),
@@ -90,20 +90,20 @@ VALUES (2, 'Squidward', 'Tentacles', 15.00, '2023-01-03'),
        (5, 'Sandy', 'Cheeks', 17.25, '2023-01-06');
 ```
 #### Add one row with limited columns
-```sql
+```mysql
 INSERT INTO employees (employee_id, first_name, last_name)
 VALUES (6, 'Sheldon', 'Plankton');
 ```
 #### Select all data:
-```sql
+```mysql
 SELECT * FROM employees;
 ```
 #### Select certain data from the table:
-```sql
+```mysql
 SELECT first_name, last_name FROM employees;
 ```
 #### Select data with conditions:
-```sql
+```mysql
 SELECT * FROM employees WHERE employee_id = 1;
 SELECT * FROM employees WHERE hourly_pay >= 15;
 SELECT * FROM employees WHERE hire_date <= '2023-01-03';
@@ -112,43 +112,43 @@ SELECT * FROM employees WHERE hire_date IS NULL;
 SELECT * FROM employees WHERE hire_date IS NOT NULL;
 ```
 #### Update data in the table
-```sql
+```mysql
 UPDATE employees
 SET hourly_pay = 10.50,
     hire_date = '2023-01-07'
 WHERE employee_id = 6;
 ```
 #### Update to NULL:
-```sql
+```mysql
 UPDATE employees SET hire_date = NULL WHERE employee_id = 6;
 ```
 #### Update all info in the column:
-```sql
+```mysql
 UPDATE employees SET hourly_pay = 10.25;
 ```
 #### Delete row:
-```sql
+```mysql
 DELETE FROM employees WHERE employee_id = 6;
 ```
 #### Autocommit, commit, rollback<br/>
 Default Autocomit is "ON".<br/>
 Disable auto-commit (transaction will not be saved automatically):<br/>
-```sql
+```mysql
 SET AUTOCOMMIT = OFF;
 ```
 If we don't want the last transaction, we can rollback last actions:<br/>
-```sql
+```mysql
 DELETE FROM employees;
 ROLLBACK;
 ```
 We should save each transaction manually with:
-```sql
+```mysql
 DELETE FROM employees;
 COMMIT;
 ```
 
 #### Date and time:
-```sql
+```mysql
 CREATE TABLE test(
     my_date DATE,
     my_time TIME,
