@@ -518,5 +518,40 @@ DELIMITER ;
 CALL find_customer('Larry', 'Lobster');
 DROP find_customer;
 ```
+#### Trigger
+when an event happens (BEFORE, AFTER), do something ex. (INSERT, UPDATE, DELETE) checks data, handles errors, and auditing tables.
+```mysql
+CREATE TRIGGER before_hourly_pay_update
+BEFORE UPDATE ON employees
+FOR EACH ROW
+SET NEW.salary = (NEW.hourly_pay * 2080);
+```
+```mysql
+SHOW TRIGGERS;
+``` 
+```mysql
+CREATE TRIGGER before_hourly_pay_insert
+BEFORE INSERT ON employees
+FOR EACH ROW
+SET NEW.salary = (NEW.hourly_pay * 2080);
+```
+```mysql
+CREATE TRIGGER after_salary_delete
+AFTER DELETE ON employees
+FOR EACH ROW
+UPDATE expenses
+SET expense_total = expense_total - OLD.salary
+WHERE expense_name = 'salaries';
+```
+```mysql
+CREATE TRIGGER after_salary_insert
+AFTER INSERT ON employees
+FOR EACH ROW
+UPDATE expenses
+SET expense_total = expense_total + NEW.salary
+WHERE expense_name = 'salaries';
+```
+
+
 
 
