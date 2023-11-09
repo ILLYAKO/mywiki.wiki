@@ -146,7 +146,6 @@ We should save each transaction manually with:
 DELETE FROM employees;
 COMMIT;
 ```
-
 #### Date and time:
 ```mysql
 CREATE TABLE test(
@@ -158,8 +157,8 @@ INSERT INTO test
 VALUES(CURRENT_DATE(), CURRENT_TIME(), NOW());
 ```
 
-Data in the column is unique
-```
+##### UNIQUE Data in the column
+```mysql
 CREATE TABLE products(
     product_id INT,
     product_name VARCHAR(25) UNIQUE,
@@ -167,12 +166,12 @@ CREATE TABLE products(
 );
 ```
 Add UNIQUE constraint in the existing table
-```
+```mysql
 ALTER TABLE products
 ADD CONSTRAINT
 UNIQUE(product_name);
 ```
-```
+```mysql
 INSERT INTO products
 VALUES (1, 'hamburger', 3.99),
        (2, 'fries', 1.89),
@@ -180,23 +179,21 @@ VALUES (1, 'hamburger', 3.99),
        (4, 'ice cream', 1.75),
        (5, 'fries', 1.89);
 ```
-
-NOT NULL constraint
-```
+#### NOT NULL constraint
+```mysql
 CREATE TABLE products(
     product_id INT,
     product_name VARCHAR(25) UNIQUE,
     price DECIMAL(4, 2) NOT NULL
 );
 ```
-Modify exist table
-```
+Modify the existing table
+```mysql
 ALTER TABLE products
 MODIFY price DECIMAL(4, 2) NOT NULL;
 ```
-
-CHECK constraint is used to limit what values can be placed in the column
-```
+#### CHECK constraint is used to limit what values can be placed in the column
+```mysql
 CREATE TABLE employees (
     employee_id INT,
     first_name VARCHAR(50),
@@ -206,48 +203,46 @@ CREATE TABLE employees (
     CONSTRAINT chk_hourly_pay CHECK(hourly_pay >= 10.00) 
 );
 ```
-```
+```mysql
 ALTER TABLE employees
 ADD CONSTRAINT chk_hourly_pay CHECK(hourly_pay >= 10.00);
 ```
 Delete constraint
-```
+```mysql
 ALTER TABLE employees
 DROP CHECK chk_hourly_pay;
 ```
-Default constraint
-```
+#### DEFAULT constraint
+```mysql
 CREATE TABLE products(
     product_id INT,
     product_name VARCHAR(25),
     price DECIMAL(4, 2) DEFAULT 0
 );
 ```
-```
+```mysql
 ALTER TABLE products
 ALTER price SET DEFAULT 0;
 ```
-```
+```mysql
 INSERT INTO products (product_id, product_name)
 VALUES (104, "straw"),
        (105, "napkin"),
        (106, "fork");
 ```
-
-The primary key applies to the column which is NOT NULL and UNIQUE
-and used as indistinction. The table has only one PK.
-```
+#### PRIMARY KEY
+The primary key applies to the column which is NOT NULL and UNIQUE and used as indistinction. The table has only one PK.
+```mysql
 CREATE TABLE transactions(
     transaction_id INT PRIMARY KEY,
     amount DECIMAL(5, 2));
 ```
-```
+```mysql
 ALTER TABLE transactions
 ADD CONSTRAINT PRIMARY KEY(transaction_id);
 ```
-
-AUTO_INCREMENT constraint, apply to the column as the key.
-```
+#### AUTO_INCREMENT constraint, apply to the column as the key.
+```mysql
 CREATE TABLE transactions (
    transaction_id INT PRIMARY KEY AUTO_INCREMENT,
    amount DECIMAL(5, 2)
@@ -255,13 +250,13 @@ CREATE TABLE transactions (
 INSERT INTO transactions (amount)
 VALUES (4.99);
 ```
-```
+```mysql
 ALTER TABLE transactions
 AUTO_INCREMENT = 1000;
 ```
-
-FOREIGN KEYS as primary key from one table that can be found within a  different table. we establish a link between two tables. it is preventing from destroying the links.
-```
+#### FOREIGN KEYS<br/>
+as primary key from one table that can be found within a  different table. we establish a link between two tables. it is preventing from destroying the links.
+```mysql
 DROP TABLE IF EXISTS customers;
 CREATE TABLE customers(
     customer_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -285,53 +280,53 @@ VALUES (4.99, 3),
        (3.38, 3),
        (4.99, 1);
 ```
-Delete Foreign keys:<br/>
-`ALTER TABLE transactions DROP FOREIGN KEY transactions_ibfk_1;`
-
-Add a name to the foreign key
+Delete Foreign keys:
+```mysql
+ALTER TABLE transactions DROP FOREIGN KEY transactions_ibfk_1;
 ```
+Add a name to the foreign key
+```mysql
 ALTER TABLE transactions
 ADD CONSTRAINT fk_customer_id
 FOREIGN KEY(customer_id) REFERENCES customers(customer_id);
 ```
-
-JOINS (inner, left, right)
-```
+#### JOINS (inner, left, right)
+```mysql
 INSERT INTO transactions (amount, customer_id)
 VALUES (1.00, NULL);
 INSERT INTO customers (first_name, last_name)
 VALUES ('Poppy', 'Puff');
 ```
-Inner Join
-```
+#### INNER JOIN
+```mysql
 SELECT *
 FROM transactions INNER JOIN customers
 ON transactions.customer_id = customers.customer_id;
 ```
-Left Join
-```
+#### LEFT JOIN
+```mysql
 SELECT *
 FROM transactions LEFT JOIN customers
 ON transactions.customer_id = customers.customer_id;
 ```
-Right Join
-```
+#### RIGHT JOIN
+```mysql
 SELECT *
 FROM transactions RIGHT JOIN customers
 ON transactions.customer_id = customers.customer_id;
 ```
-
-functions:<br/>
-`SELECT COUNT(amount) AS count FROM transactions;`<br/>
-`SELECT MAX(amount) AS maximum FROM transactions;`<br/>
-`SELECT MIN(amount) AS minimum FROM transactions;`<br/>
-`SELECT AVG(amount) AS avarege FROM transactions;`<br/>
-`SELECT SUM(amount) AS sumFROM transactions;`<br/>
-`SELECT CONCAT(first_name, ' ', last_name) as full_name FROM employees;`<br/>
-
-
-AND, OR, NOT, BETWEEN,  logical operator check more than one condition
+#### Functions:
+```mysql
+SELECT COUNT(amount) AS count FROM transactions;
+SELECT MAX(amount) AS maximum FROM transactions;
+SELECT MIN(amount) AS minimum FROM transactions;
+SELECT AVG(amount) AS average FROM transactions;
+SELECT SUM(amount) AS sumFROM transactions;
+SELECT CONCAT(first_name, ' ', last_name) as full_name FROM employees;
 ```
+#### AND, OR, NOT, BETWEEN
+the logical operator checks more than one condition
+```mysql
 SELECT * FROM employees
 WHERE hire_date < '2023-01-05' AND job = 'cook';
 SELECT * FROM employees
@@ -343,9 +338,8 @@ WHERE hire_date BETWEEN '2023-01-04' AND '2023-01-07';
 SELECT * FROM employees
 WHERE job IN ('cook', 'cashier', 'janitor');
 ```
-
-Wildcard characters: %(many) _(one) used to substitute characters.
-```
+##### Wildcard characters: %(many) _(one) used to substitute characters.
+```mysql
 SELECT * FROM employees
 WHERE first_name LIKE 's%';
 SELECT * FROM employees
@@ -353,25 +347,25 @@ WHERE first_name LIKE '_ook'; -- return cook
 SELECT * FROM employees
 WHERE first_name LIKE '_a%'; -- second character is a
 ```
-
-ORDER BY clause sorts the results of a query in either ascending(ASC) or descending(DESC) order (ASC is the default)
-```
+#### ORDER BY 
+clause sorts the results of a query in either ascending(ASC) or descending(DESC) order (ASC is the default).
+```mysql
 SELECT * FROM employees
 ORDER BY last_name DESC;
 SELECT * FROM transactions
 ORDER BY amount ASC, customer_id DESC; -- ordered by two columns
 ```
-
-LIMIT clause is used to limit the number of records. Can be used in pagination.
-```
+#### LIMIT
+clause is used to limit the number of records. Can be used in pagination.
+```mysql
 SELECT * FROM customers
 LIMIT 3; -- return first 3 rows
 SELECT * FROM customers
 LIMIT 5, 3; -- return 3 rows with offset 5 rows (useful for pagination)
 ```
-
-UNION combines the results of two or more SELECT statements (should have the same amount of columns)
-```
+#### UNION
+combines the results of two or more SELECT statements (should have the same amount of columns)
+```mysql
 SELECT * FROM income
 UNION                                   -- does not allow duplicates
 SELECT * FRom expenses;
@@ -379,9 +373,9 @@ SELECT first_name, last_name FROM employees
 UNION ALL                                   -- includes duplicates
 SELECT first_name, last_name FRom customers;
 ```
-
-SELF JOIN Join another copy of a table to itself, used to compare rows of the same table. helps to display a hierarchy of data.
-```
+#### SELF JOIN 
+Join another copy of a table to itself, used to compare rows of the same table. helps to display a hierarchy of data.
+```mysql
 SELECT a.customer_id, a.first_name, a.last_name,
        CONCAT(b.first_name, ' ', b.last_name) AS 'referred_by'
 FROM customers AS a
@@ -393,39 +387,38 @@ FROM employees AS a
 LEFT JOIN employees AS b
 ON a.supervisor_id = b.employee_id;
 ```
-VIEWS
--- a virtual table based on the result set of an SQL statement
--- updated automatically
--- The fields in a view are fields from one or more real tables in the database
--- They're not real tables but can be interacted with as if they were
-```
+#### VIEWS
+- A virtual table based on the result set of an SQL statement<br/>
+- Updated automatically<br/>
+- The fields in a view are fields from one or more real tables in the database<br/>
+- They're not real tables but can be interacted with as if they were<br/>
+```mysql
 CREATE VIEW employee_attendance AS
 SELECT first_name, last_name
 FROM employees;
 SELECT * FROM employee_attendance;
 DROP VIEW employee_attendance;
 ```
-
-INDEX (BTree data structure)
--- Indexes are used to find values within a specific column more quickly
--- MySQL normally searches sequentially through a column
--- The longer the column, the more expensive the operation is
--- UPDATE takes more time, SELECT takes less time
-```
+#### INDEX (BTree data structure)
+- Indexes are used to find values within a specific column more quickly
+- MySQL normally searches sequentially through a column
+- The longer the column, the more expensive the operation is
+- UPDATE takes more time, SELECT takes less time
+```mysql
 SHOW INDEXES FROM customers;
 CREATE INDEX last_name_idx ON customers(last_name);
 ```
 Multi Column INDEX (leftmost prefix)
-```
+```mysql
 CREATE INDEX last_name_first_name_idx
 ON customers(last_name, first_name);
 
 ALTER TABLE customers
 DROP INDEX last_name_idx;
 ```
-SUBQUERIES<br/>
+#### SUBQUERIES<br/>
 A query within another query. Query(Subquery)
-```sql
+```mysql
 SELECT first_name, last_name, Hourly_pauy,
     (SELECT AVG(hourly_pay) FROM employees) AS avg_pay
 FROM employees;
