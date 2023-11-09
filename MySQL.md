@@ -1,3 +1,10 @@
+### SQL Query Optimization:
+- Select only the columns you need.
+- Use LIMIT to preview query results.
+- Use wildcards only at the end of the phrase.
+- Avoid SELECT DISTINCT if possible.
+- Run large queries during off-peak hours
+***
 #### Show the database list:
 ```mysql
 SHOW DATABASES;
@@ -97,6 +104,10 @@ VALUES (6, 'Sheldon', 'Plankton');
 #### Select all data:
 ```mysql
 SELECT * FROM employees;
+```
+#### Select top rows:
+```mysql
+SELECT TOP 10 * FROM employees;
 ```
 #### Select certain data from the table:
 ```mysql
@@ -573,7 +584,3 @@ UPDATE expenses
 SET expense_total = expense_total + (NEW.salary - OLD.salary)
 WHERE expense_name = 'salaries';
 ```
-
-
-
-
