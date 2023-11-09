@@ -1,21 +1,31 @@
-MySQL
-
-`SHOW DATABASES;`
-
-`CREATE DATABASE myDB;`
-
-`USE myDB;`
-
-`DROP DATABASE myDB;`
-
-Read-only mode:<br/>
-`ALTER DATABASE myDB READ ONLY = 1;`
-
-Diable Read-only mode:<br/>
-`ALTER DATABASE myDB READ ONLY = 0;`
-
-Create a new table:
+## MySQL
+#### Show the database list:
+```sql
+SHOW DATABASES;
 ```
+#### Create a new database:
+```sql
+CREATE DATABASE myDB;
+```
+#### Activate a database:
+```sql
+USE myDB;
+```
+#### Delete the database:
+```sql
+DROP DATABASE myDB;
+```
+#### Change the database to a read-only mode:
+```sql
+ALTER DATABASE myDB READ ONLY = 1;
+```
+#### Disable the read-only mode:
+```sql
+ALTER DATABASE myDB READ ONLY = 0;
+```
+
+#### Create a new table:
+```sql
 CREATE TABLE employees (
     employee_id INT,
     first_name VARCHAR(50),
@@ -338,7 +348,7 @@ SELECT * FROM employees
 WHERE first_name LIKE '_a%'; -- second character is a
 ```
 
-ORDER BY clause sorts the results of a query in either ascending(ASC) or descending(DESC) order (ASC is default)
+ORDER BY clause sorts the results of a query in either ascending(ASC) or descending(DESC) order (ASC is the default)
 ```
 SELECT * FROM employees
 ORDER BY last_name DESC;
@@ -392,14 +402,14 @@ DROP VIEW employee_attendance;
 
 INDEX (BTree data structure)
 -- Indexes are used to find values within a specific column more quickly
--- MySQL mormally searches sequentially through a column
+-- MySQL normally searches sequentially through a column
 -- The longer the column, the more expensive the operation is
 -- UPDATE takes more time, SELECT takes less time
 ```
 SHOW INDEXES FROM customers;
 CREATE INDEX last_name_idx ON customers(last_name);
 ```
-Multy Column INDEX (leftmost prefix)
+Multi Column INDEX (leftmost prefix)
 ```
 CREATE INDEX last_name_first_name_idx
 ON customers(last_name, first_name);
@@ -407,14 +417,13 @@ ON customers(last_name, first_name);
 ALTER TABLE customers
 DROP INDEX last_name_idx;
 ```
-2:11:07
-
-
-
-
-
-
-
+SUBQUERIES<br/>
+A query within another query. Query(Subquery)
+```sql
+SELECT first_name, last_name, Hourly_pauy,
+    (SELECT AVG(hourly_pay) FROM employees) AS avg_pay
+FROM employees;
+```
 
 
 
