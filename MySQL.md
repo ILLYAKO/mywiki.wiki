@@ -422,6 +422,41 @@ A query within another query. Query(Subquery)
 SELECT first_name, last_name, Hourly_pauy,
     (SELECT AVG(hourly_pay) FROM employees) AS avg_pay
 FROM employees;
+SELECT first_name, last_name, hourly_pay
+FROM employees
+WHERE hourly_pay > (SELECT AVG(hourly_pay) FROM employees);
+SELECT first_name, last_name FROM customers
+WHERE customer_id IN
+(SELECT DISTINCT customer_id FROM transactions
+WHERE customer_id IS NOT NULL);
+```
+#### GROUP BY
+aggregate all rows by a specific column, often used with aggregate functions ex. SUM(), MAX(), MIN(), AVG(), COUNT().
+```mysql
+SELECT SUM(amount), order_date FROM transactions
+GROUP BY order_date;
+SELECT SUM(amount), customer_id FROM transactions
+GROUP BY customer_id;
+SELECT COUNT(amount), customer_id FROM transactions
+GROUP BY customer_id
+HAVING COUNT(amount) > 1 AND customer_is IS NOT NULL;
+```
+#### ROLLUP
+extension of the GROUP BY clause produces another row and shows the GRAND TOTAL(super-aggregate value)
+```mysql
+SELECT SUM(amount), order_date FROM transactions
+GROUP BY order_date WITH ROLLUP;
+SELECT COUNT(transaction_id), order_date FROM transactions
+GROUP BY order_date WITH ROLLUP;
+```
+#### ON DELETE
+- ON DELETE SET NULL = When a FK is deleted, replace FK with NULL
+- ON DELETE CASCADE  = When a FK is deleted, delete row
+Set up when CREATE TABLE
+```mysql
+CREATE TABLE transactions(
+    transaction_id INT PR
+);
 ```
 
 
