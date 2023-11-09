@@ -452,12 +452,67 @@ GROUP BY order_date WITH ROLLUP;
 #### ON DELETE
 - ON DELETE SET NULL = When a FK is deleted, replace FK with NULL
 - ON DELETE CASCADE  = When a FK is deleted, delete row
-Set up when CREATE TABLE
+ON DELETE SET NULL Set up when CREATE TABLE
 ```mysql
 CREATE TABLE transactions(
-    transaction_id INT PR
+    transaction_id INT PRIMARY KEY AUTO_INCREMENT,
+    amount DECIMAL(5, 2),
+    customer_id INT,
+    order_date DATE,
+    FOREIGN KEY(customer_id) REFERENCES customers(customer_id)
+    ON DELETE SET NULL
 );
 ```
-
+Change existing table
+```mysql
+ALTER TABLE transactions DROP FOREIGN KEY fk_customer_id;
+ALTER TABLE transactions 
+ADD CONSTRAINT fk_customer_id
+FOREIGN KEY(customer_id) REFERENCES customers(customer_id)
+ON DELETE SET NULL;
+```
+ON DELETE CASCADE Change existing table
+```mysql
+ALTER TABLE transactions DROP FOREIGN KEY fk_customer_id;
+ALTER TABLE transactions 
+ADD CONSTRAINT fk_customer_id
+FOREIGN KEY(customer_id) REFERENCES customers(customer_id)
+ON DELETE CASCADE;
+```
+#### Stored procedure
+is prepared SQL code that you can save great if there's a query that you write ofter
+```mysql
+DELIMITER $$
+CREATE PROCEDURE get_customer()
+BEGIN
+    SELECT * FROM customers;
+END $$
+DELIMITER ;
+CALL get_customers();
+DROP get_customers;
+```
+```mysql
+DELIMITER $$
+CREATE PROCEDURE find_customer(IN id INT)
+BEGIN
+    SELECT * FROM customers
+    WHERE customer_id = id;
+END $$
+DELIMITER ;
+CALL find_customer(1);
+DROP find_customer;
+```
+```mysql
+DELIMITER $$
+CREATE PROCEDURE find_customer(IN f_name VARCHAR(50),
+                               IN l_name VARCHAR(50))
+BEGIN
+    SELECT * FROM customers
+    WHERE first_name = f_name AND last_name = l_name;
+END $$
+DELIMITER ;
+CALL find_customer('Larry', 'Lobster');
+DROP find_customer;
+```
 
 
