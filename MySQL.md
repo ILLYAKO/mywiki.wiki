@@ -377,7 +377,7 @@ FROM employees AS a
 LEFT JOIN employees AS b
 ON a.supervisor_id = b.employee_id;
 ```
--- VIEWS
+VIEWS
 -- a virtual table based on the result set of an SQL statement
 -- updated automatically
 -- The fields in a view are fields from one or more real tables in the database
