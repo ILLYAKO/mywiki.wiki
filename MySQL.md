@@ -504,6 +504,39 @@ ADD CONSTRAINT fk_customer_id
 FOREIGN KEY(customer_id) REFERENCES customers(customer_id)
 ON DELETE CASCADE;
 ```
+#### Stored function
+https://dev.mysql.com/doc/refman/8.0/en/create-procedure.html<br/>
+A function is invoked within an expression and returns a single value directly to the caller to be used in the expression.
+```mysql
+CREATE FUNCTION hello (s CHAR(20))
+   RETURNS CHAR(50) DETERMINISTIC
+   RETURN CONCAT('Hello, ',s,'!');
+
+SELECT hello(name) FROM customers;
+```
+```mysql
+DELIMITER //
+
+CREATE FUNCTION SimpleCompare(n INT, m INT)
+  RETURNS VARCHAR(20)
+
+  BEGIN
+    DECLARE s VARCHAR(20);
+
+    IF n > m THEN SET s = '>';
+    ELSEIF n = m THEN SET s = '=';
+    ELSE SET s = '<';
+    END IF;
+
+    SET s = CONCAT(n, ' ', s, ' ', m);
+
+    RETURN s;
+  END //
+
+DELIMITER ;
+```
+
+
 #### Stored procedure
 is prepared SQL code that you can save great if there's a query that you write often<br/>
 A procedure does not return a value. Instead, it is invoked with a CALL statement to perform an operation such as modifying a table or processing retrieved records. You cannot invoke a procedure in an expression.
