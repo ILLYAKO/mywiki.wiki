@@ -182,7 +182,7 @@ START TRANSACTION;
     DELETE FROM customers WHERE customer_id > 3;
 COMMIT;
 ```
-##### UNIQUE Data in the column
+#### UNIQUE Data in the column
 ```mysql
 CREATE TABLE products(
     product_id INT,
