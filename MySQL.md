@@ -363,7 +363,7 @@ WHERE hire_date BETWEEN '2023-01-04' AND '2023-01-07';
 SELECT * FROM employees
 WHERE job IN ('cook', 'cashier', 'janitor');
 ```
-##### Wildcard characters: %(many) _(one) used to substitute characters.
+#### Wildcard characters: %(many) _(one) used to substitute characters.
 ```mysql
 SELECT * FROM employees
 WHERE first_name LIKE 's%';
