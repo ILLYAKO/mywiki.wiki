@@ -505,7 +505,8 @@ FOREIGN KEY(customer_id) REFERENCES customers(customer_id)
 ON DELETE CASCADE;
 ```
 #### Stored procedure
-is prepared SQL code that you can save great if there's a query that you write often
+is prepared SQL code that you can save great if there's a query that you write often<br/>
+A procedure does not return a value. Instead, it is invoked with a CALL statement to perform an operation such as modifying a table or processing retrieved records. You cannot invoke a procedure in an expression.
 - reduces network traffic
 - increases performance
 - secure, admin can grant permission to use
