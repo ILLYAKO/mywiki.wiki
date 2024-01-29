@@ -1,9 +1,26 @@
 ### SQL Query Optimization:
-- Select only the columns you need.
-- Use LIMIT to preview query results.
-- Use wildcards only at the end of the phrase.
-- Avoid SELECT DISTINCT if possible.
-- Run large queries during off-peak hours
+ 1. Use indexes effectively in relational databases like MySQL and Postgres.
+ 2. Avoid SELECT * and retrieve only necessary columns.
+ 3. Avoid redundant or unnecessary data retrieval.
+ 4. Use LIMIT to preview query results.
+ 5. Instead of HAVING use WHERE to define the filters.
+ 6. Avoid Unnecessary distinct conditions.
+ 7. Use IN predicate when querying an index column.
+ 8. Optimize JOIN operations.
+ 9. Use JOIN instead of SUBQUERY.
+ 10. Avoid using OR in join queries.
+ 11. Minimize the use of subqueries.
+ 12. Utilize stored procedures “functions”.
+ 13. Consider partitioning and sharding for MySQL and Postgres(write to Master, read from Slave).
+ 14. Normalize database tables.
+ 15. Use UNION ALL instead of UNION.
+ 16. When using table joins that involve tables with one-to-many relationships, use EXISTS rather than DISTINCT.
+ 17. Avoid using aggregate functions on the right side of the operator.
+ 18. Optimize subquery performance.
+ 19. Use wildcards only at the end of the phrase.
+ 20. Leverage cloud database-specific features.
+ 21. Monitor query performance.
+ 22. Run large queries during off-peak hours.
 ***
 #### Show the database list:
 ```mysql
