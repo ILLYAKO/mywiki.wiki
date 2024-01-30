@@ -2,7 +2,7 @@
  1. Use __indexes__ effectively in relational databases like MySQL and Postgres.
  2. Avoid __SELECT *__ and retrieve only necessary columns.
  3. Avoid redundant or unnecessary data retrieval.
- 4. Use __LIMI__T to preview query results.
+ 4. Use __LIMIT__ to preview query results.
  5. Instead of HAVING use __WHERE__ to define the filters.
  6. Avoid Unnecessary distinct conditions.
  7. Use __IN__ predicate when querying an index column.
