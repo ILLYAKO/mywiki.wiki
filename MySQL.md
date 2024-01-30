@@ -22,6 +22,17 @@
  21. __Monitor__ query performance.
  22. Run large queries during __off-peak hours__.
 ***
+#### Check MySQL version in cmd:
+```
+>mysql --version
+mysql  Ver 8.0.13 for Win64 on x86_64 (MySQL Community Server - GPL)
+```
+#### Log into MySQL (mysql -u [your MySQL username] -p)
+
+
+
+```
+
 #### Show the database list:
 ```mysql
 SHOW DATABASES;
