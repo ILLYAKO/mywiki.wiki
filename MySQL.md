@@ -456,6 +456,13 @@ FROM employees AS a
 LEFT JOIN employees AS b
 ON a.supervisor_id = b.employee_id;
 ```
+#### Temporary Table
+ - A TEMPORARY table is visible only within the current session and is dropped automatically when the session is closed.
+```mysql
+CREATE TEMPORARY TABLE temp_table_name
+SELECT * FROM original_table;
+```
+
 #### VIEW
 - A virtual table based on the result set of an SQL statement<br/>
 - Updated automatically.The database engine recreates the view, every time a user queries it.<br/>
