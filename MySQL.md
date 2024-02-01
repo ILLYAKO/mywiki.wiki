@@ -375,7 +375,7 @@ SELECT *
 FROM transactions RIGHT JOIN customers
 ON transactions.customer_id = customers.customer_id;
 ```
-#### Functions:
+#### Built-in Functions:
 ```mysql
 SELECT COUNT(amount) AS count FROM transactions;
 SELECT MAX(amount) AS maximum FROM transactions;
