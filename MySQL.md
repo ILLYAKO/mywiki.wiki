@@ -340,11 +340,11 @@ VALUES (4.99, 3),
        (3.38, 3),
        (4.99, 1);
 ```
-Delete Foreign keys:
+##### Delete Foreign keys:
 ```mysql
 ALTER TABLE transactions DROP FOREIGN KEY transactions_ibfk_1;
 ```
-Add a name to the foreign key
+###### Add a name to the foreign key
 ```mysql
 ALTER TABLE transactions
 ADD CONSTRAINT fk_customer_id
