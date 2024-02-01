@@ -291,7 +291,7 @@ VALUES (104, "straw"),
        (106, "fork");
 ```
 #### PRIMARY KEY
-The primary key applies to the column which is NOT NULL and UNIQUE and used as indistinction. The table has only one PK.
+Primary keys are a single field or combination of fields that are defined to become a unique identifier for a row in a table. The primary key applies to the column which is NOT NULL and UNIQUE and used as indistinction. The table has only one PK.
 ```mysql
 CREATE TABLE transactions(
     transaction_id INT PRIMARY KEY,
