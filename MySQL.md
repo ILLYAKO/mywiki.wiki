@@ -363,18 +363,27 @@ SELECT *
 FROM transactions INNER JOIN customers
 ON transactions.customer_id = customers.customer_id;
 ```
+![inner_join](https://github.com/ILLYAKO/mywiki/assets/37854950/bbada815-d696-476f-9ddc-dc359ed6c974)
 #### LEFT JOIN
 ```mysql
 SELECT *
 FROM transactions LEFT JOIN customers
 ON transactions.customer_id = customers.customer_id;
 ```
+![left_join](https://github.com/ILLYAKO/mywiki/assets/37854950/eac332f2-2e7c-49be-95c4-cc7039b38d77)
 #### RIGHT JOIN
 ```mysql
 SELECT *
 FROM transactions RIGHT JOIN customers
 ON transactions.customer_id = customers.customer_id;
 ```
+![right_join](https://github.com/ILLYAKO/mywiki/assets/37854950/bb8c42f6-b620-415c-9276-5ebd7c2a7f1b)
+#### CROS JOIN
+```mysql
+SELECT *
+FROM transactions CROSS JOIN customers;
+```
+![cross_join](https://github.com/ILLYAKO/mywiki/assets/37854950/0e5df8ae-99e0-4f06-b22d-6051be45e9b3)
 #### Built-in Functions:
 ```mysql
 SELECT COUNT(amount) AS count FROM transactions;
