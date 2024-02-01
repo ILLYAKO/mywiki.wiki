@@ -466,7 +466,7 @@ CREATE TEMPORARY TABLE temp_table_name
 SELECT * FROM original_table;
 ```
 
-#### VIEW
+#### Create VIEW
 - A virtual table based on the result set of an SQL statement<br/>
 - Updated automatically.The database engine recreates the view, every time a user queries it.<br/>
 - The fields in a view are fields from one or more real tables in the database<br/>
@@ -476,6 +476,9 @@ CREATE VIEW employee_attendance AS
 SELECT first_name, last_name
 FROM employees;
 SELECT * FROM employee_attendance;
+```
+#### Drop VIEW
+```mysql
 DROP VIEW employee_attendance;
 ```
 #### INDEX (BTree data structure)
