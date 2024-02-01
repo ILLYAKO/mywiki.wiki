@@ -81,22 +81,22 @@ RENAME TABLE employees TO workers;
 ```mysql
 DROP TABLE workers;
 ```
-#### Change the table (add):
+#### Add column to table:
 ```mysql
 ALTER TABLE employees
 ADD phone_number VARCHAR(15);
 ```
-#### Change the table (change column name):
+#### Change column name:
 ```mysql
 ALTER TABLE employees
 RENAME COLUMN phone_number TO email;
 ```
-#### Change the table (change column description):
+#### Change column description:
 ```mysql
 ALTER TABLE employees
 MODIFY COLUMN email VARCHAR(100);
 ```
-#### Change the table (change column position):
+#### Change column position:
 ```mysql
 ALTER TABLE employees
 MODIFY email VARCHAR(100)
