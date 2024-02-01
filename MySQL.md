@@ -225,7 +225,7 @@ CREATE TABLE products(
     price DECIMAL(4, 2)
 );
 ```
-Add UNIQUE constraint in the existing table
+#### Add UNIQUE constraint in the existing table
 ```mysql
 ALTER TABLE products
 ADD CONSTRAINT
@@ -247,7 +247,7 @@ CREATE TABLE products(
     price DECIMAL(4, 2) NOT NULL
 );
 ```
-Modify the existing table
+#### Modify the existing table
 ```mysql
 ALTER TABLE products
 MODIFY price DECIMAL(4, 2) NOT NULL;
