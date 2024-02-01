@@ -22,6 +22,9 @@
  21. __Monitor__ query performance.
  22. Run large queries during __off-peak hours__.
 ***
+ - Connection refers to the establishment of a communication link (TCP/IP) between a client application and a MySQL database server.
+ - Session is the period of time between a client logging in (connecting to) a MySQL database and the client logging out (exiting) the MySQL database.
+***
 #### Check MySQL version in cmd:
 ```
 >mysql --version
