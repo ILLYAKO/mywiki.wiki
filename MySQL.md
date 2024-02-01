@@ -458,7 +458,7 @@ ON a.supervisor_id = b.employee_id;
 ```
 #### VIEW
 - A virtual table based on the result set of an SQL statement<br/>
-- Updated automatically<br/>
+- Updated automatically.The database engine recreates the view, every time a user queries it.<br/>
 - The fields in a view are fields from one or more real tables in the database<br/>
 - They're not real tables but can be interacted with as if they were<br/>
 ```mysql
