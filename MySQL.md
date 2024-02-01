@@ -28,11 +28,13 @@
 mysql  Ver 8.0.13 for Win64 on x86_64 (MySQL Community Server - GPL)
 ```
 #### Log into MySQL (mysql -u [your MySQL username] -p)
-
-
-
 ```
-
+>mysql -u **** -p
+Enter password:*****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.2.0 MySQL Community Server - GPL
+```
 #### Show the database list:
 ```mysql
 SHOW DATABASES;
