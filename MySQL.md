@@ -69,6 +69,11 @@ CREATE TABLE employees (
     hire_date DATE
 );
 ```
+#### Show all columns:
+```mysql
+SHOW COLUMNS FROM employees FROM mydb;
+```
+
 #### Select the table:
 ```mysql
 SELECT * FROM employees;
