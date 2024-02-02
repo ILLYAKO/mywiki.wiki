@@ -38,6 +38,11 @@ Welcome to the MySQL monitor.  Commands end with ; or \g.
 Your MySQL connection id is 8
 Server version: 8.2.0 MySQL Community Server - GPL
 ```
+#### Exit
+```mysql
+mysql> exit
+Bye
+```
 #### Show the database list:
 ```mysql
 SHOW DATABASES;
