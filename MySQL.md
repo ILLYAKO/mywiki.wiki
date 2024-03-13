@@ -8,7 +8,7 @@
  7. Use __IN__ predicate when querying an index column.
  8. Optimize __JOIN__ operations.
  9. Use __JOIN__ instead of SUBQUERY.
- 10. Avoid using OR in join queries.
+ 10. Avoid using __OR__ in join queries.
  11. Minimize the use of subqueries.
  12. Utilize stored __procedures__ “functions”.
  13. Consider partitioning and sharding for MySQL and Postgres(write to Master, read from Slave).
