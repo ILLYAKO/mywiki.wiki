@@ -13,17 +13,17 @@
  12. Utilize stored __procedures__ “functions”.
  13. Consider partitioning and sharding for MySQL and Postgres(write to Master, read from Slave).
  14. __Normalize__ database tables.The purpose is to avoid complexities, eliminate duplicates, and organize data in a consistent way:
- 14.1NF
-     a single cell must not hold more than one value (atomicity)
-     there must be a primary key for identification
-     no duplicated rows or columns
-     each column must have only one value for each row in the table
- 14.2NF
-     it’s already in 1NF
-     has no partial dependency. That is, all non-key attributes are fully dependent on a primary key.
- 14.3NF
-     be in 2NF
-     have no transitive partial dependency.
+ 14.1NF</br>
+     a single cell must not hold more than one value (atomicity)</br>
+     there must be a primary key for identification</br>
+     no duplicated rows or columns</br>
+     each column must have only one value for each row in the table</br>
+ 14.2NF</br>
+     it’s already in 1NF</br>
+     has no partial dependency. That is, all non-key attributes are fully dependent on a primary key.</br>
+ 14.3NF</br>
+     be in 2NF</br>
+     have no transitive partial dependency.</br>
  15. Use __UNION ALL__ instead of UNION.
  16. When using table joins that involve tables with one-to-many relationships, use __EXISTS__ rather than DISTINCT.
  17. Avoid using aggregate functions on the right side of the operator.
