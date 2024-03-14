@@ -4,7 +4,7 @@
  3. Avoid redundant or unnecessary data retrieval.
  4. Use __LIMIT__ to preview query results.
  5. Instead of HAVING use __WHERE__ to define the filters.
- 6. Avoid Unnecessary distinct conditions.
+ 6. Avoid unnecessary __DISTINCT__ conditions.
  7. Use __IN__ predicate when querying an index column.
  8. Optimize __JOIN__ operations.
  9. Use __JOIN__ instead of SUBQUERY.
