@@ -26,12 +26,13 @@
 * have no transitive partial dependency.
  15. Use __UNION ALL__ instead of UNION.
  16. When using table joins that involve tables with one-to-many relationships, use __EXISTS__ rather than DISTINCT.
- 17. Avoid using aggregate functions on the right side of the operator.
- 18. Optimize subquery performance.
- 19. Use wildcards only at the end of the phrase.
- 20. Leverage cloud database-specific features.
- 21. __Monitor__ query performance.
- 22. Run large queries during __off-peak hours__.
+ 17. Use aggregate functions like COUNT(), SUM(), AVG(), etc., judiciously.  
+ 18. Avoid using aggregate functions on the right side of the operator.
+ 19. Optimize subquery performance.
+ 20. Use wildcards only at the end of the phrase. 
+ 21. Leverage cloud database-specific features.
+ 22. __Monitor__ query performance.
+ 23. Run large queries during __off-peak hours__.
 ***
  - Connection refers to the establishment of a communication link (TCP/IP) between a client application and a MySQL database server.
  - Session is the period of time between a client logging in (connecting to) a MySQL database and the client logging out (exiting) the MySQL database.
