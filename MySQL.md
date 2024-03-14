@@ -1,9 +1,9 @@
 ### SQL Query Optimization Strategies:
 * Indexing for efficient data retrieval, 
 * Selecting necessary columns, 
-* Efficient WHERE clause usage, 
+* Efficient __WHERE__ clause usage, 
 * Minimizing aggregate functions, 
-* JOIN optimization, 
+* __JOIN__ optimization, 
 * Considering subqueries
 
  1. Use __indexes__ effectively in relational databases like MySQL and Postgres.
