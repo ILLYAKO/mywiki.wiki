@@ -18,4 +18,7 @@ Visual Studio Community 2026 Options:
 
 ## Create new project
 ASP.NET Core Web Application C#
- - Change location and Place solution and project in the same directory
+ - Change location and Place solution and project in the same directory, empty
+
+# Bootstrap
+[Bootstrap](https://getbootstrap.com)
