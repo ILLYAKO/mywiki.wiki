@@ -4,3 +4,7 @@ Dynamic Web App .NET
 SQL Server 2022 Express Edition download
 
 https://www.microsoft.com/en-us/download/details.aspx?id=104781
+
+Install SSMS (in the SQL Server 2022 Express installer) (Microsoft SQL Server Management Studio)
+
+https://learn.microsoft.com/en-us/ssms/install/install?redirectedfrom=MSDN
