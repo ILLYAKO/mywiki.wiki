@@ -7,7 +7,7 @@ https://www.microsoft.com/en-us/download/details.aspx?id=104781
 
 Install SSMS (in the SQL Server 2022 Express installer) (Microsoft SQL Server Management Studio)
 
-https://learn.microsoft.com/en-us/ssms/install/install?redirectedfrom=MSDN
+[Microsoft SQL Server Management Studio](https://learn.microsoft.com/en-us/ssms/install/install?redirectedfrom=MSDN)
 
 Download Visual Studio 2022
 [Download Visual Studio 2022](https://visualstudio.microsoft.com/vs/community/)
