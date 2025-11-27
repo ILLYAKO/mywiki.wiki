@@ -17,4 +17,5 @@ Visual Studio Community 2026 Options:
 - Data storage and processing
 
 ## Create new project
-ASP.NET Core Web Application
+ASP.NET Core Web Application C#
+ - Change location and Place solution and project in the same directory
