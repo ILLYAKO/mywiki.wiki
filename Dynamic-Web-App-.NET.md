@@ -9,16 +9,16 @@ Install SSMS (in the SQL Server 2022 Express installer) (Microsoft SQL Server Ma
 
 [Microsoft SQL Server Management Studio](https://learn.microsoft.com/en-us/ssms/install/install?redirectedfrom=MSDN)
 
-Download Visual Studio 2022
-[Download Visual Studio 2022](https://visualstudio.microsoft.com/vs/community/)
+Download Visual Studio 2026
+[Download Visual Studio 2026](https://visualstudio.microsoft.com/vs/community/)
 Visual Studio Community 2026 Options:
 - ASP.NET and web development
 - .NET desktop development
 - Data storage and processing
 
 ## Create new project
-ASP.NET Core Web Application C#
- - Change location and Place solution and project in the same directory, empty
+ASP.NET Core Web App(Model-View-Controller) C#
+ - Give name, Change location and Place solution and project in the same directory, empty
 
 # Bootstrap
 [Bootstrap](https://getbootstrap.com)
