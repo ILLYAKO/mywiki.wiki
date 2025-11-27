@@ -14,3 +14,4 @@ Download Visual Studio 2022
 Visual Studio Community 2026 Options:
 - ASP.NET and web development
 - .NET desktop development
+- Data storage and processing
