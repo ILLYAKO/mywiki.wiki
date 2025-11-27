@@ -15,3 +15,6 @@ Visual Studio Community 2026 Options:
 - ASP.NET and web development
 - .NET desktop development
 - Data storage and processing
+
+## Create new project
+ASP.NET Core Web Application
