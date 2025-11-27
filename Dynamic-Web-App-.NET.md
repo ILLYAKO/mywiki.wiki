@@ -11,3 +11,6 @@ Install SSMS (in the SQL Server 2022 Express installer) (Microsoft SQL Server Ma
 
 Download Visual Studio 2022
 [Download Visual Studio 2022](https://visualstudio.microsoft.com/vs/community/)
+Visual Studio Community 2026 Options:
+- ASP.NET and web development
+- .NET desktop development
