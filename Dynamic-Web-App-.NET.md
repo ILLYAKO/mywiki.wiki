@@ -28,3 +28,5 @@ ASP.NET Core web app has Bootstrap by default
 ### DataTables
 [DataTables](https://datatables.net)
 
+## Create Master page
+
