@@ -26,5 +26,5 @@ ASP.NET Core web app has Bootstrap by default
 ### Font Awesome
 [Font Awesome download free for web](https://fontawesome.com/download)
 ### DataTables
-[DataTables]{https://datatables.net}
+[DataTables](https://datatables.net)
 
