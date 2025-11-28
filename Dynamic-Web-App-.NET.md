@@ -24,4 +24,7 @@ ASP.NET Core Web App(Model-View-Controller) C#
 ASP.NET Core web app has Bootstrap by default
 [Bootstrap](https://getbootstrap.com)
 ### Font Awesome
-[Font Awesome download](https://fontawesome.com/download)
+[Font Awesome download free for web](https://fontawesome.com/download)
+### DataTables
+[DataTables]{https://datatables.net}
+
