@@ -20,6 +20,8 @@ Visual Studio Community 2026 Options:
 ASP.NET Core Web App(Model-View-Controller) C#
  - Give name, Change location and Place solution and project in the same directory, empty
 
-# Bootstrap
+### Bootstrap
 ASP.NET Core web app has Bootstrap by default
 [Bootstrap](https://getbootstrap.com)
+### Font Awesome
+[Font Awesome](https://fontawesome.com)
