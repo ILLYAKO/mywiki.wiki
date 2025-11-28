@@ -21,4 +21,5 @@ ASP.NET Core Web App(Model-View-Controller) C#
  - Give name, Change location and Place solution and project in the same directory, empty
 
 # Bootstrap
+ASP.NET Core web app has Bootstrap by default
 [Bootstrap](https://getbootstrap.com)
